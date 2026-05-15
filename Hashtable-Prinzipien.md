@@ -8,6 +8,10 @@
 > Dieses Dokument fasst die wichtigsten **Prinzipien von Hash‑Tabellen** zusammen und zeigt drei typische
 > Kollisionsstrategien anhand von C#‑Beispielklassen.
 
+
+> **Freiwillige Vertiefung:** Diese Seite erklärt, wie Hashtables intern funktionieren. Für den Kurs reicht meistens die
+> Anwendung von `Dictionary<TKey, TValue>`.
+
 ---
 
 ## 1 | Motivation
@@ -123,7 +127,6 @@ flowchart LR
     * `HashTableChaining.cs`
     * `HashTableOpen.cs`
     * `HashTableDouble.cs`
-
 
 
 

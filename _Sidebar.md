@@ -48,7 +48,6 @@
 - [Vom Problem zum Algorithmus](Vom-Problem-zum-Algorithmus)
 - [Big-O Notation](Big-O-Notation)
 - [Datenstrukturen Überblick](Datenstrukturen-Ueberblick)
-- [Algorithmische Grundmuster](Algorithmische-Grundmuster)
 - [Fibonacci-Zahlen](Fibonacci-Zahlen)
 
 ### Patterns & Ausblick
@@ -62,9 +61,11 @@
 
 ### Advanced (freiwillig)
 
+- [Algorithmische Grundmuster](Algorithmische-Grundmuster)
 - [Hashverfahren](Hashverfahren)
 - [Hashtable Prinzipien](Hashtable-Prinzipien)
 - [Jagged Array](Jagged-Array)
 - [Binary Search Tree](Binary-Search-Tree)
+
 
 

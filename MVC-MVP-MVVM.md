@@ -4,6 +4,9 @@
 > Design Patterns sind freiwilliger Ausblick. Wichtig ist zuerst, die Grundidee zu verstehen.
 
 
+> **Ausblick:** Diese Seite geht über den Short-Kurs hinaus. Wichtig ist nur die Grundidee: UI, Logik und Daten sollten
+> getrennt werden.
+
 Dieses Dokument erklärt drei verbreitete UI-Architektur-Patterns: **MVC**, **MVP** und **MVVM**. Ziel: Du verstehst *
 *wer was macht**, **wie der Datenfluss läuft** und **wann welches Pattern sinnvoll ist**.
 
@@ -383,5 +386,6 @@ public class RelayCommand : ICommand
 - **MVC:** Controller steuert, View zeigt, Model liefert Daten/Logik.
 - **MVP:** Presenter macht Logik, View ist Interface und UI.
 - **MVVM:** View bindet an ViewModel, Commands statt Button-Click-Code-Behind.
+
 
 

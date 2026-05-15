@@ -7,6 +7,10 @@
 > Dieses Dokument fasst die wichtigsten Konzepte, Operationen und Algorithmen rund um **Binary Trees** und den
 > Spezialfall **Binary Search Tree (BST)** zusammen – inklusive Einfügen, Löschen, Traversierung und Balancierung.
 
+
+> **Freiwillige Vertiefung:** Binary Search Trees sind nicht Kernstoff. Lies diese Seite, wenn dich Datenstrukturen nach
+> Block 10 interessieren.
+
 ---
 
 ## 1 · Grundlagen

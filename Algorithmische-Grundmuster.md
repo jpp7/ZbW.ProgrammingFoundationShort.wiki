@@ -4,6 +4,10 @@
 > Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
 
 
+> **Für den Short-Kurs wichtig:** Iteration, Selektion, Suchen und Sortieren grob verstehen.  
+> **Freiwillige Vertiefung:** Rekursion, Divide & Conquer, Greedy, dynamische Programmierung, Backtracking, Graphen,
+> Sliding Window und Two Pointers.
+
 ---
 
 > Das Lego-Set der Informatik.  
