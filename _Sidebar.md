@@ -14,6 +14,13 @@
 
 ### Grundlagen
 
+- [Debugging in Visual Studio](Debugging-in-Visual-Studio)
+- [Typische Anfängerfehler](Typische-Anfaengerfehler)
+- [Wie gehe ich ein Programmierproblem an?](Wie-gehe-ich-ein-Programmierproblem-an)
+- [Code lesen und verstehen](Code-lesen-und-verstehen)
+- [Methoden richtig verwenden](Methoden-richtig-verwenden)
+- [Selbstcheck](Selbstcheck)
+
 - [Grundprinzipien](Grundprinzipien)
 - [Glossar](Glossar)
 - [FAQ](FAQ)
@@ -37,6 +44,8 @@
 - [Coding Guidelines](Coding-Guidelines)
 
 ### Step-by-Step & Challenges
+
+- [Übungen Block 01 bis 10](Uebungen-Block-01-bis-10)
 
 - [Personenliste mit Array](Personenliste-mit-Array)
 - [OOP Rollenspiel Heldinnen-Akademie](OOP-Rollenspiel-Heldinnen-Akademie)
@@ -66,6 +75,7 @@
 - [Hashtable Prinzipien](Hashtable-Prinzipien)
 - [Jagged Array](Jagged-Array)
 - [Binary Search Tree](Binary-Search-Tree)
+
 
 
 

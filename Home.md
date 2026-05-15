@@ -24,6 +24,11 @@ in Ruhe anschauen, ein Beispiel nachbauen oder freiwillig etwas vertiefen möcht
 
 ## Empfohlener Einstieg
 
+- [Debugging in Visual Studio](Debugging-in-Visual-Studio)
+- [Typische Anfängerfehler](Typische-Anfaengerfehler)
+- [Wie gehe ich ein Programmierproblem an?](Wie-gehe-ich-ein-Programmierproblem-an)
+- [Selbstcheck](Selbstcheck)
+
 - [Grundprinzipien](Grundprinzipien)
 - [Glossar](Glossar)
 - [FAQ](FAQ)
@@ -45,6 +50,12 @@ in Ruhe anschauen, ein Beispiel nachbauen oder freiwillig etwas vertiefen möcht
 | 08 Statische Elemente                  | [Singleton](Singleton), [Design Patterns Cheat Sheet](Design_Patterns_Cheat_Sheet)                                                                                        |
 | 09 Vererbung                           | [Namespaces, Vererbung, Kapselung, Polymorphie](CSharp_Namespaces_Vererbung_Kapselung_Polymorphie), [Factory Pattern](Factory)                                            |
 | 10 Algorithmen und Datenstrukturen     | [Vom Problem zum Algorithmus](Vom-Problem-zum-Algorithmus), [Big-O Notation](Big-O-Notation), [Datenstrukturen Überblick](Datenstrukturen-Ueberblick)                     |
+
+## Übungen und Selbstcheck
+
+- [Übungen zu Block 01 bis 10](Uebungen-Block-01-bis-10)
+- [Code lesen und verstehen](Code-lesen-und-verstehen)
+- [Selbstcheck](Selbstcheck)
 
 ## Grosse Seiten
 
@@ -68,6 +79,7 @@ Diese Seiten sind interessant, aber nicht nötig, um dem Short-Kurs zu folgen:
 
 Einige Seiten wurden aus dem längeren Vorgängerkurs übernommen und für dieses Zusatz-Wiki kuratiert. Wenn ein Thema
 weiter geht als der Unterricht, ist es als freiwillige Vertiefung gedacht.
+
 
 
 

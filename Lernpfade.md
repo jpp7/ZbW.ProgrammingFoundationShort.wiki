@@ -9,6 +9,19 @@ Diese Seite hilft dir, das Zusatzmaterial gezielt zu nutzen. Wähle den Pfad, de
 3. [Visual Studio Spickzettel](Visual-Studio-Spickzettel)
 4. [Git Crashkurs](Git-Crashkurs)
 
+## Ich will üben
+
+1. [Übungen zu Block 01 bis 10](Uebungen-Block-01-bis-10)
+2. [Code lesen und verstehen](Code-lesen-und-verstehen)
+3. [Methoden richtig verwenden](Methoden-richtig-verwenden)
+4. [Selbstcheck](Selbstcheck)
+
+## Ich suche einen Fehler
+
+1. [Debugging in Visual Studio](Debugging-in-Visual-Studio)
+2. [Typische Anfängerfehler](Typische-Anfaengerfehler)
+3. [FAQ](FAQ)
+
 ## Ich will Syntax nachschlagen
 
 - [C#](CSharp)
@@ -44,4 +57,5 @@ Diese Seite hilft dir, das Zusatzmaterial gezielt zu nutzen. Wähle den Pfad, de
 - [Binary Search Tree](Binary-Search-Tree)
 
 Diese Themen sind Ausblick. Sie sind spannend, aber nicht Voraussetzung für den Short-Kurs.
+
 
