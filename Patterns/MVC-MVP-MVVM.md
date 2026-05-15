@@ -1,5 +1,9 @@
 # MVC, MVP und MVVM (C#) – Kurzüberblick (CH-Schreibweise)
 
+> **Label:** Ausblick / Vertiefung  
+> Design Patterns sind freiwilliger Ausblick. Wichtig ist zuerst, die Grundidee zu verstehen.
+
+
 Dieses Dokument erklärt drei verbreitete UI-Architektur-Patterns: **MVC**, **MVP** und **MVVM**. Ziel: Du verstehst *
 *wer was macht**, **wie der Datenfluss läuft** und **wann welches Pattern sinnvoll ist**.
 
@@ -379,3 +383,4 @@ public class RelayCommand : ICommand
 - **MVC:** Controller steuert, View zeigt, Model liefert Daten/Logik.
 - **MVP:** Presenter macht Logik, View ist Interface und UI.
 - **MVVM:** View bindet an ViewModel, Commands statt Button-Click-Code-Behind.
+

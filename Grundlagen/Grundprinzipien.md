@@ -1,5 +1,8 @@
 # Grundprinzipien – SOLID, KISS, DRY
 
+> **Label:** Kern / Nachschlagen  
+> Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
+
 ## SOLID
 
 1. **S**ingle Responsibility – Eine Klasse hat genau eine Aufgabe.
@@ -17,3 +20,4 @@
 
 - **Don’t Repeat Yourself**
 - Vermeide doppelten Code. Gemeinsam genutzte Logik in Methoden oder Klassen auslagern.
+

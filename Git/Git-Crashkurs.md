@@ -1,5 +1,8 @@
 # 🚀 Git Crashkurs
 
+> **Label:** Nachschlagen / Werkzeug  
+> Diese Seite hilft dir bei Git, GitHub und typischen Repository-Fragen.
+
 ## 1. Grundlagen
 
 - **Git** = Versionskontrollsystem, speichert Änderungen am Code und ermöglicht Zusammenarbeit
@@ -185,3 +188,4 @@ Auf GitHub (Weboberfläche):
 ## 🎥 Video-Empfehlung
 
 [Git & GitHub Crashkurs für Anfänger (Deutsch, 2h)](https://www.youtube.com/watch?v=0fKg7e37bQE)
+

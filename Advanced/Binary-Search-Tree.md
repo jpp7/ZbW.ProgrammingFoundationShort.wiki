@@ -1,5 +1,9 @@
 # 🌳 Binärer Baum & Binärer Suchbaum – Kompakter Leitfaden
 
+> **Label:** Vertiefung  
+> Freiwilliges Zusatzmaterial für Neugierige. Nicht nötig, um dem Short-Kurs zu folgen.
+
+
 > Dieses Dokument fasst die wichtigsten Konzepte, Operationen und Algorithmen rund um **Binary Trees** und den
 > Spezialfall **Binary Search Tree (BST)** zusammen – inklusive Einfügen, Löschen, Traversierung und Balancierung.
 
@@ -175,4 +179,5 @@ Die Höhe `h` bestimmt die Komplexität: _O(h)_. Idealerweise gilt
 - **In‑Order** → sortierte Ausgabe.
 - Balancieren hält Höhe gering → Performance stabil.
 - AVL / Rot‑Schwarz liefern _O(log n)_ **während** Inserts/Löschungen.
+
 

@@ -1,5 +1,9 @@
 # 📈 Big-O Notation – Laufzeitkomplexität erklärt
 
+> **Label:** Kern / Vertiefung  
+> Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
+
+
 ---
 
 ## 🔤 Was bedeutet das "O"?
@@ -257,3 +261,4 @@ Big O hilft dir zu verstehen:
 - Warum dein Code bei kleinen Daten gut funktioniert
 - …und bei grossen Daten komplett auseinanderfällt
 - Immer die Komplexität im Blick behalten – besonders bei **Schleifen** und **Rekursion**
+

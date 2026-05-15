@@ -1,5 +1,9 @@
 # 📦 Datenstrukturen im Überblick
 
+> **Label:** Kern / Vertiefung  
+> Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
+
+
 ---
 
 ## Was ist eine Datenstruktur?

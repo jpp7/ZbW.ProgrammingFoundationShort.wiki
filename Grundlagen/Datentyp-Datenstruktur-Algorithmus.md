@@ -1,5 +1,8 @@
 # Datentyp – Datenstruktur – Algorithmus: Die Grundlagen kompakt erklärt
 
+> **Label:** Kern / Nachschlagen  
+> Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
+
 ## 1. Datentyp (engl. *data type*)
 
 Ein **Datentyp** beschreibt,
@@ -62,3 +65,4 @@ Beispiele
 > **Analogie**  
 > *Datentyp* ≈ Baumaterial, *Datenstruktur* ≈ Architektur des Hauses, *Algorithmus* ≈ Bauplan-Ablauf, wie das Haus
 > Schritt für Schritt errichtet wird.
+

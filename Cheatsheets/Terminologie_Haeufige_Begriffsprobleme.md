@@ -1,5 +1,9 @@
 # C# Terminologie – Häufige Begriffsprobleme
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
+
 **Warum wir im Unterricht sauber unterscheiden müssen**
 
 > Ziel dieses Dokuments ist es, **Begriffsverwirrung zu vermeiden**,  
@@ -134,4 +138,5 @@ Nur verwenden, wenn bewusst **allgemein** gesprochen wird.
 - Methoden speichern **keinen Zustand**
 
 ---
+
 

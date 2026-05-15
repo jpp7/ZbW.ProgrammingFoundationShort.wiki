@@ -1,5 +1,9 @@
 # OOP-Rollenspiel: „Held*innen-Akademie“
 
+> **Label:** Üben  
+> Diese Seite ist zum Nachbauen gedacht. Arbeite sie langsam durch und ändere danach kleine Details.
+
+
 > Ziel: OOP-Grundideen verstehen, **ohne eine einzige Codezeile**, nur mit Rollenspiel, Karten und einfachen
 > Begriffen.  
 > Dauer: ca. 2 Lektionen (2 × 45 Minuten)
@@ -217,7 +221,7 @@ Optional mit deinen Spielcharakteren:
 
 ## 5. Polymorphie: Ein Befehl, viele Reaktionen
 
-**Lernziel:** „Polymorphie“ als sinnvolles Verhalten erleben, nicht als Fremdwort für Prüfungen.
+**Lernziel:** „Polymorphie“ als sinnvolles Verhalten erleben, nicht als Fremdwort.
 
 **Zeit:** 10–15 Minuten
 
@@ -297,3 +301,5 @@ Ein einfaches Diagramm:
 > die Denkmuster bleiben genau gleich.“
 
 ---
+
+

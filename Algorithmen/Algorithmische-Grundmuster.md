@@ -1,5 +1,9 @@
 # 🧩 Algorithmische Grundmuster
 
+> **Label:** Kern / Vertiefung  
+> Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
+
+
 ---
 
 > Das Lego-Set der Informatik.  
@@ -823,3 +827,4 @@ Beim nächsten Mal, bevor du codierst: Welches Muster passt?
 - [Big-O Notation](Big-O-Notation.md) – Laufzeitkomplexität der Muster verstehen
 - [Datenstrukturen-Überblick](Datenstrukturen-Überblick.md) – welche Struktur für welches Muster
 - [Vom Problem zum Algorithmus](Vom-Problem-zum-Algorithmus.md) – der Weg von der Aufgabe zur Lösung
+

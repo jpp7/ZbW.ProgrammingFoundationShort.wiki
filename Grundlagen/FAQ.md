@@ -1,5 +1,9 @@
 # FAQ – Häufige Fragen
 
+> **Label:** Kern / Nachschlagen  
+> Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
+
+
 Kurze Antworten auf häufige Fragen im Kurskontext. Ergänzbar nach Bedarf.
 
 - Wie installiere ich das .NET SDK?
@@ -36,3 +40,4 @@ Kurze Antworten auf häufige Fragen im Kurskontext. Ergänzbar nach Bedarf.
 
 - Wie starte ich ein WinForms‑Projekt?
     - Mit „dotnet new winforms -n MyWinApp“ erstellen und „dotnet run“ starten (siehe Cheatsheet WinForms).
+

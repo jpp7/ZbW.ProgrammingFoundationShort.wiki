@@ -1,5 +1,8 @@
 # C# Cheatsheet – Sichtbarkeiten, Methoden, Properties, Konstruktoren
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
 ## 1. Zugriffsmodifizierer (Sichtbarkeit)
 
 | Modifizierer         | Sichtbar für …                                               |
@@ -481,3 +484,4 @@ public class Point
     - heissen wie die Klasse, kein Rückgabetyp
     - können überladen werden
     - verkettbar mit `: this(...)`
+

@@ -1,5 +1,8 @@
 # Auftrag 2: Fahrzeuge in der Konsole
 
+> **Label:** Üben / Zusatzaufgabe  
+> Freiwillige Aufgabe zum Festigen. Sie ist nicht als neue Theorie gedacht.
+
 ## Auftrag
 
 Erstelle ein C# Konsolenprogramm, das mit **5 verschiedenen Fahrzeugen** arbeitet und in einer Schleife ausgibt, dass
@@ -26,4 +29,5 @@ diese fahren.
 - Kurze Besprechung im Plenum:
     - Wie wurde die Schleife umgesetzt?
     - Welche Varianten gab es (for / foreach / while)?
+
 

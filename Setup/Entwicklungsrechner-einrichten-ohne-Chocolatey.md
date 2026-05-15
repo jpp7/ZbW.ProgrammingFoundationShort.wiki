@@ -1,5 +1,9 @@
 # 💻 Windows-Entwicklungsrechner einrichten (ohne Docker, ohne Chocolatey)
 
+> **Label:** Nachschlagen / Setup  
+> Nutze diese Seite, wenn du deine Entwicklungsumgebung einrichtest oder ein Werkzeug nicht mehr findest.
+
+
 Diese Anleitung richtet deinen Windows-Rechner für die Entwicklung mit **.NET 8/9**, **Visual Studio 2022**, **Git** und
 **GitExtensions** ein.  
 Sie ist bewusst einfach gehalten, damit Studierende im Unterricht ohne Zusatztools starten können.
@@ -127,3 +131,4 @@ Wenn alles ohne Fehler startet, ist dein Entwicklungsrechner bereit.
 | GitExtensions                | [https://gitextensions.github.io/](https://gitextensions.github.io/)                                             |
 
 ---
+

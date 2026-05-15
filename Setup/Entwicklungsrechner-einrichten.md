@@ -1,5 +1,9 @@
 # Schnellstart: Windows‑Entwicklungsrechner mit Chocolatey (ohne Docker)
 
+> **Label:** Nachschlagen / Setup  
+> Nutze diese Seite, wenn du deine Entwicklungsumgebung einrichtest oder ein Werkzeug nicht mehr findest.
+
+
 Diese Anleitung richtet euren Windows‑Rechner mit **Chocolatey** ein, damit wir im Unterricht sofort loslegen können.  
 Alles wird per **PowerShell (Administrator)** installiert. **Docker ist bewusst nicht Teil dieses Guides.**
 
@@ -238,3 +242,4 @@ git --version
 **Docker lassen wir hier bewusst weg.** Für Einsteiger führt Docker oft zu Zusatzproblemen (Hyper‑V/Wsl2, Images,
 Netzwerk).  
 Wenn wir Docker später brauchen, gibt es eine eigene, separate Anleitung.
+

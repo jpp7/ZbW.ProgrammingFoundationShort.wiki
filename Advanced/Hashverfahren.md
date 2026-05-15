@@ -1,5 +1,8 @@
 # Hashverfahren – Übersicht (mit Primzahl-Länge und neuen Werten)
 
+> **Label:** Vertiefung  
+> Freiwilliges Zusatzmaterial für Neugierige. Nicht nötig, um dem Short-Kurs zu folgen.
+
 ## a) Geschlossene Adressierung
 
 - **Prinzip:** Jedes Feld der Hashtable zeigt auf eine verkettete Liste.
@@ -157,3 +160,4 @@ Wert :   —    —    —    —    —    —    —   1922  873   —    —
 - Warum oft Primzahlen? Kurz:
     - Sie vermeiden gemeinsame Teiler mit Schrittweiten und reduzieren periodische Muster, was Sondierungszyklen
       minimiert und die Abdeckung erhöht.
+

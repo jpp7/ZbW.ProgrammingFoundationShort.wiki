@@ -1,5 +1,8 @@
 # MVC Beispiel mit Loader in C#
 
+> **Label:** Ausblick / Vertiefung  
+> Design Patterns sind freiwilliger Ausblick. Wichtig ist zuerst, die Grundidee zu verstehen.
+
 ## 🧠 Überblick
 
 Dieses Beispiel zeigt ein einfaches MVC-Setup in C# mit:
@@ -229,3 +232,4 @@ Dieses Beispiel zeigt ein kleines, aber sauberes MVC-Setup:
 - verständlich für Unterricht
 - erweiterbar für echte Projekte
 - ohne unnötige Architektur-Übertreibung
+

@@ -1,5 +1,8 @@
 # Dereferenzierung in der Programmierung
 
+> **Label:** Kern / Nachschlagen  
+> Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
+
 ## Was bedeutet Dereferenzierung?
 
 **Dereferenzierung** bedeutet, dass eine **Speicheradresse aufgelöst wird, um auf den tatsächlichen Wert zuzugreifen**.
@@ -75,4 +78,5 @@ Console.WriteLine(value); // Ausgabe: 4
 ✅ **Jagged Arrays** benötigen mehrere Dereferenzierungen, da jedes Element ein Verweis auf ein anderes Array ist.  
 ✅ **Mehrdimensionale Arrays** benötigen keine zusätzlichen Dereferenzierungen, weil alle Daten in einem
 zusammenhängenden Speicherblock liegen.
+
 

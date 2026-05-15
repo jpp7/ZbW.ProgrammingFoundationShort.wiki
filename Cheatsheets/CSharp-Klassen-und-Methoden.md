@@ -1,5 +1,9 @@
 # C# – Klassen und Methoden (Cheatsheet)
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
+
 Kurzer Spickzettel zu grundlegenden OOP‑Bausteinen in C#. Alle Snippets sind so gestaltet, dass du sie direkt kopieren
 kannst.
 
@@ -160,3 +164,4 @@ public class Order
     // ...
 }
 ```
+

@@ -1,5 +1,8 @@
 # Auftrag 1: Superhelden in der Konsole
 
+> **Label:** Üben / Zusatzaufgabe  
+> Freiwillige Aufgabe zum Festigen. Sie ist nicht als neue Theorie gedacht.
+
 ## Auftrag
 
 Erstelle ein C# Konsolenprogramm, das mit **5 Superhelden** arbeitet und alle Helden auf der Konsole ausgibt.
@@ -23,4 +26,5 @@ Erstelle ein C# Konsolenprogramm, das mit **5 Superhelden** arbeitet und alle He
 - Jede Person erklärt kurz:
     - Wie die Daten gespeichert wurden
     - Wie die Ausgabe umgesetzt wurde
+
 

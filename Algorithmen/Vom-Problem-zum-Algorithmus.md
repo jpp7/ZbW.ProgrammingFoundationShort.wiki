@@ -1,5 +1,9 @@
 # 🧠 Vom Problem zum Algorithmus
 
+> **Label:** Kern / Vertiefung  
+> Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
+
+
 ---
 
 ## 🍕 Alles beginnt mit einer Pizza
@@ -355,3 +359,4 @@ for (int gesuchteZiffer = 1; gesuchteZiffer <= 9; gesuchteZiffer++)
 > Kein Algorithmus entsteht auf Anhieb perfekt. Iterieren ist normal.
 
 ---
+

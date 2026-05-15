@@ -1,5 +1,8 @@
 # 🚀 GitHub Crashkurs
 
+> **Label:** Nachschlagen / Werkzeug  
+> Diese Seite hilft dir bei Git, GitHub und typischen Repository-Fragen.
+
 ## 1. Grundlagen
 
 - **Git** = Versionskontrolle (speichert Änderungen an Code,
@@ -201,3 +204,4 @@ Mini-Hinweis zu Konflikten:
 erklärt)](https://www.youtube.com/watch?v=0fKg7e37bQE)
 
 ------------------------------------------------------------------------
+

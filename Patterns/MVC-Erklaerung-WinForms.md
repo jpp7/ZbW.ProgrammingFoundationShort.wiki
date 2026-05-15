@@ -1,5 +1,9 @@
 # MVC (Model–View–Controller) – Erklaerung + Mini-Beispiel (C#, CH-Schreibweise)
 
+> **Label:** Ausblick / Vertiefung  
+> Design Patterns sind freiwilliger Ausblick. Wichtig ist zuerst, die Grundidee zu verstehen.
+
+
 MVC ist ein Architektur-Pattern fuer UIs und Anwendungen, damit nicht alles in einer Klasse endet und später niemand
 mehr weiss, wieso etwas „nur manchmal“ funktioniert.
 
@@ -206,6 +210,8 @@ public void Render(CustomerModel model)
 
 ---
 
-## 8) Merksatz (Prüfungsfest)
+## 8) Merksatz
 
 **MVC:** *Controller steuert, View zeigt, Model ist der Zustand/die Regeln.*
+
+

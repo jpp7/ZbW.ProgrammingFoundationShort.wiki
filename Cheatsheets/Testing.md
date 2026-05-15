@@ -1,5 +1,9 @@
 # Testing
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
+
 Alle Aufgaben werden über **Unit Tests mit MSTest** geprüft.
 
 ## Struktur
@@ -84,4 +88,5 @@ namespace ZbW.ProgrammingFoundationShort.Common.Tests.SampleModule
   }
 }
 ```
+
 

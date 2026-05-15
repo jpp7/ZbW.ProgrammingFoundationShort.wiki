@@ -1,5 +1,9 @@
 # .gitignore Vorlage für C# / .NET Projekte
 
+> **Label:** Nachschlagen / Werkzeug  
+> Diese Seite hilft dir bei Git, GitHub und typischen Repository-Fragen.
+
+
 Diese `.gitignore`-Datei ist optimiert für typische .NET-Entwicklungsumgebungen mit **Visual Studio**, **Rider**, *
 *ReSharper** und **MSTest**.  
 Sie verhindert, dass temporäre Dateien, Build-Artefakte, Logs und IDE-spezifische Einstellungen versehentlich ins
@@ -81,3 +85,4 @@ artifacts/
 *.appx
 *.appxbundle
 ```
+

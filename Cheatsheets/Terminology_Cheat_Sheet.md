@@ -1,5 +1,9 @@
 # C# Terminology Cheat Sheet
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
+
 **English ↔ Deutsch | Course reference**
 
 ---
@@ -182,4 +186,5 @@ class Person
 - Methoden speichern keinen Zustand
 
 ---
+
 

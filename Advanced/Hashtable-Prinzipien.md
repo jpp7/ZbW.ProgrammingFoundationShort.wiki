@@ -1,5 +1,9 @@
 # Hash‑Tabellen – Prinzipien und Implementierung in C#
 
+> **Label:** Vertiefung  
+> Freiwilliges Zusatzmaterial für Neugierige. Nicht nötig, um dem Short-Kurs zu folgen.
+
+
 > *„Datenstrukturen fokussieren auf das **Wie**, Algorithmen auf das **Was**.“*  
 > Dieses Dokument fasst die wichtigsten **Prinzipien von Hash‑Tabellen** zusammen und zeigt drei typische
 > Kollisionsstrategien anhand von C#‑Beispielklassen.
@@ -119,5 +123,6 @@ flowchart LR
     * `HashTableChaining.cs`
     * `HashTableOpen.cs`
     * `HashTableDouble.cs`
+
 
 

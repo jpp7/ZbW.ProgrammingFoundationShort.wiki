@@ -1,5 +1,9 @@
 # Schlüsselwörter in C# (Cheatsheet)
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
+
 Eine kuratierte Übersicht der wichtigsten C#-Schlüsselwörter (inkl. einiger kontextueller Schlüsselwörter) mit kurzer
 Beschreibung und Mini-Beispiel – sortiert nach praktischer Wichtigkeit für den Alltag. Beispiele sind möglichst knapp
 gehalten.
@@ -94,3 +98,4 @@ gehalten.
 - Ressourcen: Bevorzuge `using var` bzw. `await using` für kurzlebige (a)synchron freigebbare Objekte.
 - Async: Vermeide `async void`; benutze `async Task`/`async Task<T>`.
 - Namespaces: Für kurze Dateien bietet sich der file-scoped Namespace an (`namespace MyApp;`).
+

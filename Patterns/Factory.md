@@ -1,5 +1,9 @@
 # C# Pattern: Factory (CH-Schreibweise) – Erklärung + Beispiele
 
+> **Label:** Ausblick / Vertiefung  
+> Design Patterns sind freiwilliger Ausblick. Wichtig ist zuerst, die Grundidee zu verstehen.
+
+
 Eine **Factory** kapselt die **Erzeugung von Objekten**. Du schreibst also nicht ueberall `new`, sondern lässt passende
 Objekte zentral erstellen.
 
@@ -142,6 +146,8 @@ public sealed class WordCreator : DocumentCreator
 
 ---
 
-## 7) Merksatz (Prüfungsfest)
+## 7) Merksatz
 
 **Factory:** *Objekte erzeugen lassen statt ueberall `new` zu schreiben.*
+
+

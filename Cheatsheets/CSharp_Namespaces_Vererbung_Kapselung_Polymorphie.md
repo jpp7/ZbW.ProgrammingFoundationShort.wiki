@@ -1,5 +1,8 @@
 # C# Cheatsheet – Namespaces, Vererbung, Kapselung, Polymorphie
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
 ## 1. Namespaces
 
 **Idee:**  
@@ -240,3 +243,4 @@ Beispiel Overriding (siehe `Animal`, `Dog`, `Cat` oben).
 - **Kapselung**: Daten verstecken, Zugriff nur über Properties/Methoden, Regeln einbauen.
 - **Polymorphie**: ein Basistyp, viele konkrete Typen, zur Laufzeit wird die passende Implementierung aufgerufen (
   `virtual` / `override`).
+

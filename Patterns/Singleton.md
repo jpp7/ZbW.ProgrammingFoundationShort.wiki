@@ -1,5 +1,9 @@
 # C# Pattern: Singleton (CH-Schreibweise) – Erklärung + Beispiele
 
+> **Label:** Ausblick / Vertiefung  
+> Design Patterns sind freiwilliger Ausblick. Wichtig ist zuerst, die Grundidee zu verstehen.
+
+
 Ein **Singleton** stellt sicher, dass es von einer Klasse **genau eine Instanz** gibt und dass man diese Instanz zentral
 verwenden kann.
 
@@ -74,6 +78,8 @@ AppConfig.Instance.EnvironmentName = "Test";
 
 ---
 
-## 7) Merksatz (Prüfungsfest)
+## 7) Merksatz
 
 **Singleton:** *Genau eine Instanz, zentral erreichbar (Achtung: globaler Zustand).*
+
+

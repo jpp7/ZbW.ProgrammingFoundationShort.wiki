@@ -1,5 +1,9 @@
 # OOP – Objektorientierte Programmierung
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
+
 Kurz und schmerzlos: OOP heisst, du modellierst Programme als Objekte, die Daten und Verhalten zusammenhalten.
 Klassen sind die Baupläne, Objekte die fertigen Dinge daraus.
 

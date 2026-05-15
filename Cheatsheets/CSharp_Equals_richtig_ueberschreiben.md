@@ -1,5 +1,9 @@
 # C# – `Equals` richtig überschreiben
 
+> **Label:** Nachschlagen  
+> Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
+
+
 Wenn man `Equals` falsch überschreibt, verhält sich der Code unlogisch:  
 Objekte sind dann in einer Liste «gleich», aber in einem `Dictionary` ploetzlich nicht mehr auffindbar. Das macht keinen
 Spass beim Debuggen.
@@ -197,5 +201,7 @@ Beim Überschreiben von `Equals`:
 - [ ] Optional: Implementiere `IEquatable<T>` für den Typ
 - [ ] Optional: überschreibe `==` und `!=` konsistent zu `Equals`
 
-Wenn einer dieser Punkte fehlt, ist die Chance hoch, dass das später in einer Prüfung oder im Job richtig unangenehm
+Wenn einer dieser Punkte fehlt, ist die Chance hoch, dass das später im späteren Code richtig unangenehm
 wird.
+
+
