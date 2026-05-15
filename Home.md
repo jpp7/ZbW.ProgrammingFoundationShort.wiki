@@ -38,8 +38,8 @@ in Ruhe anschauen, ein Beispiel nachbauen oder freiwillig etwas vertiefen möcht
 | Kursblock                              | Zusatzmaterial                                                                                                                                                            |
 |----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 01 Variablen, Datentypen, Operatoren   | [C# Cheatsheet](CSharp), [Datentyp, Datenstruktur, Algorithmus](Datentyp-Datenstruktur-Algorithmus)                                                                       |
-| 02 Kontrollstrukturen                  | [Schleifen und if](CSharp-Schleifen-und-If)                                                                                                                               |
-| 03 Schleifen, Random, Fehler           | [Debugging in Visual Studio](Debugging-in-Visual-Studio), [Typische Anfängerfehler](Typische-Anfaengerfehler), [Coding Guidelines](Coding-Guidelines), [Testing](Testing) |
+| 02 Kontrollstrukturen und Schleifen     | [Schleifen und if](CSharp-Schleifen-und-If), [Typische Anfängerfehler](Typische-Anfaengerfehler) |
+| 03 Random, Fehler, Debugging            | [Debugging in Visual Studio](Debugging-in-Visual-Studio), [Testing](Testing), [Coding Guidelines](Coding-Guidelines) |
 | 04 Arrays und Methoden                 | [Personenliste mit Array](Personenliste-mit-Array), [Methoden richtig verwenden](Methoden-richtig-verwenden), [Klassen und Methoden](CSharp-Klassen-und-Methoden) |
 | 05 Collections und Methoden-Vertiefung | [LINQ](LINQ), [Terminologie](Terminologie_Haeufige_Begriffsprobleme)                                                                                                      |
 | 06 Klassen und Objekte                 | [OOP](OOP), [Sichtbarkeit, Methoden, Properties, Konstruktoren](CSharp_Sichtbarkeit_Methoden_Properties_Konstruktoren)                                                    |
