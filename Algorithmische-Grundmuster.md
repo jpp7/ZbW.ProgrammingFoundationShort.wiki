@@ -824,8 +824,9 @@ Beim nächsten Mal, bevor du codierst: Welches Muster passt?
 
 ## 🔗 Verwandte Seiten
 
-- [Big-O Notation](Big-O-Notation.md) – Laufzeitkomplexität der Muster verstehen
-- [Datenstrukturen-Überblick](Datenstrukturen-Überblick.md) – welche Struktur für welches Muster
-- [Vom Problem zum Algorithmus](Vom-Problem-zum-Algorithmus.md) – der Weg von der Aufgabe zur Lösung
+- [Big-O Notation](Big-O-Notation) – Laufzeitkomplexität der Muster verstehen
+- [Datenstrukturen-Überblick](Datenstrukturen-Ueberblick) – welche Struktur für welches Muster
+- [Vom Problem zum Algorithmus](Vom-Problem-zum-Algorithmus) – der Weg von der Aufgabe zur Lösung
+
 
 
