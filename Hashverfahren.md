@@ -3,7 +3,6 @@
 > **Label:** Vertiefung  
 > Freiwilliges Zusatzmaterial für Neugierige. Nicht nötig, um dem Short-Kurs zu folgen.
 
-
 > **Freiwillige Vertiefung:** Hashing ist spannend für Dictionaries und Datenstrukturen, aber kein Kernstoff des
 > Short-Kurses.
 
@@ -164,6 +163,3 @@ Wert :   —    —    —    —    —    —    —   1922  873   —    —
 - Warum oft Primzahlen? Kurz:
     - Sie vermeiden gemeinsame Teiler mit Schrittweiten und reduzieren periodische Muster, was Sondierungszyklen
       minimiert und die Abdeckung erhöht.
-
-
-

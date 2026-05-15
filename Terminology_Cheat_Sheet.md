@@ -3,7 +3,6 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-
 > **So nutzt du diese Seite:** Suche gezielt nach einem Begriff. Diese Seite ist kein Lesetext und muss nicht auswendig
 > gelernt werden.
 
@@ -189,6 +188,3 @@ class Person
 - Methoden speichern keinen Zustand
 
 ---
-
-
-

@@ -3,7 +3,6 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-
 Häufige LINQ-Operationen mit kurzen, kopierbaren Beispielen.
 
 ```csharp
@@ -70,5 +69,3 @@ Tipps:
 
 - IEnumerable ist faul (lazy). Verwende ToList(), wenn du das Ergebnis fixieren willst.
 - Achte auf Exceptions bei First/Single; nutze die OrDefault-Varianten, wenn unsicher.
-
-

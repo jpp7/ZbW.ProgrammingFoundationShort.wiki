@@ -38,6 +38,7 @@
 - [Klassen und Methoden](CSharp-Klassen-und-Methoden)
 - [Equals richtig überschreiben](CSharp_Equals_richtig_ueberschreiben)
 - [Sichtbarkeit, Methoden, Properties, Konstruktoren](CSharp_Sichtbarkeit_Methoden_Properties_Konstruktoren)
+- [Schlüsselwörter für Klassen](CSharp_Schluesselwoerter_fuer_Klassen)
 - [Namespaces, Vererbung, Kapselung, Polymorphie](CSharp_Namespaces_Vererbung_Kapselung_Polymorphie)
 - [Schlüsselwörter C#](Schluesselwoerter-CSharp)
 - [WinForms](WinForms)

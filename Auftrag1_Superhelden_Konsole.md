@@ -26,6 +26,3 @@ Erstelle ein C# Konsolenprogramm, das mit **5 Superhelden** arbeitet und alle He
 - Jede Person erklärt kurz:
     - Wie die Daten gespeichert wurden
     - Wie die Ausgabe umgesetzt wurde
-
-
-

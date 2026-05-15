@@ -57,5 +57,3 @@ Diese Seite hilft dir, das Zusatzmaterial gezielt zu nutzen. Wähle den Pfad, de
 - [Binary Search Tree](Binary-Search-Tree)
 
 Diese Themen sind Ausblick. Sie sind spannend, aber nicht Voraussetzung für den Short-Kurs.
-
-

@@ -3,7 +3,6 @@
 > **Label:** Kern / Vertiefung  
 > Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
 
-
 ---
 
 ## Was ist eine Datenstruktur?
@@ -394,4 +393,3 @@ Console.WriteLine(notaufnahme.Dequeue()); // "Kopfschmerzen"
 
 - [Vom-Problem-zum-Algorithmus](Vom-Problem-zum-Algorithmus) – Algorithmus-Bausteine und Vorgehen
 - [Big-O-Notation](Big-O-Notation) – Warum die Wahl der Datenstruktur die Performance entscheidet
-

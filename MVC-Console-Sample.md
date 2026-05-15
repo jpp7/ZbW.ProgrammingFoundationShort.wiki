@@ -232,5 +232,3 @@ Dieses Beispiel zeigt ein kleines, aber sauberes MVC-Setup:
 - verständlich für Unterricht
 - erweiterbar für echte Projekte
 - ohne unnötige Architektur-Übertreibung
-
-

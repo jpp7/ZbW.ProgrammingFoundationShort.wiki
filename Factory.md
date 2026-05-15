@@ -3,7 +3,6 @@
 > **Label:** Ausblick / Vertiefung  
 > Design Patterns sind freiwilliger Ausblick. Wichtig ist zuerst, die Grundidee zu verstehen.
 
-
 > **Ausblick:** Factory ist ein Design Pattern für später. Für den Short-Kurs reicht die Idee: Objekterzeugung kann in
 > eine eigene Methode oder Klasse ausgelagert werden.
 
@@ -152,6 +151,3 @@ public sealed class WordCreator : DocumentCreator
 ## 7) Merksatz
 
 **Factory:** *Objekte erzeugen lassen statt ueberall `new` zu schreiben.*
-
-
-

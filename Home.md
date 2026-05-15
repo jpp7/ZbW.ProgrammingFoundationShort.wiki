@@ -39,13 +39,13 @@ in Ruhe anschauen, ein Beispiel nachbauen oder freiwillig etwas vertiefen möcht
 |----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 01 Variablen, Datentypen, Operatoren   | [C# Cheatsheet](CSharp), [Datentyp, Datenstruktur, Algorithmus](Datentyp-Datenstruktur-Algorithmus)                                                                       |
 | 02 Kontrollstrukturen                  | [Schleifen und if](CSharp-Schleifen-und-If)                                                                                                                               |
-| 03 Schleifen, Random, Fehler           | [Coding Guidelines](Coding-Guidelines), [Testing](Testing)                                                                                                                |
-| 04 Arrays und Methoden                 | [Personenliste mit Array](Personenliste-mit-Array), [Klassen und Methoden](CSharp-Klassen-und-Methoden)                                                                   |
+| 03 Schleifen, Random, Fehler           | [Debugging in Visual Studio](Debugging-in-Visual-Studio), [Typische Anfängerfehler](Typische-Anfaengerfehler), [Coding Guidelines](Coding-Guidelines), [Testing](Testing) |
+| 04 Arrays und Methoden                 | [Personenliste mit Array](Personenliste-mit-Array), [Methoden richtig verwenden](Methoden-richtig-verwenden), [Klassen und Methoden](CSharp-Klassen-und-Methoden) |
 | 05 Collections und Methoden-Vertiefung | [LINQ](LINQ), [Terminologie](Terminologie_Haeufige_Begriffsprobleme)                                                                                                      |
 | 06 Klassen und Objekte                 | [OOP](OOP), [Sichtbarkeit, Methoden, Properties, Konstruktoren](CSharp_Sichtbarkeit_Methoden_Properties_Konstruktoren)                                                    |
 | 07 Referenzen, Vergleiche, null        | [Stack und Heap einfach erklärt](Stack-Heap-einfach-erklaert), [Dereferenzierung](Dereferenzierung), [Equals richtig überschreiben](CSharp_Equals_richtig_ueberschreiben) |
 | 08 Statische Elemente                  | [Singleton](Singleton), [Design Patterns Cheat Sheet](Design_Patterns_Cheat_Sheet)                                                                                        |
-| 09 Vererbung                           | [Namespaces, Vererbung, Kapselung, Polymorphie](CSharp_Namespaces_Vererbung_Kapselung_Polymorphie), [Factory Pattern](Factory)                                            |
+| 09 Vererbung                           | [Namespaces, Vererbung, Kapselung, Polymorphie](CSharp_Namespaces_Vererbung_Kapselung_Polymorphie), [Schlüsselwörter für Klassen](CSharp_Schluesselwoerter_fuer_Klassen), [Factory Pattern](Factory) |
 | 10 Algorithmen und Datenstrukturen     | [Vom Problem zum Algorithmus](Vom-Problem-zum-Algorithmus), [Big-O Notation](Big-O-Notation), [Datenstrukturen Überblick](Datenstrukturen-Ueberblick)                     |
 
 ## Übungen und Selbstcheck
@@ -76,8 +76,3 @@ Diese Seiten sind interessant, aber nicht nötig, um dem Short-Kurs zu folgen:
 
 Einige Seiten wurden aus dem längeren Vorgängerkurs übernommen und für dieses Zusatz-Wiki kuratiert. Wenn ein Thema
 weiter geht als der Unterricht, ist es als freiwillige Vertiefung gedacht.
-
-
-
-
-

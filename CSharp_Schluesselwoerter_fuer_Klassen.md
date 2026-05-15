@@ -3,7 +3,6 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-
 Dieses Cheatsheet ist für Einsteiger:innen gedacht und fasst die wichtigsten Schlüsselwörter zur Sichtbarkeit und
 Vererbung zusammen.
 
@@ -109,5 +108,3 @@ public sealed class Cat : Animal
 - **Sichtbarkeit bewusst wählen**:
     - Standard: lieber **zu wenig** öffnen (`private`/`internal`) als zu viel (`public`).
     - Nur das öffnen, was wirklich von aussen gebraucht wird.
-
-

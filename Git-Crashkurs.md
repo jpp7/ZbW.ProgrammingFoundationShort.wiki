@@ -188,5 +188,3 @@ Auf GitHub (Weboberfläche):
 ## 🎥 Video-Empfehlung
 
 [Git & GitHub Crashkurs für Anfänger (Deutsch, 2h)](https://www.youtube.com/watch?v=0fKg7e37bQE)
-
-

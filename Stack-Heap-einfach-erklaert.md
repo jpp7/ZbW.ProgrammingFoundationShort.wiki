@@ -3,7 +3,6 @@
 > **Label:** Kern / Nachschlagen  
 > Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
 
-
 > **Merke:** In C# legen wir Daten an zwei Orten ab: **Stack** (Stapel) und **Heap** (Haufen).
 
 ---
@@ -66,5 +65,3 @@ void Beispiel()
 ## 5. Merksatz
 
 > **Stack = schnell & kurzlebig, Heap = gross & langlebig.**
-
-

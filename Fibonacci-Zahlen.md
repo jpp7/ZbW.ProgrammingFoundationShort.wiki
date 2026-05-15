@@ -3,7 +3,6 @@
 > **Label:** Kern / Vertiefung  
 > Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
 
-
 Die **Fibonacci-Folge** ist eine mathematische Zahlenreihe, die nach dem italienischen Mathematiker **Leonardo Fibonacci
 ** benannt wurde. Sie beginnt mit den Zahlen **0** und **1**, und jede weitere Zahl ist die **Summe der beiden
 vorhergehenden Zahlen**.
@@ -145,4 +144,3 @@ class Program
 
 - Rekursion: Exponentielle Laufzeit (sehr langsam für Grösse n)
 - Iterative Methode: Lineare Laufzeit O(n), sehr effizient
-

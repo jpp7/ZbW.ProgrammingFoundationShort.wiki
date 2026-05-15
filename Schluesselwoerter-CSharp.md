@@ -3,7 +3,6 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-
 > **Für den Short-Kurs wichtig:** `class`, `public`, `private`, `static`, `const`, `readonly`, `new`, `this`, `base`,
 `virtual`, `override`, `abstract`, `interface`.  
 > Andere Schlüsselwörter sind zum Nachschlagen gedacht und müssen nicht alle aktiv beherrscht werden.
@@ -102,6 +101,3 @@ gehalten.
 - Ressourcen: Bevorzuge `using var` bzw. `await using` für kurzlebige (a)synchron freigebbare Objekte.
 - Async: Vermeide `async void`; benutze `async Task`/`async Task<T>`.
 - Namespaces: Für kurze Dateien bietet sich der file-scoped Namespace an (`namespace MyApp;`).
-
-
-

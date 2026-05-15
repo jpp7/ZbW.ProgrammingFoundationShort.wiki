@@ -484,5 +484,3 @@ public class Point
     - heissen wie die Klasse, kein Rückgabetyp
     - können überladen werden
     - verkettbar mit `: this(...)`
-
-

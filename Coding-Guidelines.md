@@ -3,7 +3,6 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-
 Diese Richtlinien gelten für alle Übungen und Projekte im Kurs.
 
 ---
@@ -110,6 +109,4 @@ public class Person
 ## Quellen
 
 Weitere Informationen zu C#-Konventionen:  
-[Microsoft Doku zu C# Coding Conventions](https://docs.microsoft.com/de-ch/dotnet/csharp/programming-guide/inside-a-program/coding-conventions)  
-
-
+[Microsoft Doku zu C# Coding Conventions](https://docs.microsoft.com/de-ch/dotnet/csharp/programming-guide/inside-a-program/coding-conventions)

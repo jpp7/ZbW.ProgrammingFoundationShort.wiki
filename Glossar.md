@@ -3,7 +3,6 @@
 > **Label:** Kern / Nachschlagen  
 > Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
 
-
 Kurze Erklärungen zu häufigen Abkürzungen und Begriffen im Kontext der Programming Foundation.
 
 | Begriff/Abk.      | Erklärung                                                                                                  | Kategorie            |
@@ -53,5 +52,3 @@ Kurze Erklärungen zu häufigen Abkürzungen und Begriffen im Kontext der Progra
 | Variable          | Speicherort für einen Wert im Programm                                                                     | Grundlagen           |
 | Datentyp          | Definiert, welche Art von Wert gespeichert wird (z. B. int, string)                                        | Grundlagen           |
 | Casting           | Umwandlung eines Werts von einem Typ in einen anderen                                                      | Programmierung       |
-
-

@@ -3,7 +3,6 @@
 > **Label:** Kern / Nachschlagen  
 > Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
 
-
 Viele Prinzipien beim Kochen passen erstaunlich gut zum Programmieren. Diese Analogie kann helfen, abstrakte
 Informatik-Konzepte greifbarer zu machen.
 
@@ -181,5 +180,3 @@ Softwareentwicklung im Team:
 - Fehler gehören dazu: Verbrannte Pfannen und kaputte Builds sind normale Lernschritte.
 
 Wer Spass am Kochen hat, kann diese Energie gut ins Programmieren mitnehmen – und umgekehrt.
-
-

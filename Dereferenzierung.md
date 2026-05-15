@@ -78,6 +78,3 @@ Console.WriteLine(value); // Ausgabe: 4
 ✅ **Jagged Arrays** benötigen mehrere Dereferenzierungen, da jedes Element ein Verweis auf ein anderes Array ist.  
 ✅ **Mehrdimensionale Arrays** benötigen keine zusätzlichen Dereferenzierungen, weil alle Daten in einem
 zusammenhängenden Speicherblock liegen.
-
-
-

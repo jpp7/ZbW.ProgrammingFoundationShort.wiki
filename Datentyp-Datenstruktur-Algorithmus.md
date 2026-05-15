@@ -65,5 +65,3 @@ Beispiele
 > **Analogie**  
 > *Datentyp* ≈ Baumaterial, *Datenstruktur* ≈ Architektur des Hauses, *Algorithmus* ≈ Bauplan-Ablauf, wie das Haus
 > Schritt für Schritt errichtet wird.
-
-

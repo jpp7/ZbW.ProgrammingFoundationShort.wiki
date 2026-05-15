@@ -29,6 +29,3 @@ diese fahren.
 - Kurze Besprechung im Plenum:
     - Wie wurde die Schleife umgesetzt?
     - Welche Varianten gab es (for / foreach / while)?
-
-
-

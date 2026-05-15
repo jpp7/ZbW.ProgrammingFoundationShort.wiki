@@ -3,7 +3,6 @@
 > **Label:** Üben  
 > Diese Seite ist zum Nachbauen gedacht. Arbeite sie langsam durch und ändere danach kleine Details.
 
-
 > Ziel: OOP-Grundideen verstehen, **ohne eine einzige Codezeile**, nur mit Rollenspiel, Karten und einfachen
 > Begriffen.  
 > Dauer: ca. 2 Lektionen (2 × 45 Minuten)
@@ -301,6 +300,3 @@ Ein einfaches Diagramm:
 > die Denkmuster bleiben genau gleich.“
 
 ---
-
-
-

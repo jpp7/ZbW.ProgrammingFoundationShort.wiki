@@ -3,7 +3,6 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-
 Schnelle Beispiele für Windows Forms mit .NET. Alle Snippets sind kopierbar.
 
 ## Projekt erstellen (CLI)
@@ -100,5 +99,3 @@ Tipps:
 
 - Designer praktisch, aber Code‑Snippets helfen beim Verständnis.
 - Verwende ApplicationConfiguration.Initialize() in .NET 6+.
-
-

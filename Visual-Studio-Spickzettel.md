@@ -1,5 +1,3 @@
-[_TOC_](_TOC_)
-
 # Visual Studio Spickzettel (EN/DE)
 
 Lehrperson arbeitet meist mit **English UI**, Studierende oft mit **Deutsch**. Diese Seite übersetzt die wichtigsten
@@ -190,4 +188,3 @@ Solution → **Projektmappe**, Project → **Projekt**, Class Library → **Klas
 - Wenn Fensterlayout „kaputt“ wirkt: **Fenster → Fensterlayout zurücksetzen**.
 
 Viel Erfolg beim Bauen, Debuggen und nicht alles im Designer verklicken. 😉
-

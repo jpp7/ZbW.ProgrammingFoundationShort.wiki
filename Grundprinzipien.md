@@ -20,5 +20,3 @@
 
 - **Don’t Repeat Yourself**
 - Vermeide doppelten Code. Gemeinsam genutzte Logik in Methoden oder Klassen auslagern.
-
-

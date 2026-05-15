@@ -3,7 +3,6 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-
 Kompakter Überblick über Kontrollstrukturen. Beispiele sind direkt kopierbar.
 
 ## if / else if / else
@@ -115,5 +114,3 @@ bool oder     = a || b; // true
 bool nichtA   = !a;     // false
 bool xor      = a ^ b;  // true
 ```
-
-

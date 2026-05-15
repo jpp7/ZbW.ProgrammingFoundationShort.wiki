@@ -3,7 +3,6 @@
 > **Label:** Ausblick / Vertiefung  
 > Design Patterns sind freiwilliger Ausblick. Wichtig ist zuerst, die Grundidee zu verstehen.
 
-
 > **Ausblick:** Design Patterns sind wiederkehrende Lösungsformen. Nutze diese Seite als Überblick, nicht als
 > Pflichtliste.
 
@@ -266,6 +265,3 @@ public class ServiceProxy : IService
 
 Pattern helfen dir, sauberen Code zu schreiben.
 Aber: Verwende sie nur, wenn sie ein Problem lösen.
-
-
-

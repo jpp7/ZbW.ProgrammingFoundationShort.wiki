@@ -3,7 +3,6 @@
 > **Label:** Üben  
 > Diese Seite ist zum Nachbauen gedacht. Arbeite sie langsam durch und ändere danach kleine Details.
 
-
 Diese Anleitung führt von Null zur eigenen, typisierten Personenliste auf Basis eines Arrays. Ziel: die Mechanik hinter
 `List<T>` verstehen (Kapazität, Verschieben, Bounds), **ohne** gleich auf Komfort-APIs auszuweichen.
 
@@ -426,5 +425,3 @@ public static class Program
 - [ ] Kein Crash bei schrägen Eingaben
 - [ ] `foreach` funktioniert
 - [ ] Mindestens ein Bonus umgesetzt
-
-

@@ -3,7 +3,6 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-
 Kurzer Überblick über häufige Grundbausteine. Alle Snippets sind direkt kopierbar. Für List usw. wird der Namespace
 System.Collections.Generic benötigt.
 
@@ -69,5 +68,3 @@ public class Person
     public string Name { get; set; }
 }
 ```
-
-

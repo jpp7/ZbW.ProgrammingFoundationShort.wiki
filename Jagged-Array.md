@@ -3,7 +3,6 @@
 > **Label:** Vertiefung  
 > Freiwilliges Zusatzmaterial für Neugierige. Nicht nötig, um dem Short-Kurs zu folgen.
 
-
 > **Freiwillige Vertiefung:** Jagged Arrays sind Spezialfälle. Für den Short-Kurs sind normale Arrays, 2D-Arrays und
 > Listen wichtiger.
 
@@ -103,6 +102,3 @@ Zeile 2: 20 21 22 23
 
 Ein **Jagged Array** ist eine flexible Möglichkeit, Arrays mit unterschiedlicher Grösse zu speichern. Es eignet sich
 besonders gut für **nicht-rechteckige Datenstrukturen**, wie etwa **Dreiecksmatrizen oder ungleich verteilte Daten**.
-
-
-
