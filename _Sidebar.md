@@ -14,20 +14,22 @@
 
 ### Grundlagen
 
-- [Debugging in Visual Studio](Debugging-in-Visual-Studio)
-- [Typische Anfängerfehler](Typische-Anfaengerfehler)
-- [Wie gehe ich ein Programmierproblem an?](Wie-gehe-ich-ein-Programmierproblem-an)
-- [Code lesen und verstehen](Code-lesen-und-verstehen)
-- [Methoden richtig verwenden](Methoden-richtig-verwenden)
-- [Selbstcheck](Selbstcheck)
-
 - [Grundprinzipien](Grundprinzipien)
+- [Programmieren ist wie Kochen](Programmieren_ist_wie_Kochen)
 - [Glossar](Glossar)
 - [FAQ](FAQ)
-- [Programmieren ist wie Kochen](Programmieren_ist_wie_Kochen)
 - [Datentyp, Datenstruktur, Algorithmus](Datentyp-Datenstruktur-Algorithmus)
 - [Stack und Heap einfach erklärt](Stack-Heap-einfach-erklaert)
 - [Dereferenzierung](Dereferenzierung)
+
+### Lernen & Problemlösen
+
+- [Wie gehe ich ein Programmierproblem an?](Wie-gehe-ich-ein-Programmierproblem-an)
+- [Code lesen und verstehen](Code-lesen-und-verstehen)
+- [Debugging in Visual Studio](Debugging-in-Visual-Studio)
+- [Typische Anfängerfehler](Typische-Anfaengerfehler)
+- [Methoden richtig verwenden](Methoden-richtig-verwenden)
+- [Selbstcheck](Selbstcheck)
 
 ### Cheatsheets
 
@@ -43,10 +45,9 @@
 - [Testing](Testing)
 - [Coding Guidelines](Coding-Guidelines)
 
-### Step-by-Step & Challenges
+### Übungen & Challenges
 
 - [Übungen Block 01 bis 10](Uebungen-Block-01-bis-10)
-
 - [Personenliste mit Array](Personenliste-mit-Array)
 - [OOP Rollenspiel Heldinnen-Akademie](OOP-Rollenspiel-Heldinnen-Akademie)
 - [Superhelden Konsole](Auftrag1_Superhelden_Konsole)
@@ -75,7 +76,3 @@
 - [Hashtable Prinzipien](Hashtable-Prinzipien)
 - [Jagged Array](Jagged-Array)
 - [Binary Search Tree](Binary-Search-Tree)
-
-
-
-

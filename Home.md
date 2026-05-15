@@ -24,17 +24,14 @@ in Ruhe anschauen, ein Beispiel nachbauen oder freiwillig etwas vertiefen möcht
 
 ## Empfohlener Einstieg
 
-- [Debugging in Visual Studio](Debugging-in-Visual-Studio)
-- [Typische Anfängerfehler](Typische-Anfaengerfehler)
-- [Wie gehe ich ein Programmierproblem an?](Wie-gehe-ich-ein-Programmierproblem-an)
-- [Selbstcheck](Selbstcheck)
-
-- [Grundprinzipien](Grundprinzipien)
-- [Glossar](Glossar)
-- [FAQ](FAQ)
-- [Visual Studio Spickzettel](Visual-Studio-Spickzettel)
-- [Git Crashkurs](Git-Crashkurs)
-- [Lernpfade](Lernpfade)
+1. [Lernpfade](Lernpfade)
+2. [Grundprinzipien](Grundprinzipien)
+3. [Glossar](Glossar)
+4. [Visual Studio Spickzettel](Visual-Studio-Spickzettel)
+5. [Wie gehe ich ein Programmierproblem an?](Wie-gehe-ich-ein-Programmierproblem-an)
+6. [Debugging in Visual Studio](Debugging-in-Visual-Studio)
+7. [Typische Anfängerfehler](Typische-Anfaengerfehler)
+8. [Selbstcheck](Selbstcheck)
 
 ## Passend zu den Kursblöcken
 
@@ -79,6 +76,7 @@ Diese Seiten sind interessant, aber nicht nötig, um dem Short-Kurs zu folgen:
 
 Einige Seiten wurden aus dem längeren Vorgängerkurs übernommen und für dieses Zusatz-Wiki kuratiert. Wenn ein Thema
 weiter geht als der Unterricht, ist es als freiwillige Vertiefung gedacht.
+
 
 
 
