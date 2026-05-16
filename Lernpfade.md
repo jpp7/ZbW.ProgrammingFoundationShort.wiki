@@ -29,8 +29,9 @@ Du hast die ersten Blöcke gehört und möchtest sichergehen, dass die Grundlage
 3. [Methoden richtig verwenden](Methoden-richtig-verwenden) – Code sinnvoll aufteilen
 4. [Exception Handling](Exception-Handling) – Fehler abfangen
 5. [Code lesen und verstehen](Code-lesen-und-verstehen) – Fremden Code analysieren
-6. [Übungen Block 01–05](Uebungen-Block-01-bis-10) – Selbst üben
-7. [Selbstcheck Block 01–05](Selbstcheck) – Lücken erkennen
+6. [LINQ Übungen](LINQ-Uebungen) – Collections mit LINQ abfragen üben
+7. [Übungen Block 01–05](Uebungen-Block-01-bis-10) – Selbst üben
+8. [Selbstcheck Block 01–05](Selbstcheck) – Lücken erkennen
 
 ---
 
@@ -39,13 +40,16 @@ Du hast die ersten Blöcke gehört und möchtest sichergehen, dass die Grundlage
 Du arbeitest mit Klassen, Objekten und Vererbung:
 
 1. [OOP – Objektorientierte Programmierung](OOP) – Die vier Säulen verstehen
-2. [Sichtbarkeit, Methoden, Properties, Konstruktoren](CSharp_Sichtbarkeit_Methoden_Properties_Konstruktoren) – Syntax nachschlagen
+2. [Sichtbarkeit, Methoden, Properties, Konstruktoren](CSharp_Sichtbarkeit_Methoden_Properties_Konstruktoren) – Syntax
+   nachschlagen
 3. [Stack und Heap einfach erklärt](Stack-Heap-einfach-erklaert) – Referenzen verstehen
 4. [Dereferenzierung](Dereferenzierung) – null und Referenzvergleich
-5. [Namespaces, Vererbung, Kapselung, Polymorphie](CSharp_Namespaces_Vererbung_Kapselung_Polymorphie) – Vererbung vertiefen
+5. [Namespaces, Vererbung, Kapselung, Polymorphie](CSharp_Namespaces_Vererbung_Kapselung_Polymorphie) – Vererbung
+   vertiefen
 6. [Schlüsselwörter für Klassen](CSharp_Schluesselwoerter_fuer_Klassen) – abstract, sealed, etc.
-7. [Equals richtig überschreiben](CSharp_Equals_richtig_ueberschreiben) – Objektvergleich korrekt implementieren
-8. [Selbstcheck Block 06–09](Selbstcheck) – Lücken erkennen
+7. [Interface vs. Abstrakte Klasse](Interface-vs-Abstrakte-Klasse) – Unterschied und Entscheidungshilfe
+8. [Equals richtig überschreiben](CSharp_Equals_richtig_ueberschreiben) – Objektvergleich korrekt implementieren
+9. [Selbstcheck Block 06–09](Selbstcheck) – Lücken erkennen
 
 ---
 
@@ -77,4 +81,5 @@ Du hast Zeit und möchtest mehr wissen als im Kurs nötig ist:
 
 ## Wenn du nicht weisst, wo anfangen
 
-Mache zuerst den [Selbstcheck](Selbstcheck). Wenn du eine Frage mit „Nein" beantwortest, suche die passende Seite in der Sidebar oder nutze das [Glossar](Glossar).
+Mache zuerst den [Selbstcheck](Selbstcheck). Wenn du eine Frage mit „Nein" beantwortest, suche die passende Seite in der
+Sidebar oder nutze das [Glossar](Glossar).

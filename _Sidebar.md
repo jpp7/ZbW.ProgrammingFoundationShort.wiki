@@ -42,6 +42,7 @@
 - [Sichtbarkeit, Methoden, Properties, Konstruktoren](CSharp_Sichtbarkeit_Methoden_Properties_Konstruktoren)
 - [Schlüsselwörter für Klassen](CSharp_Schluesselwoerter_fuer_Klassen)
 - [Namespaces, Vererbung, Kapselung, Polymorphie](CSharp_Namespaces_Vererbung_Kapselung_Polymorphie)
+- [Interface vs. Abstrakte Klasse](Interface-vs-Abstrakte-Klasse)
 - [Schlüsselwörter C#](Schluesselwoerter-CSharp)
 - [WinForms](WinForms)
 - [LINQ](LINQ)
@@ -51,6 +52,7 @@
 ### Übungen & Challenges
 
 - [Übungen Block 01 bis 10](Uebungen-Block-01-bis-10)
+- [LINQ Übungen](LINQ-Uebungen)
 - [Personenliste mit Array](Personenliste-mit-Array)
 - [OOP Rollenspiel Heldinnen-Akademie](OOP-Rollenspiel-Heldinnen-Akademie)
 - [Superhelden Konsole](Auftrag1_Superhelden_Konsole)
