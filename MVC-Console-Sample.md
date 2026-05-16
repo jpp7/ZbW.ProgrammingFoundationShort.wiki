@@ -175,7 +175,7 @@ Morgen: Datei / Datenbank / API
 ## 🚀 Main (Composition Root)
 
 ```csharp
-void Main()
+static void Main()
 {
     ISpielerLoader loader = new SpielerLoader();
     var (spieler1, spieler2) = loader.Load();

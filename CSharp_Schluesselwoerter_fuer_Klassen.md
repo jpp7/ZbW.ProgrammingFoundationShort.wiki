@@ -39,8 +39,8 @@ Vererbung zusammen.
 Im Beispiel unten siehst du alle genannten Schlüsselwörter im Einsatz.
 
 ```csharp
-// Im gleichen Projekt/Assembly sichtbar
-internal abstract class Animal
+// Von überall sichtbar (public passt zur Verwendung als Lehrbeispiel)
+public abstract class Animal
 {
     // Nur innerhalb von Animal sichtbar
     private string _name;
@@ -65,7 +65,7 @@ internal abstract class Animal
 }
 
 // Kann von Animal erben, weil Animal NICHT sealed ist
-internal class Dog : Animal
+public class Dog : Animal
 {
     public Dog(int age)
     {

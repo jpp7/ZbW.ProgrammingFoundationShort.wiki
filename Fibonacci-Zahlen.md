@@ -80,7 +80,7 @@ Mathematik auf und hat viele praktische Anwendungen.
 
 ## Code Beispiele:
 
-### Rekurisve Berechnung
+### Rekursive Berechnung
 
 Hier ist ein C#-Programm, das die Fibonacci-Zahlen bis zur 40. Stelle berechnet und ausgibt:
 

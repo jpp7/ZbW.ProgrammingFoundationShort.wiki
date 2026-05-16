@@ -22,7 +22,7 @@ diese fahren.
 
 - Lauffaehiges Konsolenprogramm
 - Konsolenausgabe: alle 5 Fahrzeuge werden in einer Schleife ausgegeben.
-- Bauplan (Klasse) für Superhelden
+- Bauplan (Klasse) für Fahrzeuge
 
 ## Nächstes Mal im Unterricht
 

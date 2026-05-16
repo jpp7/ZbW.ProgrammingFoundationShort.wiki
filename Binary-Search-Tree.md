@@ -126,9 +126,9 @@ BinaryTreeNode<T>? Delete(BinaryTreeNode<T>? node, T val)
 Beispiel **In‑Order** (sortiert):
 
 ```csharp
-void InOrder(Node n)
+void InOrder(BinaryTreeNode<T>? n)
 {
-    if (n == null) return;
+    if (n is null) return;
     InOrder(n.Left);
     Console.Write($"{n.Value} ");
     InOrder(n.Right);
@@ -150,7 +150,7 @@ Die Höhe `h` bestimmt die Komplexität: _O(h)_. Idealerweise gilt
     - Per In‑Order in Liste ➜ rekursiv „Middle‑Element“ wählen
     - Laufzeit: _O(n)_, einfacher Code
    ```csharp
-   Node? BuildBalanced(List<T> arr, int lo, int hi) { … }
+   BinaryTreeNode<T>? BuildBalanced(List<T> arr, int lo, int hi) { … }
    ```
 2. **Selbstbalancierende Bäume**
     - **AVL‑Tree**: Höhen­differenz ≤ 1 ➜ Rotationen bei Insert/Delete
