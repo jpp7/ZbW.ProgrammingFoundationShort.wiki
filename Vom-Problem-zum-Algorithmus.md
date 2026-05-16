@@ -312,7 +312,7 @@ BIS AktuelleZiffer > 9
 
 ```csharp
 Console.Write("Zahl eingeben: ");
-string eingabe = Console.ReadLine();
+string eingabe = Console.ReadLine() ?? string.Empty; // null-sicher: leerer String als Fallback
 
 for (int gesuchteZiffer = 1; gesuchteZiffer <= 9; gesuchteZiffer++)
 {

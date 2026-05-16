@@ -64,7 +64,7 @@ int value = multiArray[1,0]; // Direkter Zugriff ohne zusätzliche Dereferenzier
 Console.WriteLine(value); // Ausgabe: 4
 ```
 
-*CodeSample: Mehrdimensonales Array*
+*CodeSample: Mehrdimensionales Array*
 
 ✔ **Vorteil**: Schnellerer Zugriff, da keine Referenzen aufgelöst werden müssen.  
 ❌ **Nachteil**: Weniger flexibel, da jede Zeile gleich viele Elemente haben muss.

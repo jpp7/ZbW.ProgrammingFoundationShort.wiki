@@ -1,7 +1,7 @@
 # FAQ – Häufige Fragen
 
-> **Label:** Kern / Nachschlagen  
-> Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
+> **Label:** Nachschlagen  
+> Kurze Antworten auf häufige Fragen. Ergänzbar nach Bedarf.
 
 Kurze Antworten auf häufige Fragen im Kurskontext. Ergänzbar nach Bedarf.
 

@@ -4,7 +4,7 @@
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
 Wenn man `Equals` falsch überschreibt, verhält sich der Code unlogisch:  
-Objekte sind dann in einer Liste «gleich», aber in einem `Dictionary` ploetzlich nicht mehr auffindbar. Das macht keinen
+Objekte sind dann in einer Liste «gleich», aber in einem `Dictionary` plötzlich nicht mehr auffindbar. Das macht keinen
 Spass beim Debuggen.
 
 Dieses Dokument zeigt ein **einfaches, sauberes Muster** zum Überschreiben von `Equals` (und `GetHashCode`) in einer
@@ -36,7 +36,7 @@ Beispiele:
 2. **Symmetrisch** sein  
    Wenn `a.Equals(b)` `true` ist, dann muss auch `b.Equals(a)` `true` sein.
 
-3. **Transitv** sein  
+3. **Transitiv** sein  
    Wenn `a.Equals(b)` und `b.Equals(c)` `true` sind, dann muss auch `a.Equals(c)` `true` sein.
 
 4. **Konsistent** sein  
@@ -170,9 +170,9 @@ public class Student : IEquatable<Student>
 
 Datenstrukturen wie:
 
-- `Dictionary<TKey, TValü>`
+- `Dictionary<TKey, TValue>`
 - `HashSet<T>`
-- `ConcurrentDictionary<TKey, TValü>`
+- `ConcurrentDictionary<TKey, TValue>`
 
 benutzen intern `GetHashCode`, um Objekte in Buckets einzusortieren.
 
@@ -191,7 +191,7 @@ Die Datenstruktur prüft dann zur Sicherheit noch einmal `Equals`.
 Beim Überschreiben von `Equals`:
 
 - [ ] Überschreibe `public override bool Equals(object? obj)`
-- [ ] Mache zürst einen `ReferenceEquals`-Check
+- [ ] Mache zuerst einen `ReferenceEquals`-Check
 - [ ] Prüfe auf `null`
 - [ ] Prüfe den Typ mit `GetType()`
 - [ ] Cast erst *nach* dem Typcheck
@@ -200,5 +200,4 @@ Beim Überschreiben von `Equals`:
 - [ ] Optional: Implementiere `IEquatable<T>` für den Typ
 - [ ] Optional: überschreibe `==` und `!=` konsistent zu `Equals`
 
-Wenn einer dieser Punkte fehlt, ist die Chance hoch, dass das später im späteren Code richtig unangenehm
-wird.
+Wenn einer dieser Punkte fehlt, ist die Chance hoch, dass das im späteren Code richtig unangenehm werden kann.
