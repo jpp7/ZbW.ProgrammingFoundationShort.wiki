@@ -1,395 +1,173 @@
-# Datenstrukturen im Überblick
+# Datenstrukturen – Überblick
 
-> **Label:** Kern / Vertiefung
-> Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
+> **Label:** Kern / Nachschlagen  
+> **Ziel:** Du kennst die wichtigsten Datenstrukturen, weisst wann du welche verwendest und kannst sie in C# einsetzen.
 
----
-
-## Was ist eine Datenstruktur?
-
-> **Datenstruktur** = Ein Behälter, der Daten organisiert speichert
-> und definiert, **wie** auf sie zugegriffen werden kann.
-
-| Begriff           | Analogie                                |
-|-------------------|-----------------------------------------|
-| Atomarer Datentyp | Ein einzelner Wert (`int`, `char`)      |
-| Datenstruktur     | Ein Behälter für viele Werte mit Regeln |
-
-> **Merksatz:**
-> Datenstruktur = **wo** du etwas lagerst
-> Algorithmus = **was** du damit machst
+Eine Datenstruktur legt fest, **wie Daten organisiert und gespeichert** werden. Die Wahl der richtigen Struktur beeinflusst Lesbarkeit und Effizienz des Programms.
 
 ---
 
-## List\<T\> – Die Einkaufsliste
+## 1. Array
 
-**Analogie:** Eine Einkaufsliste — geordnet, beliebig erweiterbar, alles erlaubt.
-
-| Eigenschaft        | Wert                              |
-|--------------------|-----------------------------------|
-| Geordnet           | ✅ Ja (Index 0, 1, 2, …)           |
-| Duplikate          | ✅ Erlaubt                         |
-| Zugriff            | Per Index `list[i]` → O(1)        |
-| Suche (`Contains`) | O(n) – durchsucht die ganze Liste |
+**Idee:** Feste Anzahl von Elementen gleichen Typs, per Index erreichbar.
 
 ```csharp
-var einkauf = new List<string>();
-einkauf.Add("Milch");
-einkauf.Add("Brot");
-einkauf.Add("Milch"); // Duplikat erlaubt
+int[] scores = new int[5];
+scores[0] = 10;
+scores[1] = 20;
 
-Console.WriteLine(einkauf[0]); // "Milch"
-Console.WriteLine(einkauf.Count); // 3
+string[] names = { "Ada", "Grace", "Linus" };
+Console.WriteLine(names[1]); // "Grace"
 ```
 
-**Wann verwenden?**
-
-- Wenn Reihenfolge wichtig ist
-- Wenn Duplikate vorkommen dürfen
-- Wenn du per Index zugreifen willst
+| Eigenschaft | Wert |
+|---|---|
+| Grösse | Fest (unveränderlich nach Erstellung) |
+| Zugriff per Index | O(1) – sehr schnell |
+| Einfügen/Löschen | Nicht direkt möglich |
+| Geeignet wenn | Anzahl der Elemente bekannt und fix |
 
 ---
 
-## Stack\<T\> – Der Tellerstapel
+## 2. List\<T\>
 
-**Analogie:** Ein Stapel Teller — der zuletzt abgelegte Teller kommt zuerst wieder weg.
-
-> **LIFO** = Last In, First Out
-
-| Operation | Beschreibung       | Komplexität |
-|-----------|--------------------|-------------|
-| `Push()`  | Oben drauflegen    | O(1)        |
-| `Pop()`   | Obersten nehmen    | O(1)        |
-| `Peek()`  | Obersten anschauen | O(1)        |
+**Idee:** Dynamische Liste – wächst und schrumpft bei Bedarf.
 
 ```csharp
-var stapel = new Stack<string>();
-stapel.Push("Teller 1");
-stapel.Push("Teller 2");
-stapel.Push("Teller 3");
+var fruits = new List<string>();
+fruits.Add("Apfel");
+fruits.Add("Banane");
+fruits.Remove("Apfel");
 
-Console.WriteLine(stapel.Pop()); // "Teller 3" – letzter rein, erster raus
-Console.WriteLine(stapel.Peek()); // "Teller 2" – anschauen ohne nehmen
+Console.WriteLine(fruits.Count);  // 1
+Console.WriteLine(fruits[0]);     // "Banane"
+
+foreach (string fruit in fruits)
+    Console.WriteLine(fruit);
 ```
 
-**Wann verwenden?**
-
-- Rückgängig-Funktion (Undo)
-- Navigations-History (Browser Zurück-Button)
-- Rekursion nachbilden
-
----
-
-## Queue\<T\> – Die Warteschlange
-
-**Analogie:** Eine Kassenschlange — wer zuerst kommt, wird zuerst bedient.
-
-> **FIFO** = First In, First Out
-
-| Operation   | Beschreibung         | Komplexität |
-|-------------|----------------------|-------------|
-| `Enqueue()` | Hinten anstellen     | O(1)        |
-| `Dequeue()` | Vorne herausnehmen   | O(1)        |
-| `Peek()`    | Vordersten anschauen | O(1)        |
-
-```csharp
-var schlange = new Queue<string>();
-schlange.Enqueue("Anna");
-schlange.Enqueue("Ben");
-schlange.Enqueue("Clara");
-
-Console.WriteLine(schlange.Dequeue()); // "Anna" – erste rein, erste raus
-Console.WriteLine(schlange.Peek()); // "Ben"
-```
-
-**Wann verwenden?**
-
-- Aufgaben in Reihenfolge abarbeiten (Druckerwarteschlange)
-- Nachrichten-Verarbeitung
-- Breadth-First Search (Graphen)
+| Eigenschaft | Wert |
+|---|---|
+| Grösse | Dynamisch |
+| Zugriff per Index | O(1) |
+| Einfügen am Ende | O(1) amortisiert |
+| Suchen (Contains) | O(n) |
+| Geeignet wenn | Anzahl der Elemente unbekannt oder ändert sich |
 
 ---
 
-## HashSet\<T\> – Die Gästeliste
+## 3. Dictionary\<TKey, TValue\>
 
-**Analogie:** Eine Gästeliste — jeder Name nur einmal, sofortige Prüfung ob jemand drauf steht.
-
-| Eigenschaft   | Wert                   |
-|---------------|------------------------|
-| Geordnet      | ❌ Nein                 |
-| Duplikate     | ❌ Nicht möglich        |
-| Zugriff/Suche | O(1) – direkt per Hash |
+**Idee:** Schlüssel-Wert-Paare – finde einen Wert direkt über seinen Schlüssel.
 
 ```csharp
-var gaeste = new HashSet<string>();
-gaeste.Add("Anna");
-gaeste.Add("Ben");
-gaeste.Add("Anna"); // wird ignoriert – bereits drin
+var capitals = new Dictionary<string, string>();
+capitals["Switzerland"] = "Bern";
+capitals["Germany"]     = "Berlin";
 
-Console.WriteLine(gaeste.Count); // 2
-Console.WriteLine(gaeste.Contains("Ben")); // true → O(1)!
-```
+Console.WriteLine(capitals["Switzerland"]); // "Bern"
 
-**Wann verwenden?**
-
-- Eindeutige Werte sicherstellen
-- Schnell prüfen ob etwas vorhanden ist
-- Duplikate entfernen
-
-> Erinnerung: `HashSet.Contains()` ist **O(1)** vs. `List.Contains()` mit **O(n)**
-> → [Big-O-Notation](Big-O-Notation)
-
----
-
-## Dictionary\<K, V\> – Das Telefonbuch
-
-**Analogie:** Ein Telefonbuch — du suchst einen Namen (Key) und findest sofort die Nummer (Value).
-
-| Eigenschaft | Wert               |
-|-------------|--------------------|
-| Geordnet    | ❌ Nein (nach Key)  |
-| Duplikate   | ❌ Kein Key doppelt |
-| Zugriff     | O(1) per Key       |
-
-```csharp
-var telefonbuch = new Dictionary<string, string>();
-telefonbuch["Anna"] = "079 111 22 33";
-telefonbuch["Ben"] = "079 444 55 66";
-
-Console.WriteLine(telefonbuch["Anna"]); // "079 111 22 33"
-
-// Sicherer Zugriff:
-if (telefonbuch.TryGetValue("Clara", out string nummer))
- Console.WriteLine(nummer);
+// Sicher prüfen ob Schlüssel existiert:
+if (capitals.TryGetValue("France", out string capital))
+    Console.WriteLine(capital);
 else
- Console.WriteLine("Nicht gefunden");
+    Console.WriteLine("Nicht gefunden.");
+
+// Über alle Einträge iterieren:
+foreach (var entry in capitals)
+    Console.WriteLine($"{entry.Key}: {entry.Value}");
 ```
 
-**Wann verwenden?**
-
-- Zuordnung von Schlüssel → Wert
-- Schnelles Nachschlagen (Wörterbuch, Cache, Konfiguration)
-- Häufigkeiten zählen
+| Eigenschaft | Wert |
+|---|---|
+| Zugriff per Schlüssel | O(1) im Mittel |
+| Schlüssel müssen eindeutig sein | Ja |
+| Geeignet wenn | Schnelles Nachschlagen über einen Schlüssel nötig |
 
 ---
 
-## Singly Linked List – Die Schnitzeljagd
+## 4. Stack\<T\>
 
-> ⚠️ **Kein eingebauter Typ in C#** — muss selbst implementiert werden.
-> In der Praxis wird stattdessen `LinkedList<T>` verwendet (= Doubly Linked List).
-> Der Abschnitt hier zeigt das **Konzept** dahinter.
-
-**Analogie:** Eine Schnitzeljagd — jeder Hinweis zeigt nur zum nächsten, zurück gibt es keinen Weg.
-
-> Jeder **Knoten** speichert einen Wert und einen Zeiger auf den **nächsten** Knoten.
-
-```
-[Anna] → [Ben] → [Clara] → [null]
-```
-
-| Eigenschaft       | Wert                              |
-|-------------------|-----------------------------------|
-| Zugriff per Index | O(n) – muss von vorne durchlaufen |
-| Einfügen vorne    | O(1)                              |
-| Einfügen hinten   | O(n) – muss bis ans Ende laufen   |
-| Löschen           | O(n) – Element zuerst suchen      |
+**Idee:** LIFO – Last In, First Out. Das zuletzt Hinzugefügte kommt zuerst heraus (wie ein Tellerstapel).
 
 ```csharp
-// Knotenklasse
-public class Node<T>
-{
- public T Value { get; set; }
- public Node<T> Next { get; set; }
+var stack = new Stack<string>();
+stack.Push("Erster");
+stack.Push("Zweiter");
+stack.Push("Dritter");
 
- public Node(T value) => Value = value;
-}
-
-// Aufbau
-var anna = new Node<string>("Anna");
-var ben = new Node<string>("Ben");
-var clara = new Node<string>("Clara");
-
-anna.Next = ben;
-ben.Next = clara;
-// clara.Next bleibt null → Ende der Liste
-
-// Durchlaufen
-var current = anna;
-while (current != null)
-{
- Console.WriteLine(current.Value);
- current = current.Next;
-}
-// Anna → Ben → Clara
+Console.WriteLine(stack.Peek()); // "Dritter" – nur schauen, nicht entfernen
+Console.WriteLine(stack.Pop());  // "Dritter" – entfernen und zurückgeben
+Console.WriteLine(stack.Count);  // 2
 ```
 
-> In der Praxis würde man die Knoten in eine eigene Listenklasse kapseln.
-> C# bietet dafür `LinkedList<T>` — eine fertige Doubly Linked List (siehe nächster Abschnitt).
-
-**Wann verwenden?**
-
-- Häufiges Einfügen/Löschen am Anfang
-- Wenn Speicher dynamisch wachsen soll
-- Wenn kein wahlfreier Zugriff (Index) gebraucht wird
+| Eigenschaft | Wert |
+|---|---|
+| Reihenfolge | LIFO |
+| Push / Pop | O(1) |
+| Geeignet wenn | Rückgängig-Funktion, Aufrufstapel, Klammerprüfung |
 
 ---
 
-## Doubly Linked List – Die Zweispurstrasse
+## 5. Queue\<T\>
 
-**Analogie:** Eine Zweispurstrasse — du kannst vorwärts *und* rückwärts fahren.
-
-> Jeder **Knoten** speichert einen Wert, einen Zeiger auf den **nächsten** und den **vorherigen** Knoten.
-
-```
-null ← [Anna] ⇄ [Ben] ⇄ [Clara] → null
-```
-
-| Eigenschaft              | Wert |
-|--------------------------|------|
-| Vorwärts traversieren    | O(n) |
-| Rückwärts traversieren   | O(n) |
-| Einfügen vorne/hinten    | O(1) |
-| Löschen (Knoten bekannt) | O(1) |
+**Idee:** FIFO – First In, First Out. Das zuerst Hinzugefügte kommt zuerst heraus (wie eine Warteschlange).
 
 ```csharp
-// In C# ist LinkedList<T> eine Doubly Linked List
-var liste = new LinkedList<string>();
+var queue = new Queue<string>();
+queue.Enqueue("Erster");
+queue.Enqueue("Zweiter");
+queue.Enqueue("Dritter");
 
-liste.AddLast("Anna");
-liste.AddLast("Ben");
-liste.AddLast("Clara");
-
-// Vorwärts
-foreach (var name in liste)
- Console.Write(name + " "); // Anna Ben Clara
-
-// Rückwärts
-var node = liste.Last;
-while (node != null)
-{
- Console.Write(node.Value + " "); // Clara Ben Anna
- node = node.Previous;
-}
-
-// Einfügen in der Mitte
-var ben = liste.Find("Ben");
-liste.AddAfter(ben, "Diana"); // Anna Ben Diana Clara
+Console.WriteLine(queue.Peek());    // "Erster" – nur schauen
+Console.WriteLine(queue.Dequeue()); // "Erster" – entfernen
+Console.WriteLine(queue.Count);     // 2
 ```
 
-**Wann verwenden?**
-
-- Vorwärts *und* rückwärts navigieren (z.B. Media-Player Playlist)
-- Häufiges Einfügen/Löschen in der Mitte
-- Implementierung von Deque (Double-Ended Queue)
+| Eigenschaft | Wert |
+|---|---|
+| Reihenfolge | FIFO |
+| Enqueue / Dequeue | O(1) |
+| Geeignet wenn | Aufgabenwarteschlange, Druckaufträge, BFS-Algorithmus |
 
 ---
 
-## Binary Tree – Der Stammbaum
+## 6. HashSet\<T\>
 
-**Analogie:** Ein Stammbaum — jeder Knoten hat maximal zwei Kinder (links und rechts).
-
-> **Binary Search Tree (BST):** linkes Kind < Elternknoten < rechtes Kind
-
-| Eigenschaft | Wert                                    |
-|-------------|-----------------------------------------|
-| Geordnet    | ✅ Ja (BST: aufsteigend links → rechts)  |
-| Duplikate   | ❌ Nein (im BST)                         |
-| Suche       | O(log n) – bei ausgeglichenem Baum      |
-| Worst Case  | O(n) – bei entartetem Baum (alle links) |
-
-```
- 8
- / \
- 3 10
- / \ \
- 1 6 14
- / \
- 4 7
-```
-
-*Suche nach 6: 8 → 3 → 6 — nur 3 Schritte statt alle 7 durchsuchen*
+**Idee:** Menge von eindeutigen Werten – keine Duplikate, keine Reihenfolge.
 
 ```csharp
-// In C#: SortedSet<T> verwendet intern einen Red-Black Tree (ausgeglichener BST)
-var baum = new SortedSet<int> { 8, 3, 10, 1, 6, 14, 4, 7 };
+var tags = new HashSet<string>();
+tags.Add("C#");
+tags.Add("OOP");
+tags.Add("C#"); // wird ignoriert – bereits vorhanden
 
-foreach (var zahl in baum)
- Console.Write(zahl + " "); // 1 3 4 6 7 8 10 14 – automatisch sortiert!
-
-Console.WriteLine(baum.Contains(6)); // true → O(log n)
+Console.WriteLine(tags.Count);         // 2
+Console.WriteLine(tags.Contains("OOP")); // true – O(1)
 ```
 
-**Wann verwenden?**
-
-- Sortierte Daten mit schneller Suche
-- Wenn häufig eingefügt und gelöscht wird
-- Hierarchische Strukturen (Dateisystem, XML)
+| Eigenschaft | Wert |
+|---|---|
+| Duplikate | Nicht erlaubt |
+| Contains | O(1) |
+| Reihenfolge | Nicht garantiert |
+| Geeignet wenn | Duplikate verhindern, schnelles Membership-Check |
 
 ---
 
-## Heap – Der Prioritätsberg
+## 7. Schneller Vergleich
 
-**Analogie:** Eine Notaufnahme — der Patient mit der höchsten Priorität kommt immer zuerst dran, egal wann er angekommen
-ist.
-
-> **Min-Heap:** Das kleinste Element liegt immer oben
-> **Max-Heap:** Das grösste Element liegt immer oben
-
-| Operation         | Komplexität |
-|-------------------|-------------|
-| Minimum/Maximum   | O(1)        |
-| Einfügen          | O(log n)    |
-| Minimum entfernen | O(log n)    |
-
-```
-Min-Heap:
- 1
- / \
- 3 5
- / \
- 4 8
-```
-
-*Das kleinste Element (1) liegt immer an der Wurzel — sofortiger Zugriff.*
-
-```csharp
-// In C#: PriorityQueue<TElement, TPriority>
-var notaufnahme = new PriorityQueue<string, int>();
-
-notaufnahme.Enqueue("Kopfschmerzen", 3); // Priorität 3 = niedrig
-notaufnahme.Enqueue("Herzinfarkt", 1); // Priorität 1 = höchste
-notaufnahme.Enqueue("Armbruch", 2); // Priorität 2 = mittel
-
-Console.WriteLine(notaufnahme.Dequeue()); // "Herzinfarkt" – höchste Priorität zuerst
-Console.WriteLine(notaufnahme.Dequeue()); // "Armbruch"
-Console.WriteLine(notaufnahme.Dequeue()); // "Kopfschmerzen"
-```
-
-**Wann verwenden?**
-
-- Aufgaben nach Priorität abarbeiten (Task-Scheduler, Dijkstra)
-- Wenn du immer das kleinste/grösste Element brauchst
-- Heap Sort
+| Struktur | Grösse | Zugriff | Reihenfolge | Hauptvorteil |
+|---|---|---|---|---|
+| `Array` | Fest | O(1) per Index | Ja | Schnell, einfach |
+| `List<T>` | Dynamisch | O(1) per Index | Ja | Flexibel, allgemein |
+| `Dictionary<K,V>` | Dynamisch | O(1) per Key | Nein | Schnelles Nachschlagen |
+| `Stack<T>` | Dynamisch | Nur Top | LIFO | Undo, Rekursion |
+| `Queue<T>` | Dynamisch | Nur Front | FIFO | Warteschlange |
+| `HashSet<T>` | Dynamisch | O(1) Contains | Nein | Eindeutigkeit prüfen |
 
 ---
 
-## Entscheidungshilfe
+## Merksatz
 
-| Ich brauche…                                  | Datenstruktur      |
-|-----------------------------------------------|--------------------|
-| Geordnete Liste, Duplikate erlaubt            | `List<T>`          |
-| Nur eindeutige Werte, schnelle Suche          | `HashSet<T>`       |
-| Schlüssel → Wert Zuordnung                    | `Dictionary<K,V>`  |
-| LIFO (letztes zuerst)                         | `Stack<T>`         |
-| FIFO (erstes zuerst)                          | `Queue<T>`         |
-| Häufiges Einfügen/Löschen vorne, nur vorwärts | Singly Linked List |
-| Vorwärts & rückwärts navigieren               | `LinkedList<T>`    |
-| Sortierte Daten, schnelles Suchen/Einfügen    | `SortedSet<T>`     |
-| Immer das kleinste/grösste Element zuerst     | `PriorityQueue<>`  |
-
----
-
-## Verwandte Themen
-
-- [Vom-Problem-zum-Algorithmus](Vom-Problem-zum-Algorithmus) – Algorithmus-Bausteine und Vorgehen
-- [Big-O-Notation](Big-O-Notation) – Warum die Wahl der Datenstruktur die Performance entscheidet
+> Wähle die Datenstruktur nach dem, **was du mit den Daten machen willst** – nicht nach dem, was du kennst.

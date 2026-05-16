@@ -1,80 +1,140 @@
-# Dereferenzierung in der Programmierung
+# Dereferenzierung, null und Referenzvergleich
 
-> **Label:** Kern / Nachschlagen
-> Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
-
-## Was bedeutet Dereferenzierung?
-
-**Dereferenzierung** bedeutet, dass eine **Speicheradresse aufgelöst wird, um auf den tatsächlichen Wert zuzugreifen**.
-Dies tritt auf, wenn eine **Referenz (Pointer, Zeiger oder Objektverweis)** verwendet wird, um auf die gespeicherten
-Daten zuzugreifen.
+> **Label:** Kern / Nachschlagen  
+> **Ziel:** Du verstehst den Unterschied zwischen Wert und Referenz, kannst null korrekt prüfen und weisst, wann == und Equals unterschiedliche Ergebnisse liefern.
 
 ---
 
-## Beispiel in C#
+## 1. Referenztypen vs. Wertetypen
+
+In C# gibt es zwei grundlegend verschiedene Arten von Typen:
+
+| Typ | Beispiele | Gespeichert auf | Was wird übergeben? |
+|---|---|---|---|
+| **Wertetyp** | `int`, `double`, `bool`, `struct` | Stack | Kopie des Wertes |
+| **Referenztyp** | `string`, Klassen, Arrays | Heap | Referenz (Adresse) |
 
 ```csharp
-int[] numbers = new int[] { 1, 2, 3 }; // Ein Array wird erstellt
-int[] reference = numbers; // reference zeigt auf dasselbe Array
+// Wertetyp – Kopie
+int a = 5;
+int b = a;  // b ist eine Kopie
+b = 10;
+Console.WriteLine(a); // 5 – unverändert
 
-reference[0] = 42; // Dereferenzierung: Greift auf das erste Element des Arrays zu
-
-Console.WriteLine(numbers[0]); // Ausgabe: 42 (da reference und numbers dasselbe Array referenzieren)
+// Referenztyp – dieselbe Adresse
+var list1 = new List<int> { 1, 2, 3 };
+var list2 = list1;   // list2 zeigt auf dasselbe Objekt
+list2.Add(4);
+Console.WriteLine(list1.Count); // 4 – list1 wurde auch verändert!
 ```
-
-Hier passiert eine **Dereferenzierung**, wenn `reference[0]` auf das **erste Element des Arrays zugreift**.
 
 ---
 
-## Dereferenzierung in Bezug auf Jagged Arrays
+## 2. Was ist null?
 
-Ein **Jagged Array (`int[][]`)** ist ein Array von Arrays. Jedes Element ist ein Verweis auf ein anderes Array. Daher
-muss das Programm **mehrere Dereferenzierungen durchführen**, um auf ein einzelnes Element zuzugreifen.
-
-**Beispiel:**
+`null` bedeutet: Diese Variable zeigt auf **kein Objekt**. Sie ist leer.
 
 ```csharp
-int[][] jaggedArray = new int[2][];
-jaggedArray[0] = new int[] { 1, 2, 3 };
-jaggedArray[1] = new int[] { 4, 5 };
+string? name = null; // keine Referenz auf ein Objekt
 
-int value = jaggedArray[1][0]; // Dereferenzierung: Greift auf das erste Element des zweiten Arrays zu
-Console.WriteLine(value); // Ausgabe: 4
+// Zugriff ohne Prüfung führt zu NullReferenceException:
+// Console.WriteLine(name.Length); // ❌ Absturz!
+
+// Korrekt: erst prüfen
+if (name != null)
+{
+    Console.WriteLine(name.Length); // ✅
+}
 ```
-
-*CodeSample: Dereferenzierung*
-
-Hier erfolgt die Dereferenzierung in zwei Schritten:
-
-1. `jaggedArray[1]` → Holt das innere Array `{4, 5}`
-2. `jaggedArray[1][0]` → Holt das erste Element (`4`)
 
 ---
 
-## Unterschied zu einem Mehrdimensionalen Array
-
-Ein **mehrdimensionales Array (`int[,]`)** speichert seine Werte in einem **zusammenhängenden Speicherblock**, sodass
-keine zusätzliche Dereferenzierung notwendig ist.
-
-**Beispiel:**
+## 3. Null-Prüfung – verschiedene Varianten
 
 ```csharp
-int[,] multiArray = new int[2,3] { {1, 2, 3}, {4, 5, 6} };
-int value = multiArray[1,0]; // Direkter Zugriff ohne zusätzliche Dereferenzierung
-Console.WriteLine(value); // Ausgabe: 4
+string? input = Console.ReadLine();
+
+// Variante 1: klassisch
+if (input != null)
+    Console.WriteLine(input.ToUpper());
+
+// Variante 2: string.IsNullOrEmpty
+if (!string.IsNullOrEmpty(input))
+    Console.WriteLine(input.ToUpper());
+
+// Variante 3: Null-conditional operator ?.
+Console.WriteLine(input?.ToUpper()); // gibt null zurück statt Exception
+
+// Variante 4: Null-coalescing operator ??
+string result = input ?? "Kein Wert"; // Fallback wenn null
 ```
-
-*CodeSample: Mehrdimensionales Array*
-
-✔ **Vorteil**: Schnellerer Zugriff, da keine Referenzen aufgelöst werden müssen.
-❌ **Nachteil**: Weniger flexibel, da jede Zeile gleich viele Elemente haben muss.
 
 ---
 
-## Zusammenfassung
+## 4. Referenzvergleich vs. Wertvergleich
 
-✅ **Dereferenzierung** bedeutet, dass eine **Speicheradresse aufgelöst wird, um auf den gespeicherten Wert zuzugreifen
-**.
-✅ **Jagged Arrays** benötigen mehrere Dereferenzierungen, da jedes Element ein Verweis auf ein anderes Array ist.
-✅ **Mehrdimensionale Arrays** benötigen keine zusätzlichen Dereferenzierungen, weil alle Daten in einem
-zusammenhängenden Speicherblock liegen.
+Das ist ein häufiger Fehler beim Einstieg: Vergleichst du zwei Objekte mit `==`, prüfst du standardmässig, ob sie **dieselbe Speicheradresse** haben – nicht ob sie **gleiche Inhalte** haben.
+
+```csharp
+// string – Sonderfall: == vergleicht den Inhalt (weil überschrieben)
+string s1 = "Hallo";
+string s2 = "Hallo";
+Console.WriteLine(s1 == s2);     // true – Inhalt gleich
+Console.WriteLine(s1.Equals(s2)); // true
+
+// Eigene Klasse – == vergleicht Referenz, nicht Inhalt
+var p1 = new Person { Name = "Ada" };
+var p2 = new Person { Name = "Ada" };
+Console.WriteLine(p1 == p2);      // false – zwei verschiedene Objekte
+Console.WriteLine(p1.Equals(p2)); // false (ausser Equals ist überschrieben)
+
+// Dieselbe Referenz
+var p3 = p1;
+Console.WriteLine(p1 == p3); // true – zeigen auf dasselbe Objekt
+```
+
+---
+
+## 5. Dereferenzierung
+
+Dereferenzierung bedeutet: Über eine Referenz auf das Objekt zugreifen, auf das sie zeigt.
+
+```csharp
+var person = new Person { Name = "Ada", Age = 36 };
+// person ist die Referenz (Adresse)
+// person.Name dereferenziert: gehe zur Adresse und lies das Feld Name
+
+Console.WriteLine(person.Name); // Dereferenzierung + Zugriff auf Name
+```
+
+Wenn `person` null ist und du trotzdem darauf zugreifst: **NullReferenceException**.
+
+---
+
+## 6. Typischer Fehler: NullReferenceException
+
+```csharp
+Person? FindPerson(string name)
+{
+    // ... sucht in einer Liste – kann null zurückgeben
+    return null;
+}
+
+var found = FindPerson("Bob");
+
+// ❌ Gefährlich – found könnte null sein
+Console.WriteLine(found.Name);
+
+// ✅ Korrekt
+if (found != null)
+    Console.WriteLine(found.Name);
+
+// ✅ Modernes C# mit ?.
+Console.WriteLine(found?.Name ?? "Nicht gefunden");
+```
+
+---
+
+## Merksatz
+
+> Eine Referenz ist wie eine Adresse. `null` bedeutet: Es gibt kein Haus unter dieser Adresse. Bevor du klingelst, prüfe ob die Adresse gültig ist.

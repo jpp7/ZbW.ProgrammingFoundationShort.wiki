@@ -1,360 +1,175 @@
 # Vom Problem zum Algorithmus
 
-> **Label:** Kern / Vertiefung
-> Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
+> **Label:** Kern / Nachschlagen  
+> **Ziel:** Du kannst ein Problem in lösbare Schritte zerlegen und daraus einen Algorithmus formulieren.
+
+Ein Algorithmus ist eine endliche Folge von eindeutigen Schritten, die ein Problem lösen. Bevor du Code schreibst, hilft es, den Algorithmus zuerst in Worten zu formulieren.
 
 ---
 
-## Alles beginnt mit einer Pizza
+## 1. Problemanalyse: Was genau soll gelöst werden?
 
-Stell dir vor, du erklärst jemandem telefonisch wie man eine Pizza macht.
+Stelle dir diese Fragen:
 
-Du kannst nicht zeigen. Du kannst nur beschreiben.
+- Was sind die **Eingaben**? (Was weiss ich?)
+- Was ist die **Ausgabe**? (Was will ich wissen?)
+- Gibt es **Randfälle**? (Leere Liste, Nullwert, negative Zahl?)
 
-```
-1. Teig ausrollen
-2. Sauce draufstreichen
-3. Käse drauf
-4. Bei 220°C, 15 Minuten backen
-```
+**Beispiel:** Finde die grösste Zahl in einer Liste.
 
-Glückwunsch – du hast gerade einen **Algorithmus** geschrieben.
-
-> **Algorithmus** = Eine Schritt-für-Schritt-Anleitung, die so präzise ist,
-> dass sie jemand anderes (oder ein Computer) blind ausführen kann.
-
----
-
-## Eigenschaften eines Algorithmus
-
-Ein echter Algorithmus muss drei Bedingungen erfüllen:
-
-| Eigenschaft          | Bedeutung                                                                                                 |
-|----------------------|-----------------------------------------------------------------------------------------------------------|
-| **Determiniertheit** | Bei gleichen Eingabewerten kommt immer dasselbe Ergebnis heraus                                           |
-| **Determinismus**    | Die Abfolge der Anweisungen ist eindeutig – bei gleichen Eingaben werden die gleichen Schritte ausgeführt |
-| **Terminierung**     | Der Algorithmus muss bei jeder Eingabe irgendwann enden – keine Endlosschleifen                           |
-
-> **Merksatz:**
-> Determiniertheit = gleiches **Ergebnis**
-> Determinismus = gleicher **Weg**
-> Terminierung = er **endet** immer
-
-### Gegenbeispiel: fehlende Terminierung
-
-```csharp
-// ⚠️ Kein echter Algorithmus – terminiert nie
-while (true)
- pizza.Backen();
-```
-
-```csharp
-// ✅ Korrekt – hat eine Abbruchbedingung
-while (!pizza.KaeseIstGoldbraun())
- pizza.Backen();
+```text
+Eingabe:  Eine Liste von ganzen Zahlen, z. B. [3, 7, 2, 9, 1]
+Ausgabe:  Die grösste Zahl (9)
+Randfälle: Leere Liste? Liste mit nur einem Element?
 ```
 
 ---
 
-## Wo kommen die Daten hin? → Datenstrukturen
+## 2. Algorithmus in Schritten formulieren
 
-Bevor du kochst, brauchst du Behälter:
+Schreibe den Lösungsweg in einfacher Sprache (Pseudocode), bevor du C# schreibst:
 
-- Schüssel für den Teig
-- Topf für die Sauce
-- Blech für die Pizza
-
-Im Computer heissen diese Behälter **Datenstrukturen**.
-
-| Datenstruktur     | Analogie      | Eigenschaft                |
-|-------------------|---------------|----------------------------|
-| `List<T>`         | Einkaufsliste | Geordnet, alles erlaubt    |
-| `Stack<T>`        | Tellerstapel  | Letztes rein = erstes raus |
-| `Queue<T>`        | Warteschlange | Erstes rein = erstes raus  |
-| `HashSet<T>`      | Gästeliste    | Jeder Name nur einmal      |
-| `Dictionary<K,V>` | Telefonbuch   | Name → Nummer              |
-
-> **Merksatz:**
-> Datenstruktur = **wo** du etwas lagerst
-> Algorithmus = **was** du damit machst
+```text
+1. Setze "maximum" auf das erste Element der Liste.
+2. Gehe durch alle weiteren Elemente:
+   - Ist das aktuelle Element grösser als "maximum"?
+   - Wenn ja: setze "maximum" auf das aktuelle Element.
+3. Gib "maximum" zurück.
+```
 
 ---
 
-## Warum das wichtig ist – ein krasses Beispiel
-
-Gleicher Code, andere Datenstruktur – **600x Unterschied**:
+## 3. Vom Pseudocode zum C#-Code
 
 ```csharp
-// Mit List → > 30 Sekunden | O(n)
-var ipsSeen = new List<string>();
-if (!ipsSeen.Contains(ip)) // Durchsucht jedes Mal die GANZE Liste
- ipsSeen.Add(ip);
-
-// Mit HashSet → ≈ 0.05 Sekunden | O(1)
-var ipsSeen = new HashSet<string>();
-if (!ipsSeen.Contains(ip)) // Direkter Zugriff, egal wie gross
- ipsSeen.Add(ip);
-```
-
-| Datenstruktur | Operation  | O-Notation | Bedeutung                                  |
-|---------------|------------|------------|--------------------------------------------|
-| `List<T>`     | `Contains` | **O(n)**   | Aufwand wächst linear mit der Listengrösse |
-| `HashSet<T>`  | `Contains` | **O(1)**   | Konstanter Aufwand, egal wie gross         |
-
-> **O(n)** bei 50'000 Einträgen = 50'000 Vergleiche
-> **O(1)** bei 50'000 Einträgen = 1 Zugriff
-
-**Warum?**
-
-```
-List: [IP1] [IP2] [IP3] ... [IP50000] ← jedes Mal von vorne suchen
-HashSet: IP → Hash → direkter Speicherort ← sofort gefunden
-```
-
-> Die Wahl der Datenstruktur **verändert alles**.
-
----
-
-## Die 7 Bausteine eines Algorithmus
-
-Jeder Algorithmus – egal wie komplex – besteht nur aus diesen 7 Teilen:
-
-### 1. Elementare Operation
-
-Der kleinste unteilbare Schritt.
-
-```csharp
-int x = 5;
-```
-
-### 2. Sequenz – nacheinander
-
-```
-Teig ausrollen → Sauce drauf → Käse drauf
-```
-
-```csharp
-TeigAusrollen();
-SauceAuftragen();
-KaeseDrauf();
-```
-
-### 3. Bedingung – nur wenn...
-
-```
-Wenn Käse zu wenig → mehr Käse drauf
-```
-
-```csharp
-if (pizza.KaeseMenge < 200)
- pizza.KaeseDrauf(200);
-```
-
-### 4. Schleife – solange bis...
-
-```
-Backen bis der Käse goldbraun ist
-```
-
-```csharp
-while (!pizza.KaeseIstGoldbraun())
- pizza.Backen();
-```
-
-### 5. Unterprogramm – auslagern
-
-```
-Sauce nach Rezept auf Seite 42 zubereiten
-```
-
-```csharp
-void BereiteSauce() { ... }
-BereiteSauce(); // Aufruf
-```
-
-### 6. Rekursion – sich selbst aufrufen
-
-```
-Schneide die Pizza in Stücke.
-Falls ein Stück noch zu gross → wieder schneiden.
-```
-
-```csharp
-void Schneide(Pizzastueck s)
+public static int FindMaximum(List<int> numbers)
 {
- if (s.Groesse <= 10) return; // ← Abbruchbedingung! Immer nötig!
- foreach (var teil in s.Halbieren())
- Schneide(teil);
+    if (numbers.Count == 0)
+        throw new ArgumentException("Die Liste darf nicht leer sein.");
+
+    int maximum = numbers[0]; // Schritt 1
+
+    foreach (int number in numbers) // Schritt 2
+    {
+        if (number > maximum)
+            maximum = number;
+    }
+
+    return maximum; // Schritt 3
 }
 ```
 
-### 7. Parallelität – gleichzeitig
+---
 
-```
-Ich rolle den Teig, du bereitest die Sauce
-```
+## 4. Häufige Algorithmus-Muster
+
+### Suchen (Linear Search)
+
+Gehe jedes Element durch, bis du das gesuchte findest:
 
 ```csharp
-Task.Run(() => TeigAusrollen());
-Task.Run(() => SauceVorbereiten());
-```
-
----
-
-## Wie entwickle ich einen Algorithmus?
-
-### Die Methode: Schrittweises Verfeinern
-
-**Grundfrage:**
-> „Wie würde ich das lösen, wenn *ich* der Computer wäre?"
-
-**Nicht:** Welche Sprache nutze ich?
-**Sondern:** Was tue ich, Schritt für Schritt?
-
-### Der Prozess in 4 Phasen:
-
-```
-┌─────────────────────────────────────┐
-│ 1. SCHNITTSTELLE │
-│ Was rein? Was raus? │
-└──────────────┬──────────────────────┘
- │
-┌──────────────▼──────────────────────┐
-│ 2. GROB MODELLIEREN │
-│ Ablauf skizzieren (Papier!) │
-└──────────────┬──────────────────────┘
- │
-┌──────────────▼──────────────────────┐
-│ 3. OPTIMIEREN │
-│ Wiederholungen → Schleifen │
-│ Ähnliches → zusammenfassen │
-└──────────────┬──────────────────────┘
- │
-┌──────────────▼──────────────────────┐
-│ 4. UNKLARES KLÄREN │
-│ ToDo-Liste: Was weiss ich noch │
-│ nicht wie man es umsetzt? │
-└──────────────┬──────────────────────┘
- │
- Alles klar? → Code schreiben
- Noch unklar? → zurück zu 3.
-```
-
----
-
-## Durchgespieltes Beispiel
-
-### Die Aufgabe
-
-> Lies eine Ganzzahl ein. Gib die Ziffern **aufsteigend sortiert** aus.
-> **0 und 5** werden nie ausgegeben.
-
-```
-Input: 450576231
-Output: 1 2 3 4 6 7
-```
-
----
-
-### Phase 1 – Schnittstelle
-
-|                  |                        |
-|------------------|------------------------|
-| **Eingabe**      | Eine Ganzzahl          |
-| **Verarbeitung** | Sortieren, 0+5 filtern |
-| **Ausgabe**      | Ziffern ausgeben       |
-
----
-
-### Phase 2 – Grob modellieren
-
-*Wie würdest du das von Hand machen?*
-
-```
-Schreibe Zahl auf ein Blatt
-Suche die 1 → schreibe sie auf falls vorhanden
-Suche die 2 → schreibe sie auf falls vorhanden
-Suche die 3 → ...
-...bis 9
-```
-
----
-
-### Phase 3 – Optimieren
-
-Das ist eine **Schleife**! Und 0+5 überspringen ist eine **Bedingung**:
-
-```
-AktuelleZiffer = 1
-
-WIEDERHOLE:
- Falls AktuelleZiffer == 5 → überspringen
- Gehe durch alle Ziffern der Eingabe
- Falls Ziffer == AktuelleZiffer → ausgeben
- AktuelleZiffer + 1
-BIS AktuelleZiffer > 9
-```
-
----
-
-### Phase 4 – Unklares klären
-
-| Frage                      | Antwort                    |
-|----------------------------|----------------------------|
-| Wie Zahl einlesen?         | `Console.ReadLine()`       |
-| Was ist eine "Stelle"?     | Eine Variable              |
-| Wie Ziffer aus Zahl holen? | Durch den String iterieren |
-| Wie ausgeben?              | `Console.Write()`          |
-
----
-
-### Fertiger Code
-
-```csharp
-Console.Write("Zahl eingeben: ");
-string eingabe = Console.ReadLine() ?? string.Empty; // null-sicher: leerer String als Fallback
-
-for (int gesuchteZiffer = 1; gesuchteZiffer <= 9; gesuchteZiffer++)
+public static int LinearSearch(int[] arr, int target)
 {
- // Schleife startet bei 1 → 0 wird automatisch ausgeschlossen
- if (gesuchteZiffer == 5) continue; // 5 überspringen
-
- foreach (char zeichen in eingabe)
- {
- int ziffer = zeichen - '0';
- if (ziffer == gesuchteZiffer)
- Console.Write(ziffer + " ");
- }
+    for (int i = 0; i < arr.Length; i++)
+    {
+        if (arr[i] == target)
+            return i; // Index gefunden
+    }
+    return -1; // nicht gefunden
 }
 ```
 
-**Was passiert bei `450576231`?**
+Laufzeit: O(n) – im schlimmsten Fall jedes Element prüfen.
 
-| Runde | Sucht | Findet   | Ausgabe |
-|-------|-------|----------|---------|
-| 1     | `1`   | ja       | `1`     |
-| 2     | `2`   | ja       | `2`     |
-| 3     | `3`   | ja       | `3`     |
-| 4     | `4`   | ja       | `4`     |
-| 5     | `5`   | *(skip)* | –       |
-| 6     | `6`   | ja       | `6`     |
-| 7     | `7`   | ja       | `7`     |
-| 8     | `8`   | nein     | –       |
-| 9     | `9`   | nein     | –       |
+### Sortieren (Bubble Sort – zum Lernen)
 
-**Ergebnis: `1 2 3 4 6 7`** ✅
+Vergleiche Nachbarpaare und tausche, wenn nötig:
+
+```csharp
+public static void BubbleSort(int[] arr)
+{
+    for (int i = 0; i < arr.Length - 1; i++)
+    {
+        for (int j = 0; j < arr.Length - 1 - i; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                // Tauschen
+                int temp = arr[j];
+                arr[j]   = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+```
+
+Laufzeit: O(n²) – für grosse Listen langsam. In der Praxis: `Array.Sort()` verwenden.
+
+### Akkumulation (Summe, Durchschnitt)
+
+Gehe durch alle Elemente und sammle ein Ergebnis auf:
+
+```csharp
+public static double CalculateAverage(List<double> values)
+{
+    if (values.Count == 0) return 0;
+
+    double sum = 0;
+    foreach (double value in values)
+        sum += value;
+
+    return sum / values.Count;
+}
+```
+
+### Filtern
+
+Behalte nur Elemente, die eine Bedingung erfüllen:
+
+```csharp
+public static List<int> FilterPositive(List<int> numbers)
+{
+    var result = new List<int>();
+    foreach (int number in numbers)
+    {
+        if (number > 0)
+            result.Add(number);
+    }
+    return result;
+}
+// Mit LINQ: numbers.Where(n => n > 0).ToList()
+```
 
 ---
 
-## Die 3 goldenen Regeln
+## 5. Randfälle nicht vergessen
 
-> **1. Erst denken, dann tippen.**
-> Algorithmus auf Papier, bevor du den Editor öffnest.
+Nach dem Schreiben eines Algorithmus immer prüfen:
 
-> **2. Die Datenstruktur entscheidet über die Performance.**
-> `List` vs. `HashSet` kann den Unterschied zwischen 30s und 0.05s machen.
-
-> **3. Schrittweise verfeinern.**
-> Kein Algorithmus entsteht auf Anhieb perfekt. Iterieren ist normal.
+| Randfalltyp | Beispiel |
+|---|---|
+| Leere Eingabe | Leere Liste, leerer String |
+| Einzelnes Element | Liste mit genau einem Eintrag |
+| Negativwerte | Zahlen kleiner als 0 |
+| Null-Referenz | Variable die `null` sein kann |
+| Grenzwerte | Maximum int-Wert, Index 0 oder Length-1 |
 
 ---
+
+## 6. Testen des Algorithmus
+
+Schreibe für jeden Randfalltyp einen Test (oder prüfe von Hand mit einem Beispiel):
+
+```text
+FindMaximum([3, 7, 2]) → 7        ✅
+FindMaximum([5])       → 5        ✅
+FindMaximum([])        → Exception ✅
+FindMaximum([-1, -5])  → -1       ✅
+```
+
+---
+
+## Merksatz
+
+> Erst verstehen (Was?), dann planen (Wie?), dann programmieren (Code), dann testen (Stimmt's?).
