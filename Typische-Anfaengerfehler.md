@@ -101,6 +101,26 @@ int result = Add(3, 4);
 Console.WriteLine(result);
 ```
 
+## Strings vergleichen
+
+Strings mit `==` zu vergleichen funktioniert in C# und prüft den **Inhalt** – aber nur bei Strings. Bei eigenen Klassen vergleicht `==` standardmässig die **Referenz** (Speicheradresse), nicht den Inhalt.
+
+```csharp
+string a = "Hallo";
+string b = "Hallo";
+
+Console.WriteLine(a == b);      // true – Inhalt gleich (C# optimiert strings)
+Console.WriteLine(a.Equals(b)); // true – expliziter Inhaltsvergleich
+
+// Bei eigenen Klassen: == vergleicht Referenz, nicht Inhalt
+var p1 = new Person { Name = "Ada" };
+var p2 = new Person { Name = "Ada" };
+Console.WriteLine(p1 == p2);     // false – zwei verschiedene Objekte
+Console.WriteLine(p1.Equals(p2)); // false – ausser Equals ist überschrieben
+```
+
+Für eigene Klassen: `Equals` überschreiben oder `record` verwenden, wenn Inhaltsvergleich nötig ist.
+
 ## Checkliste bei Fehlern
 
 - Ist die Schleifenbedingung korrekt?

@@ -39,6 +39,11 @@ for (int i = 0; i < 10; i++)
 {
 }
 
+while (count > 0)
+{
+    count--;
+}
+
 foreach (var x in new[] { 1, 2, 3 })
 {
 }
@@ -58,6 +63,14 @@ int Add(int a, int b)
 ```csharp
 var list = new List<string>();
 list.Add("A");
+```
+
+**Dictionary**
+
+```csharp
+var dict = new Dictionary<string, int>();
+dict["Ada"] = 36;
+int age = dict["Ada"];
 ```
 
 **Klasse**

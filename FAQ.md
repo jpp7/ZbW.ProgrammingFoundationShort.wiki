@@ -1,7 +1,7 @@
 # FAQ – Häufige Fragen
 
 > **Label:** Nachschlagen  
-> Kurze Antworten auf häufige Fragen. Ergänzbar nach Bedarf.
+> **Ziel:** Du findest schnelle Antworten auf häufige Fragen ohne lange Suche.
 
 Kurze Antworten auf häufige Fragen im Kurskontext. Ergänzbar nach Bedarf.
 
@@ -38,4 +38,5 @@ Kurze Antworten auf häufige Fragen im Kurskontext. Ergänzbar nach Bedarf.
     - In der Sidebar unter „Cheatsheets“ (C#, Git, LINQ, WinForms, Testing …).
 
 - Wie starte ich ein WinForms‑Projekt?
-    - Mit „dotnet new winforms -n MyWinApp“ erstellen und „dotnet run“ starten (siehe Cheatsheet WinForms).
+    - Via Visual Studio: Neu → Neues Projekt → „Windows Forms App” wählen, Name vergeben, Erstellen klicken.
+    - Via Kommandozeile: „dotnet new winforms -n MyWinApp” erstellen und „dotnet run” starten (siehe Cheatsheet WinForms).

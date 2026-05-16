@@ -26,7 +26,7 @@ Kurze Erklärungen zu häufigen Abkürzungen und Begriffen im Kontext der Progra
 | Merge             | Zusammenführen von Branches                                                                                | VCS                  |
 | Rebase            | Alternativ zum Merge – „Neuschreiben“ der Commit-Historie                                                  | VCS                  |
 | Commit            | Gespeicherter Stand (Snapshot) von Änderungen                                                              | VCS                  |
-| Stash             | Zwischenablage für nicht commitete Änderungen                                                              | VCS                  |
+| Stash             | Zwischenablage für nicht committete Änderungen                                                             | VCS                  |
 | PR / MR           | Pull Request / Merge Request – Änderungsvorschlag zur Code-Review                                          | VCS/Collaboration    |
 | CI/CD             | Continuous Integration / Continuous Delivery – automatisches Bauen/Deployen                                | DevOps               |
 | Unit Test         | Kleiner, isolierter Test für eine Funktion/Komponente                                                      | Testing              |

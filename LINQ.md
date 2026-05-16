@@ -3,6 +3,19 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
+LINQ (Language Integrated Query) erlaubt es, Collections wie Listen oder Arrays mit kompakten, lesbaren Ausdrücken zu filtern, sortieren und transformieren – statt langer manueller Schleifen.
+
+```csharp
+// Ohne LINQ – umständlich
+var result = new List<string>();
+foreach (var p in people)
+    if (p.Age >= 18)
+        result.Add(p.Name);
+
+// Mit LINQ – kompakt
+var result = people.Where(p => p.Age >= 18).Select(p => p.Name).ToList();
+```
+
 Häufige LINQ-Operationen mit kurzen, kopierbaren Beispielen.
 
 ```csharp

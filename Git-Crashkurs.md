@@ -1,195 +1,157 @@
-# Git Crashkurs
+# Git – Crashkurs
 
-> **Label:** Nachschlagen / Werkzeug
-> Diese Seite hilft dir bei Git, GitHub und typischen Repository-Fragen.
+> **Label:** Nachschlagen / Üben  
+> **Ziel:** Du kannst ein Repository erstellen, Änderungen committen und mit einem Remote-Repository arbeiten.
 
-## 1. Grundlagen
-
-- **Git** = Versionskontrollsystem, speichert Änderungen am Code und ermöglicht Zusammenarbeit
-- **GitHub** = Plattform, um Git-Repositories online zu hosten und zu teilen
-- **Repository (Repo)** = Projektordner mit Code + kompletter Historie
+Git ist ein Versionskontrollsystem. Es speichert die Geschichte deines Codes – du kannst jederzeit zu einem früheren Stand zurück.
 
 ---
 
-## 2. Setup
+## 1. Grundkonzepte
 
-1. [Git installieren](https://git-scm.com/downloads)
-2. GitHub-Account erstellen: [github.com](https://github.com)
-3. Neues Repository auf GitHub anlegen → [Neues Repo erstellen](https://github.com/new)
-
-- Namen vergeben (z. B. `REPOTest`)
-- Optional: Beschreibung, privat/öffentlich
-- **Nicht** initialisieren mit Readme/License (sonst Konflikte beim ersten Push)
-
-4. Git lokal konfigurieren:
-
- ```bash
- git config --global user.name "DeinName"
- git config --global user.email "deine@email.ch"
- ```
+| Begriff | Bedeutung |
+|---|---|
+| **Repository (Repo)** | Ordner, dessen Geschichte Git verfolgt |
+| **Commit** | Gespeicherter Snapshot des aktuellen Zustands |
+| **Branch** | Entwicklungszweig – unabhängige Linie von Commits |
+| **Remote** | Eine Kopie des Repos auf einem Server (z. B. GitHub) |
+| **Working Directory** | Die Dateien, die du gerade bearbeitest |
+| **Staging Area** | Bereich für Änderungen, die du committen möchtest |
 
 ---
 
-## 3. Neues Projekt starten (Branch `main`)
+## 2. Erstes Repository anlegen
 
 ```bash
-# Repo anlegen mit main als Standard-Branch
-git init -b main
+# Neues Repo im aktuellen Ordner initialisieren
+git init
 
-# Dateien hinzufügen
+# Status prüfen (welche Dateien sind neu/geändert?)
+git status
+
+# Alle Dateien zur Staging Area hinzufügen
 git add .
 
-# Ersten Commit
-git commit -m "Initial Commit"
-
-# Remote hinzufügen (URL = GitHub-Repo)
-git remote add origin https://github.com/USERNAME/REPOTest.git
-
-# Hochladen
-git push -u origin main
+# Ersten Commit erstellen
+git commit -m "Initial commit"
 ```
-
-> ⚠️ Ältere Git-Version ohne `-b main`:
-> ```bash
-> git init
-> git add .
-> git commit -m "Initial Commit"
-> git branch -M main
-> git remote add origin https://github.com/USERNAME/REPO.git
-> git push -u origin main
-> ```
 
 ---
 
-## 4. Typischer Workflow
+## 3. Typischer Arbeitsablauf
 
 ```bash
-# Änderungen vom Server holen
-git pull
+# 1. Dateien ändern (Code schreiben)
 
-# Dateien vormerken
-git add <Datei> # oder "." für alle
+# 2. Status prüfen
+git status
 
-# Commit erstellen
-git commit -m "Änderung beschrieben"
+# 3. Änderungen zur Staging Area hinzufügen
+git add DateiName.cs     # einzelne Datei
+git add .                # alle geänderten Dateien
 
-# Pushen
+# 4. Commit erstellen
+git commit -m "Beschreibung was geändert wurde"
+
+# 5. Zum Remote pushen
 git push
 ```
 
 ---
 
-## 5. Branches (parallel entwickeln)
+## 4. Mit GitHub arbeiten
 
 ```bash
-# Branch erstellen & wechseln
-git checkout -b feature/neuesFeature
+# Vorhandenes Remote-Repo klonen
+git clone https://github.com/user/repo.git
 
-# Branch hochladen
-git push -u origin feature/neuesFeature
+# Aktuelle Version vom Remote holen
+git pull
 
-# Zurück zu main
-git checkout main
-```
+# Eigene Commits hochladen
+git push
 
----
-
-## 6. Zusammenarbeit
-
-- **Pull Request (PR):** Änderungen von Branch → `main` mergen
-- **Issues:** Aufgaben oder Bugs erfassen
-- **Wiki/Readme:** Projektdokumentation
-
----
-
-## 7. Häufige Fehler & Lösungen
-
-- ❌ `error: src refspec master does not match any`
-  → Lösung: Branch heisst `main`, nicht `master`.
-  `git push -u origin main`
-
-- ❌ `error: failed to push some refs`
-  → Lösung: Sicherstellen, dass ein Commit existiert (`git commit -m "init"`)
-  und die Remote-URL korrekt ist (`git remote -v`).
-
-- ❌ `remote: Repository not found.`
-  → Lösung: Repo zuerst **auf GitHub anlegen** und URL exakt übernehmen.
-
-- ❌ Authentifizierungsfehler
-  → GitHub verlangt **Personal Access Token** statt Passwort.
-
----
-
-## 8. Wichtige Tipps
-
-- Commit-Messages kurz & klar
-- Regelmässig pushen, um Arbeit zu sichern
-- Nicht direkt in `main` entwickeln → immer Feature-Branches nutzen
-- `.gitignore` verwenden (z. B. `bin/`, `obj/`, `*.user` ignorieren)
-
----
-
-## 9. Bestehendes Repository klonen
-
-```bash
-# Repo klonen
-git clone https://github.com/USERNAME/REPO.git
-
-# In Ordner wechseln
-cd REPO
-
-# Remote-URL prüfen
+# Remote-URL anzeigen
 git remote -v
 ```
 
-Tipp:
-
-- Mit SSH: `git@github.com:USERNAME/REPO.git` (SSH-Key vorher bei GitHub hinterlegen).
-- Mit HTTPS + Token: Bei Aufforderung PAT statt Passwort eingeben.
-
 ---
 
-## 10. Pull Request (PR) – Schritt für Schritt
+## 5. Branches
 
 ```bash
-# 1) Auf main wechseln und aktualisieren
-git checkout main
-git pull
+# Alle Branches anzeigen
+git branch
 
-# 2) Feature-Branch erstellen
-git checkout -b feature/beschreibung
+# Neuen Branch erstellen und wechseln
+git switch -c feature/login-form
 
-# 3) Änderungen, Tests, Commit
-git add .
-git commit -m "feat: kurze, klare Beschreibung"
+# Zu einem anderen Branch wechseln
+git switch main
 
-# 4) Branch pushen
-git push -u origin feature/beschreibung
+# Branch in main zusammenführen (zuerst zu main wechseln)
+git switch main
+git merge feature/login-form
 ```
 
-Auf GitHub (Weboberfläche):
-
-1. Zum Repo → „Compare & pull request“ → Titel & Beschreibung ausfüllen
-2. Reviewer zuweisen, Checks abwarten, Kommentare abarbeiten
-3. Merge (Squash oder normal), Branch optional löschen
-
-Konflikte:
-
-- GitHub zeigt Konflikte an → lokal lösen:
-
- ```bash
- git checkout feature/beschreibung
- git fetch origin
- git merge origin/main # Konflikte manuell lösen
- git add <gelöste-Dateien>
- git commit # Merge-Commit
- git push
- ```
-
-- Alternative: `git rebase origin/main` (nur wenn Team damit einverstanden ist)
+Empfohlene Branch-Namen: `feature/`, `fix/`, `docs/` – kurz und aussagekräftig.
 
 ---
 
-## Video-Empfehlung
+## 6. Häufige Befehle im Überblick
 
-[Git & GitHub Crashkurs für Anfänger (Deutsch, 2h)](https://www.youtube.com/watch?v=0fKg7e37bQE)
+| Befehl | Was er tut |
+|---|---|
+| `git init` | Neues Repository erstellen |
+| `git clone <url>` | Repository kopieren |
+| `git status` | Geänderte Dateien anzeigen |
+| `git add .` | Alle Änderungen stagen |
+| `git commit -m "..."` | Commit erstellen |
+| `git push` | Commits hochladen |
+| `git pull` | Änderungen herunterladen |
+| `git log --oneline` | Commit-Geschichte anzeigen |
+| `git diff` | Änderungen anzeigen (vor dem Stagen) |
+| `git restore <datei>` | Änderungen rückgängig machen |
+| `git switch -c <name>` | Neuen Branch erstellen + wechseln |
+
+---
+
+## 7. Fehler rückgängig machen
+
+```bash
+# Unstaged Änderung einer Datei rückgängig machen
+git restore DateiName.cs
+
+# Datei aus der Staging Area entfernen (ohne Änderungen zu verlieren)
+git restore --staged DateiName.cs
+
+# Letzten Commit rückgängig machen (Änderungen bleiben erhalten)
+git revert HEAD
+```
+
+---
+
+## 8. .gitignore
+
+Die Datei `.gitignore` listet Dateien und Ordner, die Git ignorieren soll:
+
+```gitignore
+# Build-Ausgaben
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+
+# Sensitive Daten
+appsettings.secrets.json
+```
+
+Eine fertige Vorlage für C#-Projekte findest du auf: [Gitignore-Vorlage](Gitignore-Vorlage)
+
+---
+
+## Merksatz
+
+> `add` → stagen, `commit` → speichern, `push` → hochladen. Committe oft und mit klaren Nachrichten.
