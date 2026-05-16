@@ -10,12 +10,12 @@ Kurze Antworten auf häufige Fragen im Kurskontext. Ergänzbar nach Bedarf.
       --info“ prüfen.
 
 - Welche .NET‑Version nutzen wir?
-    - Standardmässig die aktuell stabile LTS (z. B. .NET 8). Falls im Unterricht anders angegeben, bitte dieser Vorgabe
-      folgen.
+    - Im Kurs nutzen wir **.NET 10**. Prüfe mit `dotnet --version` oder `dotnet --list-sdks`, ob eine `10.0...` Version
+      installiert ist.
 
 - Visual Studio oder Rider oder VS Code?
-    - Alles möglich. Für den Kurs sind Visual Studio (Community) oder JetBrains Rider empfohlen. VS Code geht mit
-      C#‑Extensions.
+    - Für den Kurs ist **Visual Studio 2026 Community** empfohlen. Rider oder VS Code gehen zum Nachschlagen, aber die
+      Unterrichtsbeispiele und WinForms-Aufgaben orientieren sich an Visual Studio 2026.
 
 - Unterschied zwischen Klasse und Objekt?
     - Die Klasse ist der Bauplan (Typ), das Objekt ist die konkrete Instanz dieses Typs zur Laufzeit.

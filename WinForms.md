@@ -9,7 +9,7 @@ weiteren Snippets gehören in eine `Form`-Klasse oder in eine Methode einer `For
 ## Projekt erstellen (CLI)
 
 ```bash
-# .NET 8 Console + WinForms-DLL (Beispiel)
+# .NET 10 WinForms-Projekt (Beispiel)
 dotnet new winforms -n MyWinApp
 cd MyWinApp
 dotnet run
@@ -99,4 +99,4 @@ timer.Start();
 Tipps:
 
 - Designer praktisch, aber Code‑Snippets helfen beim Verständnis.
-- Verwende ApplicationConfiguration.Initialize() in .NET 6+.
+- Verwende ApplicationConfiguration.Initialize() in .NET 10.
