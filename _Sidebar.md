@@ -34,6 +34,8 @@
 ### Cheatsheets
 
 - [C#](CSharp)
+- [enum](Enum)
+- [Exception Handling](Exception-Handling)
 - [Schleifen und if](CSharp-Schleifen-und-If)
 - [Klassen und Methoden](CSharp-Klassen-und-Methoden)
 - [Equals richtig überschreiben](CSharp_Equals_richtig_ueberschreiben)
