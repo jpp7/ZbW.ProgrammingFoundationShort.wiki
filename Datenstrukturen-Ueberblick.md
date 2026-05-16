@@ -1,13 +1,13 @@
-# 📦 Datenstrukturen im Überblick
+# Datenstrukturen im Überblick
 
-> **Label:** Kern / Vertiefung  
+> **Label:** Kern / Vertiefung
 > Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
 
 ---
 
 ## Was ist eine Datenstruktur?
 
-> **Datenstruktur** = Ein Behälter, der Daten organisiert speichert  
+> **Datenstruktur** = Ein Behälter, der Daten organisiert speichert
 > und definiert, **wie** auf sie zugegriffen werden kann.
 
 | Begriff           | Analogie                                |
@@ -15,13 +15,13 @@
 | Atomarer Datentyp | Ein einzelner Wert (`int`, `char`)      |
 | Datenstruktur     | Ein Behälter für viele Werte mit Regeln |
 
-> 💡 **Merksatz:**  
-> Datenstruktur = **wo** du etwas lagerst  
+> **Merksatz:**
+> Datenstruktur = **wo** du etwas lagerst
 > Algorithmus = **was** du damit machst
 
 ---
 
-## 🗒️ List\<T\> – Die Einkaufsliste
+## List\<T\> – Die Einkaufsliste
 
 **Analogie:** Eine Einkaufsliste — geordnet, beliebig erweiterbar, alles erlaubt.
 
@@ -50,7 +50,7 @@ Console.WriteLine(einkauf.Count); // 3
 
 ---
 
-## 📚 Stack\<T\> – Der Tellerstapel
+## Stack\<T\> – Der Tellerstapel
 
 **Analogie:** Ein Stapel Teller — der zuletzt abgelegte Teller kommt zuerst wieder weg.
 
@@ -80,7 +80,7 @@ Console.WriteLine(stapel.Peek()); // "Teller 2" – anschauen ohne nehmen
 
 ---
 
-## 🚶 Queue\<T\> – Die Warteschlange
+## Queue\<T\> – Die Warteschlange
 
 **Analogie:** Eine Kassenschlange — wer zuerst kommt, wird zuerst bedient.
 
@@ -99,7 +99,7 @@ schlange.Enqueue("Ben");
 schlange.Enqueue("Clara");
 
 Console.WriteLine(schlange.Dequeue()); // "Anna" – erste rein, erste raus
-Console.WriteLine(schlange.Peek());    // "Ben"
+Console.WriteLine(schlange.Peek()); // "Ben"
 ```
 
 **Wann verwenden?**
@@ -110,7 +110,7 @@ Console.WriteLine(schlange.Peek());    // "Ben"
 
 ---
 
-## 🎫 HashSet\<T\> – Die Gästeliste
+## HashSet\<T\> – Die Gästeliste
 
 **Analogie:** Eine Gästeliste — jeder Name nur einmal, sofortige Prüfung ob jemand drauf steht.
 
@@ -126,7 +126,7 @@ gaeste.Add("Anna");
 gaeste.Add("Ben");
 gaeste.Add("Anna"); // wird ignoriert – bereits drin
 
-Console.WriteLine(gaeste.Count);        // 2
+Console.WriteLine(gaeste.Count); // 2
 Console.WriteLine(gaeste.Contains("Ben")); // true → O(1)!
 ```
 
@@ -136,12 +136,12 @@ Console.WriteLine(gaeste.Contains("Ben")); // true → O(1)!
 - Schnell prüfen ob etwas vorhanden ist
 - Duplikate entfernen
 
-> 🚀 Erinnerung: `HashSet.Contains()` ist **O(1)** vs. `List.Contains()` mit **O(n)**  
+> Erinnerung: `HashSet.Contains()` ist **O(1)** vs. `List.Contains()` mit **O(n)**
 > → [Big-O-Notation](Big-O-Notation)
 
 ---
 
-## 📖 Dictionary\<K, V\> – Das Telefonbuch
+## Dictionary\<K, V\> – Das Telefonbuch
 
 **Analogie:** Ein Telefonbuch — du suchst einen Namen (Key) und findest sofort die Nummer (Value).
 
@@ -154,15 +154,15 @@ Console.WriteLine(gaeste.Contains("Ben")); // true → O(1)!
 ```csharp
 var telefonbuch = new Dictionary<string, string>();
 telefonbuch["Anna"] = "079 111 22 33";
-telefonbuch["Ben"]  = "079 444 55 66";
+telefonbuch["Ben"] = "079 444 55 66";
 
 Console.WriteLine(telefonbuch["Anna"]); // "079 111 22 33"
 
 // Sicherer Zugriff:
 if (telefonbuch.TryGetValue("Clara", out string nummer))
-    Console.WriteLine(nummer);
+ Console.WriteLine(nummer);
 else
-    Console.WriteLine("Nicht gefunden");
+ Console.WriteLine("Nicht gefunden");
 ```
 
 **Wann verwenden?**
@@ -173,10 +173,10 @@ else
 
 ---
 
-## 🔗 Singly Linked List – Die Schnitzeljagd
+## Singly Linked List – Die Schnitzeljagd
 
-> ⚠️ **Kein eingebauter Typ in C#** — muss selbst implementiert werden.  
-> In der Praxis wird stattdessen `LinkedList<T>` verwendet (= Doubly Linked List).  
+> ⚠️ **Kein eingebauter Typ in C#** — muss selbst implementiert werden.
+> In der Praxis wird stattdessen `LinkedList<T>` verwendet (= Doubly Linked List).
 > Der Abschnitt hier zeigt das **Konzept** dahinter.
 
 **Analogie:** Eine Schnitzeljagd — jeder Hinweis zeigt nur zum nächsten, zurück gibt es keinen Weg.
@@ -198,32 +198,32 @@ else
 // Knotenklasse
 public class Node<T>
 {
-    public T Value { get; set; }
-    public Node<T> Next { get; set; }
+ public T Value { get; set; }
+ public Node<T> Next { get; set; }
 
-    public Node(T value) => Value = value;
+ public Node(T value) => Value = value;
 }
 
 // Aufbau
-var anna  = new Node<string>("Anna");
-var ben   = new Node<string>("Ben");
+var anna = new Node<string>("Anna");
+var ben = new Node<string>("Ben");
 var clara = new Node<string>("Clara");
 
-anna.Next  = ben;
-ben.Next   = clara;
+anna.Next = ben;
+ben.Next = clara;
 // clara.Next bleibt null → Ende der Liste
 
 // Durchlaufen
 var current = anna;
 while (current != null)
 {
-    Console.WriteLine(current.Value);
-    current = current.Next;
+ Console.WriteLine(current.Value);
+ current = current.Next;
 }
 // Anna → Ben → Clara
 ```
 
-> 💡 In der Praxis würde man die Knoten in eine eigene Listenklasse kapseln.  
+> In der Praxis würde man die Knoten in eine eigene Listenklasse kapseln.
 > C# bietet dafür `LinkedList<T>` — eine fertige Doubly Linked List (siehe nächster Abschnitt).
 
 **Wann verwenden?**
@@ -234,7 +234,7 @@ while (current != null)
 
 ---
 
-## 🔄 Doubly Linked List – Die Zweispurstrasse
+## Doubly Linked List – Die Zweispurstrasse
 
 **Analogie:** Eine Zweispurstrasse — du kannst vorwärts *und* rückwärts fahren.
 
@@ -261,14 +261,14 @@ liste.AddLast("Clara");
 
 // Vorwärts
 foreach (var name in liste)
-    Console.Write(name + " "); // Anna Ben Clara
+ Console.Write(name + " "); // Anna Ben Clara
 
 // Rückwärts
 var node = liste.Last;
 while (node != null)
 {
-    Console.Write(node.Value + " "); // Clara Ben Anna
-    node = node.Previous;
+ Console.Write(node.Value + " "); // Clara Ben Anna
+ node = node.Previous;
 }
 
 // Einfügen in der Mitte
@@ -284,7 +284,7 @@ liste.AddAfter(ben, "Diana"); // Anna Ben Diana Clara
 
 ---
 
-## 🌳 Binary Tree – Der Stammbaum
+## Binary Tree – Der Stammbaum
 
 **Analogie:** Ein Stammbaum — jeder Knoten hat maximal zwei Kinder (links und rechts).
 
@@ -298,13 +298,13 @@ liste.AddAfter(ben, "Diana"); // Anna Ben Diana Clara
 | Worst Case  | O(n) – bei entartetem Baum (alle links) |
 
 ```
-        8
-       / \
-      3   10
-     / \    \
-    1   6    14
-       / \
-      4   7
+ 8
+ / \
+ 3 10
+ / \ \
+ 1 6 14
+ / \
+ 4 7
 ```
 
 *Suche nach 6: 8 → 3 → 6 — nur 3 Schritte statt alle 7 durchsuchen*
@@ -314,7 +314,7 @@ liste.AddAfter(ben, "Diana"); // Anna Ben Diana Clara
 var baum = new SortedSet<int> { 8, 3, 10, 1, 6, 14, 4, 7 };
 
 foreach (var zahl in baum)
-    Console.Write(zahl + " "); // 1 3 4 6 7 8 10 14 – automatisch sortiert!
+ Console.Write(zahl + " "); // 1 3 4 6 7 8 10 14 – automatisch sortiert!
 
 Console.WriteLine(baum.Contains(6)); // true → O(log n)
 ```
@@ -327,12 +327,12 @@ Console.WriteLine(baum.Contains(6)); // true → O(log n)
 
 ---
 
-## 🏔️ Heap – Der Prioritätsberg
+## Heap – Der Prioritätsberg
 
 **Analogie:** Eine Notaufnahme — der Patient mit der höchsten Priorität kommt immer zuerst dran, egal wann er angekommen
 ist.
 
-> **Min-Heap:** Das kleinste Element liegt immer oben  
+> **Min-Heap:** Das kleinste Element liegt immer oben
 > **Max-Heap:** Das grösste Element liegt immer oben
 
 | Operation         | Komplexität |
@@ -343,11 +343,11 @@ ist.
 
 ```
 Min-Heap:
-        1
-       / \
-      3   5
-     / \
-    4   8
+ 1
+ / \
+ 3 5
+ / \
+ 4 8
 ```
 
 *Das kleinste Element (1) liegt immer an der Wurzel — sofortiger Zugriff.*
@@ -356,9 +356,9 @@ Min-Heap:
 // In C#: PriorityQueue<TElement, TPriority>
 var notaufnahme = new PriorityQueue<string, int>();
 
-notaufnahme.Enqueue("Kopfschmerzen", 3);  // Priorität 3 = niedrig
-notaufnahme.Enqueue("Herzinfarkt",   1);  // Priorität 1 = höchste
-notaufnahme.Enqueue("Armbruch",      2);  // Priorität 2 = mittel
+notaufnahme.Enqueue("Kopfschmerzen", 3); // Priorität 3 = niedrig
+notaufnahme.Enqueue("Herzinfarkt", 1); // Priorität 1 = höchste
+notaufnahme.Enqueue("Armbruch", 2); // Priorität 2 = mittel
 
 Console.WriteLine(notaufnahme.Dequeue()); // "Herzinfarkt" – höchste Priorität zuerst
 Console.WriteLine(notaufnahme.Dequeue()); // "Armbruch"
@@ -373,7 +373,7 @@ Console.WriteLine(notaufnahme.Dequeue()); // "Kopfschmerzen"
 
 ---
 
-## ⚖️ Entscheidungshilfe
+## Entscheidungshilfe
 
 | Ich brauche…                                  | Datenstruktur      |
 |-----------------------------------------------|--------------------|
@@ -389,7 +389,7 @@ Console.WriteLine(notaufnahme.Dequeue()); // "Kopfschmerzen"
 
 ---
 
-## 🔗 Verwandte Themen
+## Verwandte Themen
 
 - [Vom-Problem-zum-Algorithmus](Vom-Problem-zum-Algorithmus) – Algorithmus-Bausteine und Vorgehen
 - [Big-O-Notation](Big-O-Notation) – Warum die Wahl der Datenstruktur die Performance entscheidet

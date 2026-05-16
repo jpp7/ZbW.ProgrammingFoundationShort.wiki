@@ -17,73 +17,72 @@ Alle Aufgaben werden über **Unit Tests mit MSTest** geprüft.
 2. **Act** – Methode aufrufen
 3. **Assert** – Ergebnis überprüfen
 
-## Beispiel
+## Einfaches Beispiel
+
+Das AAA-Muster in seiner klarsten Form — ohne Ablenkung durch Kommentare:
+
+```csharp
+[TestClass]
+public class CalculatorTests
+{
+    [TestMethod]
+    public void Add_ShouldReturnSum_WhenGivenTwoNumbers()
+    {
+        // Arrange
+        var calculator = new Calculator();
+
+        // Act
+        int result = calculator.Add(3, 4);
+
+        // Assert
+        Assert.AreEqual(7, result);
+    }
+}
+```
+
+## Namenskonvention für Tests
+
+Ein guter Testname beschreibt: **Was** wird getestet, **unter welchen Bedingungen**, und **was wird erwartet**.
+
+```
+Add_ShouldReturnSum_WhenGivenTwoNumbers
+│    │              │
+│    │              └─ Bedingung (When...)
+│    └─ Erwartetes Verhalten (Should...)
+└─ Methode unter Test
+```
+
+## Vollständiges Beispiel mit TestContext
+
+Für Kursprojekte, die `TestContext` und XML-Dokumentation erfordern:
 
 ```csharp
 namespace ZbW.ProgrammingFoundationShort.Common.Tests.SampleModule
 {
-  using Common.SampleModule;
+    using Common.SampleModule;
 
-  /// <summary>
-  ///   Diese Klasse enthält Unit-Tests für die <c>Calculator</c>-Klasse.
-  /// </summary>
-  /// <remarks>
-  ///   Mit den Tests in dieser Klasse wird sichergestellt, dass die Berechnungslogik
-  ///   der Methoden der Klasse <c>Calculator</c> korrekt implementiert ist. Die Tests
-  ///   überprüfen verschiedene Szenarien und Eingabewerte, um die Korrektheit und
-  ///   Zuverlässigkeit der Ergebnisse zu gewährleisten.
-  /// </remarks>
-  /// <exception cref="AssertFailedException">
-  ///   Wird ausgelöst, wenn die Ergebnisse der getesteten Methoden von den erwarteten
-  ///   Werten abweichen.
-  /// </exception>
-  [TestClass]
-  public sealed class CalculatorTests
-  {
-    /// <summary>
-    ///   Ruft den aktuellen <c>TestContext</c> ab oder legt diesen fest,
-    ///   der während der Ausführung von Unit-Tests relevante Informationen bereitstellt.
-    /// </summary>
-    /// <remarks>
-    ///   Der <c>TestContext</c> enthält Laufzeitinformationen über die Testausführung,
-    ///   wie z.B. aktuelle Testeigenschaften, Testlaufdetails und Ausgabemöglichkeiten.
-    ///   Er wird insbesondere genutzt, um Diagnosedaten oder zusätzliche Informationen
-    ///   während der Ausführung eines Tests in den Test-Explorer auszugeben.
-    /// </remarks>
-    public TestContext? TestContext { get; set; }
-
-    /// <summary>
-    ///   Testet die Methode <c>Add</c> der Klasse <c>Calculator</c>, um sicherzustellen,
-    ///   dass die Summe der beiden eingegebenen Werte korrekt berechnet wird.
-    /// </summary>
-    /// <remarks>
-    ///   Dieser Test überprüft, ob durch die Methode <c>Add</c> das erwartete Ergebnis
-    ///   zurückgegeben wird, wenn zwei Ganzzahlen als Eingaben bereitgestellt werden.
-    ///   Der Test validiert die Berechnungslogik und stellt sicher, dass das Ergebnis
-    ///   der Summe der Eingabewerte entspricht.
-    /// </remarks>
-    /// <exception cref="AssertFailedException">
-    ///   Wird ausgelöst, wenn das berechnete Ergebnis nicht dem erwarteten Wert entspricht.
-    /// </exception>
-    /// <category>SampleModul</category>
-    [TestMethod]
-    [TestCategory("SampleModul")]
-    public void Add_ShouldReturnSum_Success()
+    [TestClass]
+    public sealed class CalculatorTests
     {
-      // Arrange
-      Calculator calculator = new Calculator();
-      var a = 3;
-      var b = 4;
+        public TestContext? TestContext { get; set; }
 
-      // Act
-      var result = calculator.Add(a, b);
+        [TestMethod]
+        [TestCategory("SampleModul")]
+        public void Add_ShouldReturnSum_Success()
+        {
+            // Arrange
+            Calculator calculator = new Calculator();
+            var a = 3;
+            var b = 4;
 
-      // Assert
-      Assert.AreEqual(7, result);
+            // Act
+            var result = calculator.Add(a, b);
 
-      // Ausgabe im Test Explorer
-      TestContext?.WriteLine($"Eingabe: {a}, {b} | Ergebnis: {result}");
+            // Assert
+            Assert.AreEqual(7, result);
+
+            TestContext?.WriteLine($"Eingabe: {a}, {b} | Ergebnis: {result}");
+        }
     }
-  }
 }
 ```

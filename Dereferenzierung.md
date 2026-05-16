@@ -1,6 +1,6 @@
 # Dereferenzierung in der Programmierung
 
-> **Label:** Kern / Nachschlagen  
+> **Label:** Kern / Nachschlagen
 > Diese Seite erklärt Grundlagen, die im Kurs immer wieder vorkommen.
 
 ## Was bedeutet Dereferenzierung?
@@ -15,14 +15,14 @@ Daten zuzugreifen.
 
 ```csharp
 int[] numbers = new int[] { 1, 2, 3 }; // Ein Array wird erstellt
-int[] reference = numbers;             // reference zeigt auf dasselbe Array
+int[] reference = numbers; // reference zeigt auf dasselbe Array
 
 reference[0] = 42; // Dereferenzierung: Greift auf das erste Element des Arrays zu
 
 Console.WriteLine(numbers[0]); // Ausgabe: 42 (da reference und numbers dasselbe Array referenzieren)
 ```
 
-🔹 Hier passiert eine **Dereferenzierung**, wenn `reference[0]` auf das **erste Element des Arrays zugreift**.
+Hier passiert eine **Dereferenzierung**, wenn `reference[0]` auf das **erste Element des Arrays zugreift**.
 
 ---
 
@@ -34,9 +34,9 @@ muss das Programm **mehrere Dereferenzierungen durchführen**, um auf ein einzel
 **Beispiel:**
 
 ```csharp
-int[][] jaggedArray = new int[2][];  
-jaggedArray[0] = new int[] { 1, 2, 3 };  
-jaggedArray[1] = new int[] { 4, 5 };  
+int[][] jaggedArray = new int[2][];
+jaggedArray[0] = new int[] { 1, 2, 3 };
+jaggedArray[1] = new int[] { 4, 5 };
 
 int value = jaggedArray[1][0]; // Dereferenzierung: Greift auf das erste Element des zweiten Arrays zu
 Console.WriteLine(value); // Ausgabe: 4
@@ -44,7 +44,7 @@ Console.WriteLine(value); // Ausgabe: 4
 
 *CodeSample: Dereferenzierung*
 
-👉 Hier erfolgt die Dereferenzierung in zwei Schritten:
+Hier erfolgt die Dereferenzierung in zwei Schritten:
 
 1. `jaggedArray[1]` → Holt das innere Array `{4, 5}`
 2. `jaggedArray[1][0]` → Holt das erste Element (`4`)
@@ -66,7 +66,7 @@ Console.WriteLine(value); // Ausgabe: 4
 
 *CodeSample: Mehrdimensionales Array*
 
-✔ **Vorteil**: Schnellerer Zugriff, da keine Referenzen aufgelöst werden müssen.  
+✔ **Vorteil**: Schnellerer Zugriff, da keine Referenzen aufgelöst werden müssen.
 ❌ **Nachteil**: Weniger flexibel, da jede Zeile gleich viele Elemente haben muss.
 
 ---
@@ -74,7 +74,7 @@ Console.WriteLine(value); // Ausgabe: 4
 ## Zusammenfassung
 
 ✅ **Dereferenzierung** bedeutet, dass eine **Speicheradresse aufgelöst wird, um auf den gespeicherten Wert zuzugreifen
-**.  
-✅ **Jagged Arrays** benötigen mehrere Dereferenzierungen, da jedes Element ein Verweis auf ein anderes Array ist.  
+**.
+✅ **Jagged Arrays** benötigen mehrere Dereferenzierungen, da jedes Element ein Verweis auf ein anderes Array ist.
 ✅ **Mehrdimensionale Arrays** benötigen keine zusätzlichen Dereferenzierungen, weil alle Daten in einem
 zusammenhängenden Speicherblock liegen.

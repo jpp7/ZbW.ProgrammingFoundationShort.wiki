@@ -1,11 +1,11 @@
-# 🧠 Vom Problem zum Algorithmus
+# Vom Problem zum Algorithmus
 
-> **Label:** Kern / Vertiefung  
+> **Label:** Kern / Vertiefung
 > Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
 
 ---
 
-## 🍕 Alles beginnt mit einer Pizza
+## Alles beginnt mit einer Pizza
 
 Stell dir vor, du erklärst jemandem telefonisch wie man eine Pizza macht.
 
@@ -20,12 +20,12 @@ Du kannst nicht zeigen. Du kannst nur beschreiben.
 
 Glückwunsch – du hast gerade einen **Algorithmus** geschrieben.
 
-> **Algorithmus** = Eine Schritt-für-Schritt-Anleitung, die so präzise ist,  
+> **Algorithmus** = Eine Schritt-für-Schritt-Anleitung, die so präzise ist,
 > dass sie jemand anderes (oder ein Computer) blind ausführen kann.
 
 ---
 
-## ✅ Eigenschaften eines Algorithmus
+## Eigenschaften eines Algorithmus
 
 Ein echter Algorithmus muss drei Bedingungen erfüllen:
 
@@ -35,9 +35,9 @@ Ein echter Algorithmus muss drei Bedingungen erfüllen:
 | **Determinismus**    | Die Abfolge der Anweisungen ist eindeutig – bei gleichen Eingaben werden die gleichen Schritte ausgeführt |
 | **Terminierung**     | Der Algorithmus muss bei jeder Eingabe irgendwann enden – keine Endlosschleifen                           |
 
-> 💡 **Merksatz:**  
-> Determiniertheit = gleiches **Ergebnis**  
-> Determinismus = gleicher **Weg**  
+> **Merksatz:**
+> Determiniertheit = gleiches **Ergebnis**
+> Determinismus = gleicher **Weg**
 > Terminierung = er **endet** immer
 
 ### Gegenbeispiel: fehlende Terminierung
@@ -45,18 +45,18 @@ Ein echter Algorithmus muss drei Bedingungen erfüllen:
 ```csharp
 // ⚠️ Kein echter Algorithmus – terminiert nie
 while (true)
-    pizza.Backen();
+ pizza.Backen();
 ```
 
 ```csharp
 // ✅ Korrekt – hat eine Abbruchbedingung
 while (!pizza.KaeseIstGoldbraun())
-    pizza.Backen();
+ pizza.Backen();
 ```
 
 ---
 
-## 📦 Wo kommen die Daten hin? → Datenstrukturen
+## Wo kommen die Daten hin? → Datenstrukturen
 
 Bevor du kochst, brauchst du Behälter:
 
@@ -74,26 +74,26 @@ Im Computer heissen diese Behälter **Datenstrukturen**.
 | `HashSet<T>`      | Gästeliste    | Jeder Name nur einmal      |
 | `Dictionary<K,V>` | Telefonbuch   | Name → Nummer              |
 
-> 💡 **Merksatz:**  
-> Datenstruktur = **wo** du etwas lagerst  
+> **Merksatz:**
+> Datenstruktur = **wo** du etwas lagerst
 > Algorithmus = **was** du damit machst
 
 ---
 
-## ⚡ Warum das wichtig ist – ein krasses Beispiel
+## Warum das wichtig ist – ein krasses Beispiel
 
 Gleicher Code, andere Datenstruktur – **600x Unterschied**:
 
 ```csharp
-// 🐢 Mit List → > 30 Sekunden  |  O(n)
+// Mit List → > 30 Sekunden | O(n)
 var ipsSeen = new List<string>();
-if (!ipsSeen.Contains(ip))   // Durchsucht jedes Mal die GANZE Liste
-    ipsSeen.Add(ip);
+if (!ipsSeen.Contains(ip)) // Durchsucht jedes Mal die GANZE Liste
+ ipsSeen.Add(ip);
 
-// 🚀 Mit HashSet → ≈ 0.05 Sekunden  |  O(1)
+// Mit HashSet → ≈ 0.05 Sekunden | O(1)
 var ipsSeen = new HashSet<string>();
-if (!ipsSeen.Contains(ip))   // Direkter Zugriff, egal wie gross
-    ipsSeen.Add(ip);
+if (!ipsSeen.Contains(ip)) // Direkter Zugriff, egal wie gross
+ ipsSeen.Add(ip);
 ```
 
 | Datenstruktur | Operation  | O-Notation | Bedeutung                                  |
@@ -101,21 +101,21 @@ if (!ipsSeen.Contains(ip))   // Direkter Zugriff, egal wie gross
 | `List<T>`     | `Contains` | **O(n)**   | Aufwand wächst linear mit der Listengrösse |
 | `HashSet<T>`  | `Contains` | **O(1)**   | Konstanter Aufwand, egal wie gross         |
 
-> **O(n)** bei 50'000 Einträgen = 50'000 Vergleiche  
+> **O(n)** bei 50'000 Einträgen = 50'000 Vergleiche
 > **O(1)** bei 50'000 Einträgen = 1 Zugriff
 
 **Warum?**
 
 ```
-List:     [IP1] [IP2] [IP3] ... [IP50000]  ← jedes Mal von vorne suchen
-HashSet:   IP → Hash → direkter Speicherort ← sofort gefunden
+List: [IP1] [IP2] [IP3] ... [IP50000] ← jedes Mal von vorne suchen
+HashSet: IP → Hash → direkter Speicherort ← sofort gefunden
 ```
 
 > Die Wahl der Datenstruktur **verändert alles**.
 
 ---
 
-## 🧱 Die 7 Bausteine eines Algorithmus
+## Die 7 Bausteine eines Algorithmus
 
 Jeder Algorithmus – egal wie komplex – besteht nur aus diesen 7 Teilen:
 
@@ -147,7 +147,7 @@ Wenn Käse zu wenig → mehr Käse drauf
 
 ```csharp
 if (pizza.KaeseMenge < 200)
-    pizza.KaeseDrauf(200);
+ pizza.KaeseDrauf(200);
 ```
 
 ### 4. Schleife – solange bis...
@@ -158,7 +158,7 @@ Backen bis der Käse goldbraun ist
 
 ```csharp
 while (!pizza.KaeseIstGoldbraun())
-    pizza.Backen();
+ pizza.Backen();
 ```
 
 ### 5. Unterprogramm – auslagern
@@ -182,9 +182,9 @@ Falls ein Stück noch zu gross → wieder schneiden.
 ```csharp
 void Schneide(Pizzastueck s)
 {
-    if (s.Groesse <= 10) return;     // ← Abbruchbedingung! Immer nötig!
-    foreach (var teil in s.Halbieren())
-        Schneide(teil);
+ if (s.Groesse <= 10) return; // ← Abbruchbedingung! Immer nötig!
+ foreach (var teil in s.Halbieren())
+ Schneide(teil);
 }
 ```
 
@@ -201,56 +201,56 @@ Task.Run(() => SauceVorbereiten());
 
 ---
 
-## 🛠️ Wie entwickle ich einen Algorithmus?
+## Wie entwickle ich einen Algorithmus?
 
 ### Die Methode: Schrittweises Verfeinern
 
 **Grundfrage:**
 > „Wie würde ich das lösen, wenn *ich* der Computer wäre?"
 
-**Nicht:** Welche Sprache nutze ich?  
+**Nicht:** Welche Sprache nutze ich?
 **Sondern:** Was tue ich, Schritt für Schritt?
 
 ### Der Prozess in 4 Phasen:
 
 ```
 ┌─────────────────────────────────────┐
-│  1. SCHNITTSTELLE                   │
-│     Was rein? Was raus?             │
+│ 1. SCHNITTSTELLE │
+│ Was rein? Was raus? │
 └──────────────┬──────────────────────┘
-               │
+ │
 ┌──────────────▼──────────────────────┐
-│  2. GROB MODELLIEREN                │
-│     Ablauf skizzieren (Papier!)     │
+│ 2. GROB MODELLIEREN │
+│ Ablauf skizzieren (Papier!) │
 └──────────────┬──────────────────────┘
-               │
+ │
 ┌──────────────▼──────────────────────┐
-│  3. OPTIMIEREN                      │
-│     Wiederholungen → Schleifen      │
-│     Ähnliches → zusammenfassen      │
+│ 3. OPTIMIEREN │
+│ Wiederholungen → Schleifen │
+│ Ähnliches → zusammenfassen │
 └──────────────┬──────────────────────┘
-               │
+ │
 ┌──────────────▼──────────────────────┐
-│  4. UNKLARES KLÄREN                 │
-│     ToDo-Liste: Was weiss ich noch  │
-│     nicht wie man es umsetzt?       │
+│ 4. UNKLARES KLÄREN │
+│ ToDo-Liste: Was weiss ich noch │
+│ nicht wie man es umsetzt? │
 └──────────────┬──────────────────────┘
-               │
-        Alles klar? → Code schreiben
-        Noch unklar? → zurück zu 3.
+ │
+ Alles klar? → Code schreiben
+ Noch unklar? → zurück zu 3.
 ```
 
 ---
 
-## 📝 Durchgespieltes Beispiel
+## Durchgespieltes Beispiel
 
 ### Die Aufgabe
 
-> Lies eine Ganzzahl ein. Gib die Ziffern **aufsteigend sortiert** aus.  
+> Lies eine Ganzzahl ein. Gib die Ziffern **aufsteigend sortiert** aus.
 > **0 und 5** werden nie ausgegeben.
 
 ```
-Input:  450576231
+Input: 450576231
 Output: 1 2 3 4 6 7
 ```
 
@@ -288,10 +288,10 @@ Das ist eine **Schleife**! Und 0+5 überspringen ist eine **Bedingung**:
 AktuelleZiffer = 1
 
 WIEDERHOLE:
-  Falls AktuelleZiffer == 5 → überspringen
-  Gehe durch alle Ziffern der Eingabe
-    Falls Ziffer == AktuelleZiffer → ausgeben
-  AktuelleZiffer + 1
+ Falls AktuelleZiffer == 5 → überspringen
+ Gehe durch alle Ziffern der Eingabe
+ Falls Ziffer == AktuelleZiffer → ausgeben
+ AktuelleZiffer + 1
 BIS AktuelleZiffer > 9
 ```
 
@@ -308,7 +308,7 @@ BIS AktuelleZiffer > 9
 
 ---
 
-### ✅ Fertiger Code
+### Fertiger Code
 
 ```csharp
 Console.Write("Zahl eingeben: ");
@@ -316,15 +316,15 @@ string eingabe = Console.ReadLine() ?? string.Empty; // null-sicher: leerer Stri
 
 for (int gesuchteZiffer = 1; gesuchteZiffer <= 9; gesuchteZiffer++)
 {
-    // Schleife startet bei 1 → 0 wird automatisch ausgeschlossen
-    if (gesuchteZiffer == 5) continue; // 5 überspringen
+ // Schleife startet bei 1 → 0 wird automatisch ausgeschlossen
+ if (gesuchteZiffer == 5) continue; // 5 überspringen
 
-    foreach (char zeichen in eingabe)
-    {
-        int ziffer = zeichen - '0';
-        if (ziffer == gesuchteZiffer)
-            Console.Write(ziffer + " ");
-    }
+ foreach (char zeichen in eingabe)
+ {
+ int ziffer = zeichen - '0';
+ if (ziffer == gesuchteZiffer)
+ Console.Write(ziffer + " ");
+ }
 }
 ```
 
@@ -346,15 +346,15 @@ for (int gesuchteZiffer = 1; gesuchteZiffer <= 9; gesuchteZiffer++)
 
 ---
 
-## 🔑 Die 3 goldenen Regeln
+## Die 3 goldenen Regeln
 
-> **1. Erst denken, dann tippen.**  
+> **1. Erst denken, dann tippen.**
 > Algorithmus auf Papier, bevor du den Editor öffnest.
 
-> **2. Die Datenstruktur entscheidet über die Performance.**  
+> **2. Die Datenstruktur entscheidet über die Performance.**
 > `List` vs. `HashSet` kann den Unterschied zwischen 30s und 0.05s machen.
 
-> **3. Schrittweise verfeinern.**  
+> **3. Schrittweise verfeinern.**
 > Kein Algorithmus entsteht auf Anhieb perfekt. Iterieren ist normal.
 
 ---

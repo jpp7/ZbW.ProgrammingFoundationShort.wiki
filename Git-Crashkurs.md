@@ -1,6 +1,6 @@
-# 🚀 Git Crashkurs
+# Git Crashkurs
 
-> **Label:** Nachschlagen / Werkzeug  
+> **Label:** Nachschlagen / Werkzeug
 > Diese Seite hilft dir bei Git, GitHub und typischen Repository-Fragen.
 
 ## 1. Grundlagen
@@ -16,14 +16,17 @@
 1. [Git installieren](https://git-scm.com/downloads)
 2. GitHub-Account erstellen: [github.com](https://github.com)
 3. Neues Repository auf GitHub anlegen → [Neues Repo erstellen](https://github.com/new)
-    - Namen vergeben (z. B. `REPOTest`)
-    - Optional: Beschreibung, privat/öffentlich
-    - **Nicht** initialisieren mit Readme/License (sonst Konflikte beim ersten Push)
+
+- Namen vergeben (z. B. `REPOTest`)
+- Optional: Beschreibung, privat/öffentlich
+- **Nicht** initialisieren mit Readme/License (sonst Konflikte beim ersten Push)
+
 4. Git lokal konfigurieren:
-   ```bash
-   git config --global user.name "DeinName"
-   git config --global user.email "deine@email.ch"
-   ```
+
+ ```bash
+ git config --global user.name "DeinName"
+ git config --global user.email "deine@email.ch"
+ ```
 
 ---
 
@@ -65,7 +68,7 @@ git push -u origin main
 git pull
 
 # Dateien vormerken
-git add <Datei>      # oder "." für alle
+git add <Datei> # oder "." für alle
 
 # Commit erstellen
 git commit -m "Änderung beschrieben"
@@ -101,18 +104,18 @@ git checkout main
 
 ## 7. Häufige Fehler & Lösungen
 
-- ❌ `error: src refspec master does not match any`  
-  → Lösung: Branch heisst `main`, nicht `master`.  
+- ❌ `error: src refspec master does not match any`
+  → Lösung: Branch heisst `main`, nicht `master`.
   `git push -u origin main`
 
-- ❌ `error: failed to push some refs`  
-  → Lösung: Sicherstellen, dass ein Commit existiert (`git commit -m "init"`)  
+- ❌ `error: failed to push some refs`
+  → Lösung: Sicherstellen, dass ein Commit existiert (`git commit -m "init"`)
   und die Remote-URL korrekt ist (`git remote -v`).
 
-- ❌ `remote: Repository not found.`  
+- ❌ `remote: Repository not found.`
   → Lösung: Repo zuerst **auf GitHub anlegen** und URL exakt übernehmen.
 
-- ❌ Authentifizierungsfehler  
+- ❌ Authentifizierungsfehler
   → GitHub verlangt **Personal Access Token** statt Passwort.
 
 ---
@@ -139,7 +142,7 @@ cd REPO
 git remote -v
 ```
 
-👉 Tipp:
+Tipp:
 
 - Mit SSH: `git@github.com:USERNAME/REPO.git` (SSH-Key vorher bei GitHub hinterlegen).
 - Mit HTTPS + Token: Bei Aufforderung PAT statt Passwort eingeben.
@@ -170,21 +173,23 @@ Auf GitHub (Weboberfläche):
 2. Reviewer zuweisen, Checks abwarten, Kommentare abarbeiten
 3. Merge (Squash oder normal), Branch optional löschen
 
-👉 Konflikte:
+Konflikte:
 
 - GitHub zeigt Konflikte an → lokal lösen:
-  ```bash
-  git checkout feature/beschreibung
-  git fetch origin
-  git merge origin/main   # Konflikte manuell lösen
-  git add <gelöste-Dateien>
-  git commit              # Merge-Commit
-  git push
-  ```
+
+ ```bash
+ git checkout feature/beschreibung
+ git fetch origin
+ git merge origin/main # Konflikte manuell lösen
+ git add <gelöste-Dateien>
+ git commit # Merge-Commit
+ git push
+ ```
+
 - Alternative: `git rebase origin/main` (nur wenn Team damit einverstanden ist)
 
 ---
 
-## 🎥 Video-Empfehlung
+## Video-Empfehlung
 
 [Git & GitHub Crashkurs für Anfänger (Deutsch, 2h)](https://www.youtube.com/watch?v=0fKg7e37bQE)

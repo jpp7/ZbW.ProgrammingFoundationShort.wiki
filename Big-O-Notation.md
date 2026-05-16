@@ -1,11 +1,11 @@
-# 📈 Big-O Notation – Laufzeitkomplexität erklärt
+# Big-O Notation – Laufzeitkomplexität erklärt
 
-> **Label:** Kern / Vertiefung  
+> **Label:** Kern / Vertiefung
 > Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
 
 ---
 
-## 🔤 Was bedeutet das "O"?
+## Was bedeutet das "O"?
 
 **O steht für "Ordnung"** (englisch: *Order of magnitude* = Grössenordnung).
 
@@ -13,7 +13,7 @@ Big O beantwortet eine einzige Frage:
 
 > **„Was passiert mit meinem Code, wenn die Datenmenge 10x grösser wird?"**
 
-Big O misst **nicht** wie lange ein Algorithmus in Sekunden dauert.  
+Big O misst **nicht** wie lange ein Algorithmus in Sekunden dauert.
 Es misst **wie stark er langsamer wird**, wenn mehr Daten dazukommen.
 
 ### Konstanten werden ignoriert
@@ -30,7 +30,7 @@ Bei grossen n wird alles andere irrelevant – nur der grösste Term zählt.
 
 ---
 
-## 📚 Analogie: Buch in der Bibliothek suchen
+## Analogie: Buch in der Bibliothek suchen
 
 Stell dir vor, du suchst ein Buch in einer Bibliothek:
 
@@ -40,12 +40,12 @@ Stell dir vor, du suchst ein Buch in einer Bibliothek:
 | Bücher alphabetisch, du halbierst jedes Mal | Sprung zur Mitte, dann weiter | O(log n) |
 | Du vergleichst jedes Buch mit jedem anderen | Doppelte Schleife             | O(n²)    |
 
-Bei 1'000 Büchern? Kein Problem.  
+Bei 1'000 Büchern? Kein Problem.
 Bei 1'000'000 Büchern? Der Unterschied zwischen **einer Sekunde** und **mehreren Jahren**.
 
 ---
 
-## 🔢 Was ist log (Logarithmus)?
+## Was ist log (Logarithmus)?
 
 Log ist das **Gegenteil von Potenzieren**.
 
@@ -63,7 +63,7 @@ Log ist das **Gegenteil von Potenzieren**.
 log₂(8) = 3
 ```
 
-*„Wie oft muss ich 2 mit sich selbst multiplizieren, um 8 zu bekommen?"*  
+*„Wie oft muss ich 2 mit sich selbst multiplizieren, um 8 zu bekommen?"*
 → Antwort: **3 Mal**
 
 ### Tabelle
@@ -88,7 +88,7 @@ log₂(8) = 3
 
 ---
 
-## 🟦 O(1) – Constant Time
+## O(1) – Constant Time
 
 - Laufzeit bleibt **immer gleich**
 - Egal ob 10 oder 10'000'000 Einträge
@@ -100,7 +100,7 @@ var first = list[0]; // Direkter Zugriff – immer 1 Schritt
 
 ---
 
-## 🟩 O(log n) – Logarithmisch
+## O(log n) – Logarithmisch
 
 - Wächst **sehr langsam** – einer der effizientesten Algorithmen
 - Bei 1'000'000 Elementen: nur ~20 Schritte
@@ -109,21 +109,21 @@ var first = list[0]; // Direkter Zugriff – immer 1 Schritt
 ```csharp
 int BinarySearch(int[] arr, int target)
 {
-    int left = 0, right = arr.Length - 1;
-    while (left <= right)
-    {
-        int mid = (left + right) / 2;
-        if (arr[mid] == target) return mid;
-        if (arr[mid] < target) left = mid + 1;
-        else right = mid - 1;
-    }
-    return -1;
+ int left = 0, right = arr.Length - 1;
+ while (left <= right)
+ {
+ int mid = (left + right) / 2;
+ if (arr[mid] == target) return mid;
+ if (arr[mid] < target) left = mid + 1;
+ else right = mid - 1;
+ }
+ return -1;
 }
 ```
 
 ---
 
-## 🟨 O(n) – Linear
+## O(n) – Linear
 
 - Laufzeit wächst **direkt proportional**
 - Doppelt so viele Daten → doppelt so lange
@@ -132,23 +132,23 @@ int BinarySearch(int[] arr, int target)
 ```csharp
 foreach (var item in list)
 {
-    Console.WriteLine(item); // Jedes Element einmal anschauen
+ Console.WriteLine(item); // Jedes Element einmal anschauen
 }
 ```
 
 ---
 
-## 🟧 O(n log n) – Log-Linear
+## O(n log n) – Log-Linear
 
 - Typisch für **gute Sortieralgorithmen**
 - Entsteht, wenn n Elemente je O(log n) Schritte benötigen
 - Merge Sort, Heap Sort: immer O(n log n)
-- ⚠️ Quick Sort: durchschnittlich O(n log n), **Worst Case O(n²)**!  
+- ⚠️ Quick Sort: durchschnittlich O(n log n), **Worst Case O(n²)**!
   → passiert bei bereits sortierten Daten + ungünstigem Pivot (z.B. immer das erste Element)
 
 ---
 
-## 🟥 O(n²) – Quadratisch
+## O(n²) – Quadratisch
 
 - Jede Operation hängt von jeder anderen ab
 - Bei 10x mehr Daten → **100x langsamer**
@@ -157,16 +157,16 @@ foreach (var item in list)
 ```csharp
 for (int i = 0; i < n; i++)
 {
-    for (int j = 0; j < n; j++)
-    {
-        // Bubble Sort, Selection Sort
-    }
+ for (int j = 0; j < n; j++)
+ {
+ // Bubble Sort, Selection Sort
+ }
 }
 ```
 
 ---
 
-## 🟪 O(2ⁿ) – Exponentiell
+## O(2ⁿ) – Exponentiell
 
 - Verdoppelt sich mit **jedem zusätzlichen Element**
 - Bei n=30: bereits über **1 Milliarde** Operationen
@@ -177,11 +177,11 @@ for (int i = 0; i < n; i++)
 int Fib(int n) => n <= 1 ? n : Fib(n - 1) + Fib(n - 2);
 ```
 
-> 💡 **Tipp:** Mit Memoization (Dynamic Programming) auf O(n) reduzierbar!
+> **Tipp:** Mit Memoization (Dynamic Programming) auf O(n) reduzierbar!
 
 ---
 
-## 🟫 O(n!) – Fakultät
+## O(n!) – Fakultät
 
 ### Was ist n! ?
 
@@ -195,7 +195,7 @@ Fakultät bedeutet: alle Zahlen von 1 bis n miteinander multiplizieren.
 5! = 5 × 4 × 3 × 2 × 1 = 120
 ```
 
-**Analogie:** Wie viele Reihenfolgen gibt es, um 5 Personen auf 5 Stühle zu setzen?  
+**Analogie:** Wie viele Reihenfolgen gibt es, um 5 Personen auf 5 Stühle zu setzen?
 → 5 × 4 × 3 × 2 × 1 = **120 Möglichkeiten**
 
 Das Wachstum ist brutal:
@@ -217,19 +217,19 @@ Das Wachstum ist brutal:
 // Beispiel: Alle Permutationen berechnen (Travelling Salesman Brute-Force)
 void Permutations(int[] arr, int start)
 {
-    if (start == arr.Length) { /* Lösung verarbeiten */ return; }
-    for (int i = start; i < arr.Length; i++)
-    {
-        Swap(arr, start, i);
-        Permutations(arr, start + 1);
-        Swap(arr, start, i);
-    }
+ if (start == arr.Length) { /* Lösung verarbeiten */ return; }
+ for (int i = start; i < arr.Length; i++)
+ {
+ Swap(arr, start, i);
+ Permutations(arr, start + 1);
+ Swap(arr, start, i);
+ }
 }
 ```
 
 ---
 
-## ⚖️ Zusammenfassung
+## Zusammenfassung
 
 | Komplexität | Name          | Bewertung     | Bei n=1000         |
 |-------------|---------------|---------------|--------------------|
@@ -243,16 +243,17 @@ void Permutations(int[] arr, int start)
 
 ---
 
-## 🔗 Praxisbeispiel
+## Praxisbeispiel
 
-Ein konkretes Beispiel für O(1) vs. O(n) findest du in [Vom-Problem-zum-Algorithmus](Vom-Problem-zum-Algorithmus) — dort wird gezeigt, warum
+Ein konkretes Beispiel für O(1) vs. O(n) findest du in [Vom-Problem-zum-Algorithmus](Vom-Problem-zum-Algorithmus) — dort
+wird gezeigt, warum
 `HashSet` gegenüber `List` einen **600x Geschwindigkeitsvorteil** hat.
 
 ---
 
-## 💡 Fazit & Faustregel
+## Fazit & Faustregel
 
-> **Alles bis O(n log n) ist in den meisten Fällen akzeptabel.**  
+> **Alles bis O(n log n) ist in den meisten Fällen akzeptabel.**
 > **Ab O(n²) kritisch hinterfragen!**
 
 Big O hilft dir zu verstehen:
