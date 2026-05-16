@@ -3,7 +3,7 @@
 > **Label:** Nachschlagen / Setup  
 > Nutze diese Seite, wenn du deine Entwicklungsumgebung einrichtest oder ein Werkzeug nicht mehr findest.
 
-Diese Anleitung richtet deinen Windows-Rechner für die Entwicklung mit **.NET 8/9**, **Visual Studio 2022**, **Git** und
+Diese Anleitung richtet deinen Windows-Rechner für die Entwicklung mit **.NET 10**, **Visual Studio 2026**, **Git** und
 **GitExtensions** ein.  
 Sie ist bewusst einfach gehalten, damit Studierende im Unterricht ohne Zusatztools starten können.
 
@@ -20,14 +20,13 @@ Sie ist bewusst einfach gehalten, damit Studierende im Unterricht ohne Zusatztoo
 
 ## 🧩 2. Installationen Schritt für Schritt
 
-### **.NET SDK 8.0 (LTS) und 9.0 (aktuell)**
+### **.NET 10 SDK**
 
-> Beide Versionen sind wichtig: .NET 8 (LTS) für stabile Projekte, .NET 9 für neueste Features.
+> Der Kurs, die Beispiele und die Projektdateien verwenden .NET 10.
 
 🔗 **Downloads**
 
-- [.NET 8 SDK (Windows x64)](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
-- [.NET 9 SDK (Windows x64)](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
+- [.NET 10 SDK (Windows x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
 📋 **Prüfen nach der Installation**
 
@@ -37,7 +36,7 @@ dotnet --list-sdks
 
 ---
 
-### **Visual Studio 2022 Community**
+### **Visual Studio 2026 Community**
 
 > Vollwertige IDE für .NET-, Windows- und Web-Entwicklung.
 
@@ -111,7 +110,7 @@ git config --global difftool.vscode.cmd "code --wait --diff $LOCAL $REMOTE"
 | Tool          | Testbefehl                     |
 |---------------|--------------------------------|
 | .NET SDK      | `dotnet --list-sdks`           |
-| Visual Studio | Startmenü → Visual Studio 2022 |
+| Visual Studio | Startmenü → Visual Studio 2026 |
 | Git           | `git --version`                |
 | GitExtensions | Startmenü → Git Extensions     |
 
@@ -123,9 +122,8 @@ Wenn alles ohne Fehler startet, ist dein Entwicklungsrechner bereit.
 
 | Tool                         | Link                                                                                                             |
 |------------------------------|------------------------------------------------------------------------------------------------------------------|
-| .NET 8 SDK                   | [https://dotnet.microsoft.com/en-us/download/dotnet/8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) |
-| .NET 9 SDK                   | [https://dotnet.microsoft.com/en-us/download/dotnet/9.0](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) |
-| Visual Studio 2022 Community | [https://visualstudio.microsoft.com/vs/community/](https://visualstudio.microsoft.com/vs/community/)             |
+| .NET 10 SDK                  | [https://dotnet.microsoft.com/en-us/download/dotnet/10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) |
+| Visual Studio 2026 Community | [https://visualstudio.microsoft.com/vs/community/](https://visualstudio.microsoft.com/vs/community/)              |
 | Git for Windows              | [https://git-scm.com/downloads](https://git-scm.com/downloads)                                                   |
 | GitExtensions                | [https://gitextensions.github.io/](https://gitextensions.github.io/)                                             |
 

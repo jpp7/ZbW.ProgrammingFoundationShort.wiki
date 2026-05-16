@@ -11,10 +11,10 @@ Alles wird per **PowerShell (Administrator)** installiert. **Docker ist bewusst 
 Wir installieren und erklären kurz:
 
 - **Chocolatey** und **Chocolatey GUI**
-- **.NET SDK 8** und **.NET SDK 9**
+- **.NET 10 SDK**
 - **Visual Studio Code**
 - **Notepad++**
-- **Visual Studio 2022 Community** (freie Version)
+- **Visual Studio 2026 Community** (freie Version)
 - **Git** und **GitExtensions**
 - *Optional:* **JetBrains Rider** (nicht‑kommerziell gratis)
 
@@ -62,14 +62,13 @@ Nach der Installation findet ihr **Chocolatey GUI** im Startmenü.
 > Die folgenden Befehle könnt ihr einzeln ausführen oder weiter unten als **Gesamtskript**.  
 > Jede Installation läuft **silent** und bestätigt automatisch (`-y`).
 
-### .NET SDK 8 und .NET SDK 9
+### .NET 10 SDK
 
 **Was ist das?** Compiler, Tools und Templates für .NET‑Projekte.  
-**Warum beide?** Wir nutzen **.NET 8 (LTS)** für Stabilität und **.NET 9** für aktuelle Features und Tests.
+**Warum diese Version?** Der Kurs, die Beispiele und die Projektdateien verwenden **.NET 10**.
 
 ```powershell
-choco install dotnet-8.0-sdk -y
-choco install dotnet-9.0-sdk -y
+choco install dotnet-10.0-sdk -y
 ```
 
 **Check:**
@@ -101,22 +100,23 @@ choco install vscode -y
 choco install notepadplusplus -y
 ```
 
-### Visual Studio 2022 Community
+### Visual Studio 2026 Community
 
 **Was ist das?** Vollwertige IDE für .NET/Windows/ASP.NET.  
 **Wofür?** Grössere Projekte, Designer, Debugging, Profiler.  
 **Installation:**
 
 ```powershell
-choco install visualstudio2022community -y
+choco install visualstudio2026community -y
 ```
 
 **Empfohlene Workloads:**
 
-```powershell
-choco install visualstudio2022-workload-manageddesktop -y   # .NET Desktop Development
-choco install visualstudio2022-workload-netweb -y           # ASP.NET und Webentwicklung
-```
+- **.NET Desktop Development** für WinForms
+- **ASP.NET and Web Development** für spätere Web/API-Themen
+
+Falls die Workload-Pakete in Chocolatey noch nicht verfügbar sind, öffne den Visual Studio Installer und wähle die
+Workloads dort aus.
 
 > Hinweis: Visual Studio kann einen **Neustart** verlangen. Erst alles installieren, dann neu starten.
 
@@ -178,13 +178,10 @@ if (-not (Get-Command choco -ErrorAction SilentlyContinue)) {
 
 # Pakete definieren
 $packages = @(
-  'dotnet-8.0-sdk',
-  'dotnet-9.0-sdk',
+  'dotnet-10.0-sdk',
   'vscode',
   'notepadplusplus',
-  'visualstudio2022community',
-  'visualstudio2022-workload-manageddesktop',
-  'visualstudio2022-workload-netweb',
+  'visualstudio2026community',
   'git',
   'gitextensions',
   'chocolateygui'
