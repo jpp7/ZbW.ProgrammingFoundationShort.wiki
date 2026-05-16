@@ -1,7 +1,8 @@
 # Dereferenzierung, null und Referenzvergleich
 
 > **Label:** Kern / Nachschlagen  
-> **Ziel:** Du verstehst den Unterschied zwischen Wert und Referenz, kannst null korrekt prüfen und weisst, wann == und Equals unterschiedliche Ergebnisse liefern.
+> **Ziel:** Du verstehst den Unterschied zwischen Wert und Referenz, kannst null korrekt prüfen und weisst, wann == und
+> Equals unterschiedliche Ergebnisse liefern.
 
 ---
 
@@ -9,10 +10,13 @@
 
 In C# gibt es zwei grundlegend verschiedene Arten von Typen:
 
-| Typ | Beispiele | Gespeichert auf | Was wird übergeben? |
-|---|---|---|---|
-| **Wertetyp** | `int`, `double`, `bool`, `struct` | Stack | Kopie des Wertes |
-| **Referenztyp** | `string`, Klassen, Arrays | Heap | Referenz (Adresse) |
+| Typ             | Beispiele                         | Was wird gespeichert?        | Was wird übergeben? |
+|-----------------|-----------------------------------|------------------------------|---------------------|
+| **Wertetyp**    | `int`, `double`, `bool`, `struct` | Der Wert selbst              | Kopie des Wertes    |
+| **Referenztyp** | `string`, Klassen, Arrays         | Eine Referenz auf ein Objekt | Kopie der Referenz  |
+
+> Vereinfachung: Lokale Werttypen liegen oft auf dem Stack, Objekte liegen typischerweise auf dem Heap. Für das
+> Programmierverständnis ist wichtiger: Werttypen werden als Wert kopiert, Referenztypen teilen sich ein Objekt.
 
 ```csharp
 // Wertetyp – Kopie
@@ -73,7 +77,8 @@ string result = input ?? "Kein Wert"; // Fallback wenn null
 
 ## 4. Referenzvergleich vs. Wertvergleich
 
-Das ist ein häufiger Fehler beim Einstieg: Vergleichst du zwei Objekte mit `==`, prüfst du standardmässig, ob sie **dieselbe Speicheradresse** haben – nicht ob sie **gleiche Inhalte** haben.
+Das ist ein häufiger Fehler beim Einstieg: Vergleichst du zwei Objekte mit `==`, prüfst du standardmässig, ob sie *
+*dieselbe Speicheradresse** haben – nicht ob sie **gleiche Inhalte** haben.
 
 ```csharp
 // string – Sonderfall: == vergleicht den Inhalt (weil überschrieben)
@@ -137,4 +142,5 @@ Console.WriteLine(found?.Name ?? "Nicht gefunden");
 
 ## Merksatz
 
-> Eine Referenz ist wie eine Adresse. `null` bedeutet: Es gibt kein Haus unter dieser Adresse. Bevor du klingelst, prüfe ob die Adresse gültig ist.
+> Eine Referenz ist wie eine Adresse. `null` bedeutet: Es gibt kein Haus unter dieser Adresse. Bevor du klingelst, prüfe
+> ob die Adresse gültig ist.

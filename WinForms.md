@@ -3,7 +3,8 @@
 > **Label:** Nachschlagen  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
-Schnelle Beispiele für Windows Forms mit .NET. Alle Snippets sind kopierbar.
+Schnelle Beispiele für Windows Forms mit .NET. Das erste Beispiel ist als vollständiges Minimalprogramm kopierbar. Die
+weiteren Snippets gehören in eine `Form`-Klasse oder in eine Methode einer `Form`.
 
 ## Projekt erstellen (CLI)
 

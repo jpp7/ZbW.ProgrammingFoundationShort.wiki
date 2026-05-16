@@ -21,10 +21,10 @@ Typische Einsatzgebiete sind Symbol‑Tabellen von Compilern, Caches oder Index�
 
 ## 2 | Von Schlüssel zu Index
 
-| Schritt              | Zweck                                                       |
-|----------------------|-------------------------------------------------------------|
-| **Hashfunktion**     | Berechnet aus dem Schlüssel eine Ganzzahl (den *Hashcode*). |
-| **Modularer Abbild** | `index =                                                    |hash| % ARRAY_LÄNGE` verteilt Hashcodes auf die Buckets. |
+| Schritt                | Zweck                                                                     |
+|------------------------|---------------------------------------------------------------------------|
+| **Hashfunktion**       | Berechnet aus dem Schlüssel eine Ganzzahl (den *Hashcode*).               |
+| **Modulare Abbildung** | `index = positiverHash % ARRAY_LÄNGE` verteilt Hashcodes auf die Buckets. |
 
 ### 2.1 Eigenschaften einer guten Hashfunktion
 
@@ -46,7 +46,7 @@ flowchart LR
 * **Kollision** = zwei unterschiedliche Schlüssel landen im selben Bucket.
 * **Lastfaktor α = belegte Buckets / Array‑Länge**
     * Faustregel: α ≤ 0,7 hält Lookup‑Zeit kurz.
-    * Bei Überschreitung wird die Tabelle auf die **nächste Primzahl ≥ 2·n** vergrössert.
+    * Bei Überschreitung wird die Tabelle vergrössert und die Einträge werden neu verteilt (Rehashing).
 
 ---
 
@@ -109,10 +109,10 @@ flowchart LR
 
 ## 6 | Best Practices
 
-* Nutze **Primezahlen** für Array‑Grössen.
-* Halte `α ≤ 0,7`; triggere Resize in Power‑of‑Two‑Schritten.
+* Nutze bei einfachen Lehrbeispielen **Primzahlen** für Array‑Grössen, besonders bei offener Adressierung.
+* Halte `α ≤ 0,7`; vergrössere die Tabelle danach deutlich, z. B. ungefähr auf die doppelte Grösse.
 * Wähle eine Hashfunktion, die Schlüsselcharakteristika abbildet.
-* Vermeide Synchrone Nutzung ohne Locks – Implementierung ist *nicht* thread‑safe.
+* Vermeide gleichzeitige Nutzung aus mehreren Threads ohne Locks – die Beispiel-Implementierung ist *nicht* thread‑safe.
 * Teste mit **≥ 1 000 000** zufälligen Schlüsseln, um Verteilung zu prüfen.
 
 ---

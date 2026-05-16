@@ -6,7 +6,7 @@
 > **Freiwillige Vertiefung:** Hashing ist spannend für Dictionaries und Datenstrukturen, aber kein Kernstoff des
 > Short-Kurses.
 
-## a) Geschlossene Adressierung
+## a) Separate Chaining (Verkettung)
 
 - **Prinzip:** Jedes Feld der Hashtable zeigt auf eine verkettete Liste.
 - **Bei Kollision:** Neues Element wird in die Liste eingefügt.
@@ -14,6 +14,9 @@
 - **Nachteil:** Benötigt Zusatzspeicher, kann bei vielen Elementen an einem Index langsam werden.
 
 **Beschreibung:**  
+Diese Variante wird auch **Separate Chaining** genannt. Einige Unterlagen verwenden dafür andere Begriffe wie
+„offenes“ oder „geschlossenes“ Hashing. Wichtig ist die Idee: Pro Bucket gibt es eine kleine Sammlung von Einträgen.
+
 Diese Variante ist sehr flexibel, da beliebig viele Elemente in einer Liste pro Feld gespeichert werden können.  
 Die Ladefaktor-Probleme sind geringer, da die Tabelle nicht „voll“ werden kann – allerdings leiden Speicherverbrauch und
 Zugriffszeit, wenn die Listen sehr lang werden.
@@ -122,19 +125,17 @@ Wert :   —    —    —    —    —    —    —   1922  873   —    —
 - Load Factor (α = Elemente/N) und Rehashing:
     - Offene Adressierung: α ≲ 0.7 halten. Danach rehashen (Grösse auf nächste Primzahl erhöhen). Sonst werden
       Suchketten lang.
-    - Geschlossene Adressierung: α kann > 1 werden, aber Leistung leidet, wenn Listen lang werden. Rehash, wenn
+    - Separate Chaining: α kann > 1 werden, aber Leistung leidet, wenn Listen lang werden. Rehash, wenn
       Mittelwert/Länge der Listen zu gross wird.
 
 - Kollisionstrategie: Wann was?
-    - Geschlossene Adressierung (Chaining):
-      -
-            + Einfach, Löschungen trivial, robust bei hoher Last.
-        - − Zusätzlicher Speicher (Zeiger/Listen), cache‑unfreundlicher.
+    - Separate Chaining (Verkettung):
+        - Vorteil: Einfach, Löschungen trivial, robust bei hoher Last.
+        - Nachteil: Zusätzlicher Speicher (Zeiger/Listen), cache‑unfreundlicher.
         - Empfehlung: Standardwahl, wenn Einfachheit und korrekte Löschung wichtig sind.
     - Offene Adressierung:
-      -
-            + Alles im Array (speicher‑/cache‑freundlich), oft sehr schnell bei moderater Last.
-        - − Sensibel auf α, Löschung erfordert Tombstones und gelegentliche Bereinigung.
+        - Vorteil: Alles im Array (speicher‑/cache‑freundlich), oft sehr schnell bei moderater Last.
+        - Nachteil: Sensibel auf α, Löschung erfordert Tombstones und gelegentliche Bereinigung.
         - Empfehlung: Performance‑kritisch und kontrollierte Last → doppeltes Hashing oder (vorsichtig) quadratische
           Sondierung.
 

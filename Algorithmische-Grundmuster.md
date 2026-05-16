@@ -17,21 +17,21 @@
 
 ## Übersicht
 
-| Muster                                                   | Kernidee                   | Typische Komplexität   | Was bedeutet das?                                              |
-|----------------------------------------------------------|----------------------------|------------------------|----------------------------------------------------------------|
-| [Iteration](#-iteration)                                 | Wiederholen                | O(n)                   | n = Anzahl Elemente                                            |
-| [Rekursion](#-rekursion)                                 | Selbstaufruf               | O(n) bis O(2ⁿ)         | abhängig vom Problem – siehe Tabelle im Abschnitt              |
-| [Selektion](#-selektion-verzweigung)                     | Entscheiden                | O(1)                   | konstant – egal wie viele Daten                                |
-| [Divide & Conquer](#-divide-and-conquer)                 | Teilen & Lösen             | O(n log n)             | n Elemente, log n Teilungsschritte                             |
-| [Greedy](#-greedy-gierige-algorithmen)                   | Lokal optimal wählen       | O(n log n)             | typisch durch Sortierung zu Beginn                             |
-| [Dynamische Programmierung](#-dynamische-programmierung) | Ergebnisse merken          | O(n²) typisch          | n Teilprobleme × n mögliche Zustände                           |
-| [Backtracking](#-backtracking)                           | Ausprobieren & Zurückgehen | O(bᵈ)                  | b = Verzweigungen pro Schritt, d = maximale Tiefe              |
-| [Brute Force](#-brute-force)                             | Alles durchprobieren       | O(n!) schlimmstenfalls | n! = alle Anordnungen von n Elementen (wächst explosionsartig) |
-| [Suchen](#-suchen)                                       | Finden                     | O(1) bis O(n)          | O(1) mit Hashtable, O(log n) binär, O(n) linear                |
-| [Sortieren](#-sortieren)                                 | Ordnen                     | O(n log n) optimal     | theoretisches Minimum für vergleichsbasiertes Sortieren        |
-| [Graph-Algorithmen](#-graph-algorithmen)                 | Netze traversieren         | O(V + E)               | V = Anzahl Knoten (Vertices), E = Anzahl Kanten (Edges)        |
-| [Sliding Window](#-sliding-window)                       | Fenster verschieben        | O(n)                   | n = Länge des Arrays/Strings                                   |
-| [Two Pointers](#-two-pointers)                           | Zwei Zeiger                | O(n)                   | n = Länge des Arrays                                           |
+| Muster                                                   | Kernidee                   | Typische Komplexität in Beispielen | Was bedeutet das?                                              |
+|----------------------------------------------------------|----------------------------|------------------------------------|----------------------------------------------------------------|
+| [Iteration](#-iteration)                                 | Wiederholen                | O(n)                               | n = Anzahl Elemente                                            |
+| [Rekursion](#-rekursion)                                 | Selbstaufruf               | O(n) bis O(2ⁿ)                     | abhängig vom Problem – siehe Tabelle im Abschnitt              |
+| [Selektion](#-selektion-verzweigung)                     | Entscheiden                | oft O(1)                           | wenn die Bedingung selbst konstant teuer ist                   |
+| [Divide & Conquer](#-divide-and-conquer)                 | Teilen & Lösen             | oft O(n log n)                     | z. B. Merge Sort; je nach Problem auch anders                  |
+| [Greedy](#-greedy-gierige-algorithmen)                   | Lokal optimal wählen       | häufig O(n) bis O(n log n)         | abhängig davon, ob vorher sortiert werden muss                 |
+| [Dynamische Programmierung](#-dynamische-programmierung) | Ergebnisse merken          | O(n²) typisch                      | n Teilprobleme × n mögliche Zustände                           |
+| [Backtracking](#-backtracking)                           | Ausprobieren & Zurückgehen | O(bᵈ)                              | b = Verzweigungen pro Schritt, d = maximale Tiefe              |
+| [Brute Force](#-brute-force)                             | Alles durchprobieren       | O(n!) schlimmstenfalls             | n! = alle Anordnungen von n Elementen (wächst explosionsartig) |
+| [Suchen](#-suchen)                                       | Finden                     | O(1) bis O(n)                      | O(1) mit Hashtable, O(log n) binär, O(n) linear                |
+| [Sortieren](#-sortieren)                                 | Ordnen                     | O(n log n) optimal                 | theoretisches Minimum für vergleichsbasiertes Sortieren        |
+| [Graph-Algorithmen](#-graph-algorithmen)                 | Netze traversieren         | O(V + E)                           | V = Anzahl Knoten (Vertices), E = Anzahl Kanten (Edges)        |
+| [Sliding Window](#-sliding-window)                       | Fenster verschieben        | O(n)                               | n = Länge des Arrays/Strings                                   |
+| [Two Pointers](#-two-pointers)                           | Zwei Zeiger                | O(n)                               | n = Länge des Arrays                                           |
 
 ---
 
@@ -159,7 +159,8 @@ int Fib(int n)
 | Binäre Suche (rekursiv) | O(log n)    | Problem halbiert sich jedes Mal                  |
 | Merge Sort              | O(n log n)  | teilen O(log n) × zusammenführen O(n)            |
 
-> 💡 Die Faustregel: Wie viele Aufrufe erzeugt jeder Aufruf? Einer → O(n). Zwei → O(2ⁿ). Halbierung → O(log n).
+> 💡 Faustregel: Wie viele neue Aufrufe erzeugt jeder Aufruf, und wie stark schrumpft das Problem? Ein Aufruf mit
+> `n-1` führt oft zu O(n), Halbierung oft zu O(log n), zwei überlappende Aufrufe wie bei naivem Fibonacci oft zu O(2ⁿ).
 
 ### Rekursion vs. Iteration
 
@@ -251,7 +252,7 @@ int[] MünzWechsel(int betrag, int[] münzen)
 
 ### Weitere Greedy-Algorithmen
 
-- **Dijkstra**: kürzeste Wege (nimm immer den nächsten Knoten)
+- **Dijkstra**: kürzeste Wege (nimm immer den unbesuchten Knoten mit der kleinsten aktuell bekannten Distanz)
 - **Huffman-Coding**: optimale Datenkompression
 - **Kruskal/Prim**: minimaler Spannbaum
 

@@ -61,7 +61,7 @@ Name usw. ist für die Gleichheit egal.
 ```csharp
 using System;
 
-public class Student : IEquatable<Student>
+public sealed class Student : IEquatable<Student>
 {
     public int Id { get; }
     public string Name { get; }
@@ -86,13 +86,9 @@ public class Student : IEquatable<Student>
         if (obj is null)
             return false;
 
-        // Typ prüfen: ist das andere Objekt wirklich ein Student?
-        // (GetType statt "is Student", damit abgeleitete Klassen sauber behandelt werden)
-        if (obj.GetType() != GetType())
+        // Typ prüfen und casten
+        if (obj is not Student other)
             return false;
-
-        // Jetzt wissen wir: obj ist nicht null und ist vom Typ Student
-        var other = (Student)obj;
 
         // Fachlich relevante Felder vergleichen
         // Hier: Zwei Studenten sind gleich, wenn ihre Id gleich ist
@@ -154,14 +150,11 @@ public class Student : IEquatable<Student>
    Vergleich mit `null` → immer `false`.  
    Kein Absturz, keine Exception. Einfach `false`.
 
-3. `obj.GetType() != GetType()`  
-   Nur Objekte vom gleichen Typ gelten als gleich.  
+3. `obj is not Student other`
+   Nur `Student`-Objekte werden verglichen.
    Beispiel: `Student` ist nie gleich wie `Lehrer`.
 
-4. `var other = (Student)obj;`  
-   Jetzt ist es sicher, dass `obj` ein `Student` ist.
-
-5. `return Id == other.Id;`  
+4. `return Id == other.Id;`
    Fachliche Regel: Gleiche Id → gleicher Student.
 
 ---
@@ -193,11 +186,14 @@ Beim Überschreiben von `Equals`:
 - [ ] Überschreibe `public override bool Equals(object? obj)`
 - [ ] Mache zuerst einen `ReferenceEquals`-Check
 - [ ] Prüfe auf `null`
-- [ ] Prüfe den Typ mit `GetType()`
-- [ ] Cast erst *nach* dem Typcheck
+- [ ] Prüfe den Typ, z. B. mit Pattern Matching (`obj is Student other`)
+- [ ] Cast erst *nach* dem Typcheck oder direkt per Pattern Matching
 - [ ] Vergleiche nur fachlich relevante Felder
 - [ ] Überschreibe **immer** auch `GetHashCode()`
 - [ ] Optional: Implementiere `IEquatable<T>` für den Typ
 - [ ] Optional: überschreibe `==` und `!=` konsistent zu `Equals`
+
+Hinweis: Wenn die Klasse vererbbar bleiben soll, wird `Equals` anspruchsvoller. Für Einsteigerbeispiele ist `sealed`
+oft die sauberste Variante.
 
 Wenn einer dieser Punkte fehlt, ist die Chance hoch, dass das im späteren Code richtig unangenehm werden kann.

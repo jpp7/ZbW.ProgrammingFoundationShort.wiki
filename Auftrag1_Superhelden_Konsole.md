@@ -10,7 +10,7 @@ Erstelle ein C# Konsolenprogramm, das mit **5 Superhelden** arbeitet und alle He
 ## Vorgehen
 
 1. Neues **Console-Projekt** in C# erstellen.
-2. Fünf Superhelden definieren (z.B. als einezelne Objekte oder `string`-Array oder `List<string>`).
+2. Fünf Superhelden definieren (z. B. als einzelne Objekte oder `string`-Array oder `List<string>`).
 3. Alle Superhelden auf der Konsole ausgeben (z.B. einzeln oder mit einer Schleife).
 4. Programm starten und prüfen, ob die Ausgabe stimmt.
 
