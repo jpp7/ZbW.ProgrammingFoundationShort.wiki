@@ -143,6 +143,30 @@ git checkout main
 
 ## 9. Bestehendes Repository klonen (lokal arbeiten)
 
+### Kursrepository forken und klonen
+
+Für diesen Kurs arbeitest du in deinem eigenen Fork des Kursrepositories.
+
+1. Öffne [jpp7/ZbW.ProgrammingFoundationShort](https://github.com/jpp7/ZbW.ProgrammingFoundationShort)
+2. Klicke auf **Fork**
+3. Wähle deinen GitHub-Account aus
+4. Klone danach deinen Fork lokal:
+
+``` bash
+# Deinen Fork klonen, nicht das Original-Repo
+git clone https://github.com/DEIN_USERNAME/ZbW.ProgrammingFoundationShort.git
+
+# In den Projektordner wechseln
+cd ZbW.ProgrammingFoundationShort
+
+# Prüfen, ob origin auf deinen Fork zeigt
+git remote -v
+```
+
+`origin` soll auf deinen Benutzernamen zeigen. Das Original `jpp7/...` ist die Vorlage, nicht dein Arbeits-Remote.
+
+### Allgemeines Beispiel
+
 ``` bash
 # Repo von GitHub lokal klonen (liest die URL aus der grünen "Code"-Schaltfläche)
 git clone https://github.com/USERNAME/REPO.git
@@ -204,3 +228,4 @@ Mini-Hinweis zu Konflikten:
 erklärt)](https://www.youtube.com/watch?v=0fKg7e37bQE)
 
 ------------------------------------------------------------------------
+
