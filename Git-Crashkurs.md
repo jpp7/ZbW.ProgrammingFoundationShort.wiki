@@ -75,6 +75,10 @@ git push
 git remote -v
 ```
 
+**Kurs-Fork aktualisieren:** `git pull` holt nur deinen Fork. Updates aus dem Original-Repository holst du mit
+**Sync fork** auf GitHub oder mit `git fetch upstream` + `git merge upstream/main` – siehe
+[GitHub Crashkurs](GitHub-Crashkurs).
+
 ---
 
 ## 5. Branches

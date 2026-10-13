@@ -47,7 +47,9 @@ public class Spieler
     {
         Punkte -= schaden;
         if (Punkte < 0)
+        {
             Punkte = 0;
+        }
     }
 
     public bool IstBesiegt => Punkte == 0;

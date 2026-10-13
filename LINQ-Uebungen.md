@@ -61,7 +61,9 @@ public class Product
 var expensive = products.Where(/* ??? */);
 
 foreach (var p in expensive)
+{
     Console.WriteLine(p);
+}
 ```
 
 **Erwartete Ausgabe:**
@@ -80,7 +82,9 @@ Monitor (Elektronik) - CHF 449.00
 var expensive = products.Where(p => p.Price > 100);
 
 foreach (var p in expensive)
+{
     Console.WriteLine(p);
+}
 ```
 
 </details>
@@ -111,7 +115,9 @@ Kabel (Zubehör) - CHF 9.90
 var affordable = products.Where(p => p.InStock && p.Price < 100);
 
 foreach (var p in affordable)
+{
     Console.WriteLine(p);
+}
 ```
 
 </details>
@@ -156,7 +162,9 @@ var summary = products
     .ToList();
 
 foreach (var s in summary)
+{
     Console.WriteLine(s);
+}
 ```
 
 **Erwartete Ausgabe:**
@@ -180,7 +188,9 @@ var summary = products
     .ToList();
 
 foreach (var s in summary)
+{
     Console.WriteLine(s);
+}
 ```
 
 </details>
@@ -207,13 +217,17 @@ var sortedDesc = products.OrderByDescending(/* ??? */);
 ```csharp
 var sorted = products.OrderBy(p => p.Price);
 foreach (var p in sorted)
+{
     Console.WriteLine(p);
+}
 
 Console.WriteLine("---");
 
 var sortedDesc = products.OrderByDescending(p => p.Price);
 foreach (var p in sortedDesc)
+{
     Console.WriteLine(p);
+}
 ```
 
 </details>
@@ -231,7 +245,9 @@ var multiSorted = products
     .ThenBy(/* ??? */);
 
 foreach (var p in multiSorted)
+{
     Console.WriteLine($"{p.Category,-15} {p.Name,-12} CHF {p.Price:F2}");
+}
 ```
 
 **Erwartete Ausgabe:**
@@ -256,7 +272,9 @@ var multiSorted = products
     .ThenBy(p => p.Price);
 
 foreach (var p in multiSorted)
+{
     Console.WriteLine($"{p.Category,-15} {p.Name,-12} CHF {p.Price:F2}");
+}
 ```
 
 </details>
@@ -334,7 +352,9 @@ foreach (var group in groups)
 {
     Console.WriteLine($"Kategorie: {group.Key} ({group.Count()} Produkte)");
     foreach (var p in group)
+    {
         Console.WriteLine($"   - {p.Name}");
+    }
 }
 ```
 
@@ -364,7 +384,9 @@ foreach (var group in groups)
 {
     Console.WriteLine($"Kategorie: {group.Key} ({group.Count()} Produkte)");
     foreach (var p in group)
+    {
         Console.WriteLine($"   - {p.Name}");
+    }
 }
 ```
 
@@ -422,7 +444,9 @@ var report = products
     .OrderByDescending(/* nach TotalValue */);
 
 foreach (var r in report)
+{
     Console.WriteLine($"{r.Category,-15} CHF {r.TotalValue:F2}");
+}
 ```
 
 **Erwartete Ausgabe:**
@@ -448,7 +472,9 @@ var report = products
     .OrderByDescending(r => r.TotalValue);
 
 foreach (var r in report)
+{
     Console.WriteLine($"{r.Category,-15} CHF {r.TotalValue:F2}");
+}
 ```
 
 </details>

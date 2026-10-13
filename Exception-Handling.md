@@ -77,7 +77,9 @@ Du kannst selbst eine Exception auslösen, wenn eine Bedingung nicht erfüllt is
 public static double Divide(double a, double b)
 {
     if (b == 0)
+    {
         throw new ArgumentException("Divisor darf nicht null sein.", nameof(b));
+    }
 
     return a / b;
 }

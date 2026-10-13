@@ -165,6 +165,24 @@ git remote -v
 
 `origin` soll auf deinen Benutzernamen zeigen. Das Original `jpp7/...` ist die Vorlage, nicht dein Arbeits-Remote.
 
+### Fork aktuell halten
+
+`git pull` holt nur, was in **deinem** Fork liegt. Korrekturen und neue Module kommen ins Original-Repository:
+
+1. Eigene Änderungen committen und pushen.
+2. Fork auf GitHub öffnen → **Sync fork** → **Update branch**.
+3. Lokal `git pull`.
+
+Oder auf der Kommandozeile:
+
+``` bash
+git remote add upstream https://github.com/jpp7/ZbW.ProgrammingFoundationShort.git   # einmalig
+git fetch upstream
+git merge upstream/main
+git push
+```
+
+
 ### Allgemeines Beispiel
 
 ``` bash

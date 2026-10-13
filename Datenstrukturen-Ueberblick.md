@@ -43,7 +43,9 @@ Console.WriteLine(fruits.Count);  // 1
 Console.WriteLine(fruits[0]);     // "Banane"
 
 foreach (string fruit in fruits)
+{
     Console.WriteLine(fruit);
+}
 ```
 
 | Eigenschaft | Wert |
@@ -69,13 +71,19 @@ Console.WriteLine(capitals["Switzerland"]); // "Bern"
 
 // Sicher prüfen ob Schlüssel existiert:
 if (capitals.TryGetValue("France", out string capital))
+{
     Console.WriteLine(capital);
+}
 else
+{
     Console.WriteLine("Nicht gefunden.");
+}
 
 // Über alle Einträge iterieren:
 foreach (var entry in capitals)
+{
     Console.WriteLine($"{entry.Key}: {entry.Value}");
+}
 ```
 
 | Eigenschaft | Wert |

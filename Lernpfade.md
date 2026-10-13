@@ -29,9 +29,10 @@ Du hast die ersten Blöcke gehört und möchtest sichergehen, dass die Grundlage
 3. [Methoden richtig verwenden](Methoden-richtig-verwenden) – Code sinnvoll aufteilen
 4. [Exception Handling](Exception-Handling) – Fehler abfangen
 5. [Code lesen und verstehen](Code-lesen-und-verstehen) – Fremden Code analysieren
-6. [LINQ Übungen](LINQ-Uebungen) – Collections mit LINQ abfragen üben
-7. [Übungen Block 01–05](Uebungen-Block-01-bis-10) – Selbst üben
-8. [Selbstcheck Block 01–05](Selbstcheck) – Lücken erkennen
+6. [Übungen Block 01–05](Uebungen-Block-01-bis-10) – Selbst üben
+7. [Selbstcheck Block 01–05](Selbstcheck) – Lücken erkennen
+
+Ausblick (nicht Kursstoff): [LINQ Übungen](LINQ-Uebungen) – erst nach dem Kurs, wenn Schleifen und Listen sitzen.
 
 ---
 

@@ -60,11 +60,15 @@ string? input = Console.ReadLine();
 
 // Variante 1: klassisch
 if (input != null)
+{
     Console.WriteLine(input.ToUpper());
+}
 
 // Variante 2: string.IsNullOrEmpty
 if (!string.IsNullOrEmpty(input))
+{
     Console.WriteLine(input.ToUpper());
+}
 
 // Variante 3: Null-conditional operator ?.
 Console.WriteLine(input?.ToUpper()); // gibt null zurück statt Exception
@@ -132,7 +136,9 @@ Console.WriteLine(found.Name);
 
 // ✅ Korrekt
 if (found != null)
+{
     Console.WriteLine(found.Name);
+}
 
 // ✅ Modernes C# mit ?.
 Console.WriteLine(found?.Name ?? "Nicht gefunden");

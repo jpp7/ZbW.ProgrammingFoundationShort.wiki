@@ -80,15 +80,21 @@ public sealed class Student : IEquatable<Student>
         // Gleiche Referenz? -> sofort true
         // (Beide Variablen zeigen auf dasselbe Objekt im Speicher)
         if (ReferenceEquals(this, obj))
+        {
             return true;
+        }
 
         // Vergleiche mit null -> immer false
         if (obj is null)
+        {
             return false;
+        }
 
         // Typ prüfen und casten
         if (obj is not Student other)
+        {
             return false;
+        }
 
         // Fachlich relevante Felder vergleichen
         // Hier: Zwei Studenten sind gleich, wenn ihre Id gleich ist
@@ -102,7 +108,9 @@ public sealed class Student : IEquatable<Student>
     {
         // Vergleich mit null -> false
         if (other is null)
+        {
             return false;
+        }
 
         // Wieder: Fachlich relevante Felder vergleichen
         return Id == other.Id;

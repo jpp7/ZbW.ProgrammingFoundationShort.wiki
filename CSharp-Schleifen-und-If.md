@@ -86,8 +86,16 @@ foreach (var n in numbers)
 ```csharp
 for (int i = 0; i < 10; i++)
 {
-    if (i == 3) continue;  // überspringen
-    if (i == 7) break;     // Schleife beenden
+    if (i == 3)
+    {
+        continue;  // überspringen
+    }
+
+    if (i == 7)
+    {
+        break;     // Schleife beenden
+    }
+
     Console.WriteLine(i);
 }
 
@@ -96,7 +104,11 @@ int FindIndexOrMinus1(IEnumerable<int> items, int target)
     int index = 0;
     foreach (var n in items)
     {
-        if (n == target) return index;
+        if (n == target)
+        {
+            return index;
+        }
+
         index++;
     }
     return -1;

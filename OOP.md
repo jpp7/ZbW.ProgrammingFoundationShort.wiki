@@ -21,7 +21,11 @@ public class BankAccount
 
     public void Deposit(decimal amount)
     {
-        if (amount <= 0) throw new ArgumentException("Betrag muss positiv sein.");
+        if (amount <= 0)
+        {
+            throw new ArgumentException("Betrag muss positiv sein.");
+        }
+
         _balance += amount;
     }
 }
@@ -68,7 +72,9 @@ public class Cat : Animal
 // Gleicher Code, unterschiedliches Verhalten:
 List<Animal> animals = new() { new Dog(), new Cat() };
 foreach (var animal in animals)
+{
     animal.MakeSound(); // Wuff, dann Miau
+}
 ```
 
 ### Abstraktion

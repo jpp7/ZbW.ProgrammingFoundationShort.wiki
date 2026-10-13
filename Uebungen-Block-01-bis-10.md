@@ -16,7 +16,7 @@ string name = "Ada";
 int age = 28;
 double heightInMeters = 1.68;
 
-Console.WriteLine($"{name} is {age} years old and {heightInMeters} m tall."); // Ausgabe mit String-Interpolation.
+Console.WriteLine($"{name} ist {age} Jahre alt und {heightInMeters} m gross."); // Ausgabe mit String-Interpolation.
 ```
 
 ## Block 02: Kontrollstrukturen
@@ -42,7 +42,7 @@ do
     attempts++;
 } while (diceRoll != 6);
 
-Console.WriteLine($"You rolled a 6 after {attempts} attempts."); // do-while passt, weil mindestens einmal gewürfelt wird.
+Console.WriteLine($"Nach {attempts} Würfen kam die 6."); // do-while passt, weil mindestens einmal gewürfelt wird.
 ```
 
 ## Block 04: Arrays und Methoden
@@ -71,7 +71,7 @@ class Person
 
     public string Introduce()
     {
-        return $"Hi, I am {Name} and I am {Age} years old."; // Methode liefert Text zurück.
+        return $"Hallo, ich bin {Name} und {Age} Jahre alt."; // Methode liefert Text zurück.
     }
 }
 ```
@@ -96,9 +96,11 @@ class Person
 
 ## Block 10: Algorithmen und Datenstrukturen
 
-1. Suche einen Namen in einer Liste.
-2. Sortiere Zahlen mit einer einfachen Strategie.
-3. Erkläre in eigenen Worten, warum eine Liste mit 1000 Einträgen länger braucht als eine Liste mit 10 Einträgen.
+1. Plane eine Methode `string GetShippingCost(decimal orderValue)` (unter 50 CHF: 7.90, ab 50 CHF: gratis,
+   negativ: ungültig) zuerst in Worten und als Flowchart, dann mit TODO-Kommentaren.
+2. Setze die TODOs um und teste typische Werte **und Grenzwerte** (`-0.01`, `0`, `49.99`, `50`).
+3. Wähle für ein Mini-Problem die passende Datenstruktur (`List<T>`, `Dictionary<K,V>`, `Stack<T>`) und begründe in
+   einem Satz.
 
 ## Selbstkorrektur
 

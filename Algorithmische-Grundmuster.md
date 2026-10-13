@@ -44,15 +44,21 @@ Das Urgestein. 90% aller Algorithmen haben irgendwo eine Schleife.
 ```csharp
 // for – wenn die Anzahl Durchläufe bekannt ist
 for (int i = 0; i < array.Length; i++)
+{
     Console.WriteLine(array[i]);
+}
 
 // while – wenn die Abbruchbedingung im Voraus unbekannt ist
 while (!queue.IsEmpty())
+{
     queue.Dequeue();
+}
 
 // foreach – wenn man über eine Sammlung iteriert
 foreach (var item in liste)
+{
     Verarbeite(item);
+}
 ```
 
 ### Wann verwenden?
@@ -80,9 +86,13 @@ for (int i = 0; i < array.Length; i++) { ... }
 ```csharp
 // if / else – binäre Entscheidung
 if (zahl % 2 == 0)
+{
     Console.WriteLine("gerade");
+}
 else
+{
     Console.WriteLine("ungerade");
+}
 
 // switch – viele Fälle sauber strukturieren
 switch (benutzerEingabe)
@@ -105,16 +115,30 @@ Besser als tief verschachtelte if-Blöcke:
 void Verarbeite(string input)
 {
     if (input != null)
+    {
         if (input.Length > 0)
+        {
             if (int.TryParse(input, out int zahl))
+            {
                 Console.WriteLine(zahl * 2);
+            }
+        }
+    }
 }
 
 // ✅ Guard Clauses – fail fast
 void Verarbeite(string input)
 {
-    if (input == null || input.Length == 0) return;
-    if (!int.TryParse(input, out int zahl)) return;
+    if (input == null || input.Length == 0)
+    {
+        return;
+    }
+
+    if (!int.TryParse(input, out int zahl))
+    {
+        return;
+    }
+
     Console.WriteLine(zahl * 2);
 }
 ```
@@ -131,14 +155,22 @@ Das Konzept, das Studenten am meisten verwirrt und Interviews am meisten liebt.
 // Fakultät: n! = n × (n-1) × (n-2) × ... × 1
 int Fakultaet(int n)
 {
-    if (n <= 1) return 1;           // Abbruchbedingung (Base Case)
+    if (n <= 1)
+    {
+        return 1;           // Abbruchbedingung (Base Case)
+    }
+
     return n * Fakultaet(n - 1);    // Rekursiver Aufruf
 }
 
 // Fibonacci (naiv – sehr langsam!)
 int Fib(int n)
 {
-    if (n <= 1) return n;
+    if (n <= 1)
+    {
+        return n;
+    }
+
     return Fib(n - 1) + Fib(n - 2);
 }
 ```
@@ -198,7 +230,10 @@ Problem
 // Merge Sort – klassisches Divide & Conquer
 int[] MergeSort(int[] arr)
 {
-    if (arr.Length <= 1) return arr;                    // Base Case
+    if (arr.Length <= 1)
+    {
+        return arr;                    // Base Case
+    }
 
     int mitte = arr.Length / 2;
     int[] links  = MergeSort(arr[..mitte]);             // Divide
@@ -271,8 +306,15 @@ Dictionary<int, long> memo = new();
 
 long Fib(int n)
 {
-    if (n <= 1) return n;
-    if (memo.ContainsKey(n)) return memo[n];   // schon berechnet?
+    if (n <= 1)
+    {
+        return n;
+    }
+
+    if (memo.ContainsKey(n))
+    {
+        return memo[n];   // schon berechnet?
+    }
 
     memo[n] = Fib(n - 1) + Fib(n - 2);
     return memo[n];
@@ -284,12 +326,18 @@ long Fib(int n)
 ```csharp
 long FibDP(int n)
 {
-    if (n <= 1) return n;
+    if (n <= 1)
+    {
+        return n;
+    }
+
     long[] dp = new long[n + 1];
     dp[0] = 0; dp[1] = 1;
 
     for (int i = 2; i <= n; i++)
+    {
         dp[i] = dp[i - 1] + dp[i - 2];
+    }
 
     return dp[n];
 }
@@ -335,14 +383,21 @@ Systematisches Durchsuchen aller Möglichkeiten, aber mit frühem Abbruch.
 // N-Queens: Platziere N Damen auf NxN-Schachbrett ohne Bedrohung
 bool Löse(int[] damen, int zeile, int n)
 {
-    if (zeile == n) return true;   // alle Damen platziert → fertig
+    if (zeile == n)
+    {
+        return true;   // alle Damen platziert → fertig
+    }
 
     for (int spalte = 0; spalte < n; spalte++)
     {
         if (IstSicher(damen, zeile, spalte))
         {
             damen[zeile] = spalte;                       // Entscheidung treffen
-            if (Löse(damen, zeile + 1, n)) return true; // weitersuchen
+            if (Löse(damen, zeile + 1, n))
+            {
+                return true; // weitersuchen
+            }
+
             damen[zeile] = -1;                           // Backtrack – rückgängig machen
         }
     }
@@ -435,7 +490,13 @@ Brute Force:       Backtracking:
 int LineareSuche(int[] arr, int ziel)
 {
     for (int i = 0; i < arr.Length; i++)
-        if (arr[i] == ziel) return i;
+    {
+        if (arr[i] == ziel)
+        {
+            return i;
+        }
+    }
+
     return -1;
 }
 // Laufzeit: O(n) – im Schnitt die Hälfte, im Worst Case alles
@@ -454,9 +515,19 @@ int BinäreSuche(int[] arr, int ziel)
     {
         int mitte = links + (rechts - links) / 2;   // kein Integer-Overflow
 
-        if (arr[mitte] == ziel)  return mitte;
-        if (arr[mitte] < ziel)   links  = mitte + 1;
-        else                     rechts = mitte - 1;
+        if (arr[mitte] == ziel)
+        {
+            return mitte;
+        }
+
+        if (arr[mitte] < ziel)
+        {
+            links  = mitte + 1;
+        }
+        else
+        {
+            rechts = mitte - 1;
+        }
     }
     return -1;
 }
@@ -484,9 +555,15 @@ Kein Algorithmus wird öfter erklärt und seltener selbst implementiert. Trotzde
 void BubbleSort(int[] arr)
 {
     for (int i = 0; i < arr.Length - 1; i++)
+    {
         for (int j = 0; j < arr.Length - 1 - i; j++)
+        {
             if (arr[j] > arr[j + 1])
+            {
                 (arr[j], arr[j + 1]) = (arr[j + 1], arr[j]);
+            }
+        }
+    }
 }
 // O(n²) – wird im Unterricht gezeigt und danach nie wieder verwendet
 ```
@@ -516,7 +593,10 @@ void InsertionSort(int[] arr)
 ```csharp
 int[] MergeSort(int[] arr)
 {
-    if (arr.Length <= 1) return arr;
+    if (arr.Length <= 1)
+    {
+        return arr;
+    }
 
     int mid = arr.Length / 2;
     int[] links  = MergeSort(arr[..mid]);
@@ -529,9 +609,20 @@ int[] Merge(int[] l, int[] r)
     var result = new int[l.Length + r.Length];
     int i = 0, j = 0, k = 0;
     while (i < l.Length && j < r.Length)
+    {
         result[k++] = l[i] <= r[j] ? l[i++] : r[j++];
-    while (i < l.Length) result[k++] = l[i++];
-    while (j < r.Length) result[k++] = r[j++];
+    }
+
+    while (i < l.Length)
+    {
+        result[k++] = l[i++];
+    }
+
+    while (j < r.Length)
+    {
+        result[k++] = r[j++];
+    }
+
     return result;
 }
 ```
@@ -541,7 +632,11 @@ int[] Merge(int[] l, int[] r)
 ```csharp
 void QuickSort(int[] arr, int lo, int hi)
 {
-    if (lo >= hi) return;
+    if (lo >= hi)
+    {
+        return;
+    }
+
     int p = Partition(arr, lo, hi);
     QuickSort(arr, lo, p - 1);
     QuickSort(arr, p + 1, hi);
@@ -600,8 +695,12 @@ void BFS(Dictionary<int, List<int>> graph, int start)
         Console.WriteLine(knoten);
 
         foreach (int nachbar in graph[knoten])
+        {
             if (besucht.Add(nachbar))   // Add gibt false zurück wenn schon drin
+            {
                 queue.Enqueue(nachbar);
+            }
+        }
     }
 }
 // Laufzeit: O(V + E) – V = Vertices, E = Edges
@@ -614,11 +713,17 @@ void BFS(Dictionary<int, List<int>> graph, int start)
 ```csharp
 void DFS(Dictionary<int, List<int>> graph, int knoten, HashSet<int> besucht)
 {
-    if (!besucht.Add(knoten)) return;
+    if (!besucht.Add(knoten))
+    {
+        return;
+    }
+
     Console.WriteLine(knoten);
 
     foreach (int nachbar in graph[knoten])
+    {
         DFS(graph, nachbar, besucht);
+    }
 }
 ```
 
@@ -683,7 +788,12 @@ List<int> TopSort(Dictionary<int, List<int>> graph, int[] inDegree)
         int u = queue.Dequeue();
         result.Add(u);
         foreach (int v in graph[u])
-            if (--inDegree[v] == 0) queue.Enqueue(v);
+        {
+            if (--inDegree[v] == 0)
+            {
+                queue.Enqueue(v);
+            }
+        }
     }
     return result;  // enthält nicht alle Knoten? → Zyklus gefunden
 }
@@ -726,7 +836,9 @@ int LängerUniqSubstring(string s)
     for (int rechts = 0; rechts < s.Length; rechts++)
     {
         while (gesehen.Contains(s[rechts]))
+        {
             gesehen.Remove(s[links++]);    // Fenster schrumpfen
+        }
 
         gesehen.Add(s[rechts]);
         max = Math.Max(max, rechts - links + 1);
@@ -752,9 +864,19 @@ bool HatPaar(int[] arr, int ziel)
     while (links < rechts)
     {
         int summe = arr[links] + arr[rechts];
-        if (summe == ziel)  return true;
-        if (summe < ziel)   links++;
-        else                rechts--;
+        if (summe == ziel)
+        {
+            return true;
+        }
+
+        if (summe < ziel)
+        {
+            links++;
+        }
+        else
+        {
+            rechts--;
+        }
     }
     return false;
 }
@@ -768,7 +890,10 @@ bool IstPalindrom(string s)
     int links = 0, rechts = s.Length - 1;
     while (links < rechts)
     {
-        if (s[links++] != s[rechts--]) return false;
+        if (s[links++] != s[rechts--])
+        {
+            return false;
+        }
     }
     return true;
 }

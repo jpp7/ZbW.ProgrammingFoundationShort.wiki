@@ -62,10 +62,21 @@ LinksSubtree(N)  <  N  <  RechtsSubtree(N)
 ```csharp
 BinaryTreeNode<T> Insert(BinaryTreeNode<T>? node, T value)
 {
-    if (node == null) return new(value);
+    if (node == null)
+    {
+        return new(value);
+    }
+
     int cmp = value.CompareTo(node.Value);
-    if (cmp < 0)      node.Left  = Insert(node.Left,  value);
-    else if (cmp > 0) node.Right = Insert(node.Right, value);
+    if (cmp < 0)
+    {
+        node.Left  = Insert(node.Left,  value);
+    }
+    else if (cmp > 0)
+    {
+        node.Right = Insert(node.Right, value);
+    }
+
     return node;                 // cmp == 0 → Duplikat, ignorieren
 }
 ```
@@ -78,7 +89,11 @@ BinaryTreeNode<T>? Find(BinaryTreeNode<T>? node, T value)
     while (node != null)
     {
         int cmp = value.CompareTo(node.Value);
-        if (cmp == 0) return node;
+        if (cmp == 0)
+        {
+            return node;
+        }
+
         node = cmp < 0 ? node.Left : node.Right;
     }
     return null;
@@ -96,14 +111,32 @@ Drei Fälle:
 ```csharp
 BinaryTreeNode<T>? Delete(BinaryTreeNode<T>? node, T val)
 {
-    if (node == null) return null;
+    if (node == null)
+    {
+        return null;
+    }
+
     int cmp = val.CompareTo(node.Value);
-    if (cmp < 0)      node.Left  = Delete(node.Left,  val);
-    else if (cmp > 0) node.Right = Delete(node.Right, val);
+    if (cmp < 0)
+    {
+        node.Left  = Delete(node.Left,  val);
+    }
+    else if (cmp > 0)
+    {
+        node.Right = Delete(node.Right, val);
+    }
     else
     {
-        if (node.Left == null)  return node.Right;
-        if (node.Right == null) return node.Left;
+        if (node.Left == null)
+        {
+            return node.Right;
+        }
+
+        if (node.Right == null)
+        {
+            return node.Left;
+        }
+
         var succ = Min(node.Right)!;
         node.Value = succ.Value;
         node.Right = Delete(node.Right, succ.Value);
@@ -128,7 +161,11 @@ Beispiel **In‑Order** (sortiert):
 ```csharp
 void InOrder(BinaryTreeNode<T>? n)
 {
-    if (n is null) return;
+    if (n is null)
+    {
+        return;
+    }
+
     InOrder(n.Left);
     Console.Write($"{n.Value} ");
     InOrder(n.Right);

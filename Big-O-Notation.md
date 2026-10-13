@@ -54,8 +54,12 @@ Verschachtelte Schleifen über dieselbe Liste:
 
 ```csharp
 for (int i = 0; i < numbers.Length; i++)       // O(n²) –
+{
     for (int j = 0; j < numbers.Length; j++)   // jedes Element mit jedem vergleichen
+    {
         Console.WriteLine(numbers[i] + numbers[j]);
+    }
+}
 ```
 
 ### O(log n) – Logarithmisch
@@ -70,9 +74,19 @@ int BinarySearch(int[] sortedArr, int target)
     while (left <= right)
     {
         int mid = left + (right - left) / 2; // kein Integer-Overflow
-        if (sortedArr[mid] == target) return mid;
-        if (sortedArr[mid] < target) left = mid + 1;
-        else right = mid - 1;
+        if (sortedArr[mid] == target)
+        {
+            return mid;
+        }
+
+        if (sortedArr[mid] < target)
+        {
+            left = mid + 1;
+        }
+        else
+        {
+            right = mid - 1;
+        }
     }
     return -1;
 }

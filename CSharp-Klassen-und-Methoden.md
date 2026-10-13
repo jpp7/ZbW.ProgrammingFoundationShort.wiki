@@ -38,7 +38,11 @@ public class Person
     {
         var today = DateTime.Today;
         int age = today.Year - birthDate.Year;
-        if (birthDate.Date > today.AddYears(-age)) age--;
+        if (birthDate.Date > today.AddYears(-age))
+        {
+            age--;
+        }
+
         return age;
     }
 }
@@ -70,7 +74,11 @@ public class MathUtil
     // out-Parameter
     public static bool TryParsePositiveInt(string? text, out int value)
     {
-        if (int.TryParse(text, out value) && value >= 0) return true;
+        if (int.TryParse(text, out value) && value >= 0)
+        {
+            return true;
+        }
+
         value = 0;
         return false;
     }

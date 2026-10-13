@@ -51,9 +51,13 @@ public class InvoicePrinter
 public bool IsAdult(int age)
 {
     if (age >= 18)
+    {
         return true;
+    }
     else
+    {
         return false;
+    }
 }
 
 // ✅ Einfach und direkt

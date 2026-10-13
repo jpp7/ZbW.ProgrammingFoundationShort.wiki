@@ -9,8 +9,12 @@ LINQ (Language Integrated Query) erlaubt es, Collections wie Listen oder Arrays 
 // Ohne LINQ – umständlich
 var result = new List<string>();
 foreach (var p in people)
+{
     if (p.Age >= 18)
+    {
         result.Add(p.Name);
+    }
+}
 
 // Mit LINQ – kompakt
 var result = people.Where(p => p.Age >= 18).Select(p => p.Name).ToList();

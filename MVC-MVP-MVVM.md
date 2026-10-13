@@ -66,7 +66,10 @@ public class CustomersController : Controller
     public IActionResult Details(int id)
     {
         var customer = _repo.GetById(id);
-        if (customer is null) return NotFound();
+        if (customer is null)
+        {
+            return NotFound();
+        }
 
         return View(customer); // View bekommt das Model
     }

@@ -45,14 +45,18 @@ Schreibe den Lösungsweg in einfacher Sprache (Pseudocode), bevor du C# schreibs
 public static int FindMaximum(List<int> numbers)
 {
     if (numbers.Count == 0)
+    {
         throw new ArgumentException("Die Liste darf nicht leer sein.");
+    }
 
     int maximum = numbers[0]; // Schritt 1
 
     foreach (int number in numbers) // Schritt 2
     {
         if (number > maximum)
+        {
             maximum = number;
+        }
     }
 
     return maximum; // Schritt 3
@@ -73,7 +77,9 @@ public static int LinearSearch(int[] arr, int target)
     for (int i = 0; i < arr.Length; i++)
     {
         if (arr[i] == target)
+        {
             return i; // Index gefunden
+        }
     }
     return -1; // nicht gefunden
 }
@@ -113,11 +119,16 @@ Gehe durch alle Elemente und sammle ein Ergebnis auf:
 ```csharp
 public static double CalculateAverage(List<double> values)
 {
-    if (values.Count == 0) return 0;
+    if (values.Count == 0)
+    {
+        return 0;
+    }
 
     double sum = 0;
     foreach (double value in values)
+    {
         sum += value;
+    }
 
     return sum / values.Count;
 }
@@ -134,7 +145,9 @@ public static List<int> FilterPositive(List<int> numbers)
     foreach (int number in numbers)
     {
         if (number > 0)
+        {
             result.Add(number);
+        }
     }
     return result;
 }
