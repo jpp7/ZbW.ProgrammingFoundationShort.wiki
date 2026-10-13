@@ -6,8 +6,8 @@
 Kurze Antworten auf häufige Fragen im Kurskontext. Ergänzbar nach Bedarf.
 
 - Wie installiere ich das .NET SDK?
-    - Lade es von https://dotnet.microsoft.com/download herunter und folge dem Installer. Danach in der Konsole „dotnet
-      --info“ prüfen.
+    - Lade es von https://dotnet.microsoft.com/download herunter und folge dem Installer. Danach in der Konsole
+      `dotnet --info` prüfen.
 
 - Welche .NET‑Version nutzen wir?
     - Im Kurs nutzen wir **.NET 10**. Prüfe mit `dotnet --version` oder `dotnet --list-sdks`, ob eine `10.0...` Version
