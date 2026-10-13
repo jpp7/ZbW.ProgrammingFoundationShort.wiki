@@ -44,7 +44,7 @@ flowchart LR
 ## 3 | Kollisionen & Lastfaktor
 
 * **Kollision** = zwei unterschiedliche Schlüssel landen im selben Bucket.
-* **Lastfaktor α = belegte Buckets / Array‑Länge**
+* **Lastfaktor α = Anzahl Einträge / Anzahl Buckets** (bei Separate Chaining kann α grösser als 1 sein)
     * Faustregel: α ≤ 0,7 hält Lookup‑Zeit kurz.
     * Bei Überschreitung wird die Tabelle vergrössert und die Einträge werden neu verteilt (Rehashing).
 
@@ -121,7 +121,5 @@ flowchart LR
 
 * _Introduction to Algorithms_, Cormen et al., Kapitel 11
 * .NET‑Klasse [`System.Collections.Generic.Dictionary<TKey,TValue>`](https://learn.microsoft.com/dotnet)
-* Implementierungsbeispiele in diesem Repository:
-    * `HashTableChaining.cs`
-    * `HashTableOpen.cs`
-    * `HashTableDouble.cs`
+* Die Klassennamen in Tabelle 4 (`HashTableChaining`, `HashTableOpen`, `HashTableDouble`) sind Beispielnamen –
+  eigene Implementierungen dazu liegen nicht im Kursrepository.

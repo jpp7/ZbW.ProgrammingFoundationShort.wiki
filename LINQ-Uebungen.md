@@ -331,8 +331,8 @@ Ausgabe:
 ```
 Total:        8
 Lagernd:      6
-Lagerwert:    CHF 1517.70
-Durchschnitt: CHF 305.71
+Lagerwert:    CHF 1816.70
+Durchschnitt: CHF 306.84
 Teuerst:      CHF 1299.00
 Günstigst:    CHF 9.90
 ```

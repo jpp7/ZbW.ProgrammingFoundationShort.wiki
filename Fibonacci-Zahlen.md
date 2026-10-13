@@ -1,6 +1,6 @@
 # Was ist die Fibonacci-Folge?
 
-> **Label:** Kern / Vertiefung  
+> **Label:** Vertiefung (nicht Kursstoff)  
 > Diese Seite passt vor allem zu Block 10. Details können über den Kursstoff hinausgehen.
 
 Die **Fibonacci-Folge** ist eine mathematische Zahlenreihe, die nach dem italienischen Mathematiker **Leonardo Fibonacci

@@ -14,7 +14,8 @@ Division durch null, ein ungültiger Index oder eine fehlerhafte Benutzereingabe
 try
 {
     // Code, der einen Fehler auslösen könnte
-    int result = 10 / 0;
+    int divisor = 0;              // als Variable – «10 / 0» direkt lehnt schon der Compiler ab (CS0020)
+    int result = 10 / divisor;    // Laufzeitfehler: DivideByZeroException
 }
 catch (DivideByZeroException ex)
 {
@@ -127,7 +128,7 @@ catch (Exception ex)
 | `NullReferenceException`     | Zugriff auf ein Objekt, das `null` ist                    | `string s = null; s.Length`               |
 | `IndexOutOfRangeException`   | Array-Index ausserhalb des gültigen Bereichs              | `arr[5]` bei Array der Länge 3            |
 | `FormatException`            | Konvertierung schlägt fehl                                | `int.Parse("abc")`                        |
-| `DivideByZeroException`      | Division durch null (bei `int`)                           | `10 / 0`                                  |
+| `DivideByZeroException`      | Division durch null (bei `int`)                           | `10 / divisor` (divisor = 0)              |
 | `ArgumentException`          | Ungültiges Argument übergeben                             | Eigener `throw new ArgumentException(…)`  |
 | `ArgumentNullException`      | `null` übergeben, obwohl ein Wert erwartet wird           | `ArgumentNullException(nameof(param))`    |
 | `InvalidOperationException`  | Operation im aktuellen Zustand nicht erlaubt              | Leere Collection dequeuen                 |

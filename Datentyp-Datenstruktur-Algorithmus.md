@@ -44,7 +44,8 @@ der eine Aufgabe löst oder ein Problem beantwortet.
 Eigenschaften
 
 1. **Eingabe → Ausgabe** (liefert ein Ergebnis).
-2. **Deterministisch**: gleiche Eingabe ⇒ gleiche Schritte ⇒ gleiche Ausgabe.
+2. **Deterministisch** (alle Algorithmen im Kurs): gleiche Eingabe ⇒ gleiche Schritte ⇒ gleiche Ausgabe. Es gibt
+   auch nicht-deterministische Verfahren, z. B. mit Zufall (`Random`).
 3. **Endlichkeit**: Er endet nach endlich vielen Schritten.
 4. **Effizienz**: messbar mit Laufzeit O(n) und Speicherbedarf.
 

@@ -1,6 +1,6 @@
 # Interface vs. Abstrakte Klasse
 
-> **Label:** Kern / Nachschlagen
+> **Label:** Bonus / Nachschlagen – abstrakte Klassen sind Kursstoff (Block 09), Interfaces nur Bonus
 > **Ziel:** Du kannst erklären, was ein Interface ist, was eine abstrakte Klasse ist – und wann du welches verwendest.
 
 Beide sind Werkzeuge, um Verhalten zu beschreiben, ohne es vollständig zu implementieren. Der Unterschied liegt darin,
