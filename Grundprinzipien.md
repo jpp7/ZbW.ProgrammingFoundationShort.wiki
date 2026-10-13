@@ -1,7 +1,8 @@
 # Grundprinzipien – SOLID, KISS, DRY
 
-> **Label:** Kern / Nachschlagen  
-> **Ziel:** Du kennst die wichtigsten Designprinzipien und kannst sie im eigenen Code anwenden.
+> **Label:** Kern (KISS, DRY, Single Responsibility) / Vertiefung (übriges SOLID)  
+> **Ziel:** Du wendest KISS, DRY und «eine Klasse – eine Aufgabe» im eigenen Code an. Die übrigen SOLID-Prinzipien
+> (Open/Closed, Liskov, Interface Segregation, Dependency Inversion) sind Vertiefung – Interfaces kommen im Kurs nur als Bonus vor.
 
 ## SOLID
 

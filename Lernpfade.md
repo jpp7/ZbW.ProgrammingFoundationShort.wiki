@@ -61,7 +61,7 @@ Du beschäftigst dich mit Effizienz und Datenstrukturen:
 1. [Vom Problem zum Algorithmus](Vom-Problem-zum-Algorithmus) – Probleme strukturiert lösen
 2. [Datentyp, Datenstruktur, Algorithmus](Datentyp-Datenstruktur-Algorithmus) – Grundbegriffe
 3. [Datenstrukturen Überblick](Datenstrukturen-Ueberblick) – Array, Liste, Stack, Queue, Dictionary
-4. [Big-O Notation](Big-O-Notation) – Laufzeit grob einschätzen
+4. [Big-O Notation](Big-O-Notation) – Laufzeit grob einschätzen *(Vertiefung)*
 5. [Selbstcheck Block 10](Selbstcheck) – Lücken erkennen
 
 ---

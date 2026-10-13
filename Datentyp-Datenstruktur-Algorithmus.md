@@ -27,7 +27,7 @@ Beispiele
 | Struktur | Kurzcharakteristik                   | Typische Operationen             |
 |----------|--------------------------------------|----------------------------------|
 | Array    | feste Länge, Position → Index        | O(1) Zugriff per Index           |
-| Liste    | dynamische Länge, Verkettung         | schnelles Einfügen am Ende       |
+| Liste    | dynamische Länge (`List<T>`: intern ein Array, das bei Bedarf wächst) | schnelles Einfügen am Ende       |
 | Stack    | LIFO-Prinzip (Last In First Out)     | `Push`, `Pop`, `Peek`            |
 | Baum     | hierarchisch, keine Zyklen           | Traversierung, Einfügen sortiert |
 | Hash-Map | Schlüssel → Wert, streut im Speicher | O(1) Suche/Einfügen im Mittel    |

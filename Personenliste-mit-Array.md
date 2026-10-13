@@ -1,6 +1,8 @@
 # Personenliste mit Array (Klasse statt `record`) – Schritt-für-Schritt
 
-> **Label:** Üben  
+> **Label:** Üben / Vertiefung  
+> **Voraussetzungen:** eigene Klassen (ab Block 06). Für Block 04 zuerst ein `string`-Array mit Methoden üben;
+> diese Seite danach als Ausbau. Der Testteil (MSTest) ist freiwillig.  
 > Diese Seite ist zum Nachbauen gedacht. Arbeite sie langsam durch und ändere danach kleine Details.
 
 Diese Anleitung führt von Null zur eigenen, typisierten Personenliste auf Basis eines Arrays. Ziel: die Mechanik hinter

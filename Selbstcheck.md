@@ -48,7 +48,7 @@ Kannst du ...
 - eine `List<T>` verwenden?
 - Elemente hinzufügen, entfernen und durchsuchen?
 - erklären, wann eine Liste praktischer ist als ein Array?
-- einfache LINQ-Ausdrücke lesen?
+- mit `TryGetValue` sicher auf ein `Dictionary` zugreifen?
 
 ## Block 06: Klassen und Objekte
 
@@ -75,7 +75,7 @@ Kannst du ...
 - erklären, was `static` bedeutet?
 - statische Methoden sinnvoll einsetzen?
 - unterscheiden, ob ein Wert zum Objekt oder zur Klasse gehört?
-- ein einfaches Singleton-Beispiel lesen?
+- `const` und `static readonly` unterscheiden?
 
 ## Block 09: Vererbung
 
@@ -90,10 +90,17 @@ Kannst du ...
 
 Kannst du ...
 
-- ein Problem in Schritte zerlegen?
-- eine einfache Suche beschreiben?
-- grob erklären, warum Laufzeit wichtig ist?
-- Big-O als Vergleichsidee verstehen, ohne jedes Detail auswendig zu lernen?
+- ein Problem in Schritte zerlegen und als Flowchart oder TODO-Liste planen?
+- TODOs Schritt für Schritt in Code umsetzen und mit Grenzwerten testen?
+- passend zwischen `List`, `Dictionary` und `Stack` wählen und die Wahl begründen?
+
+## Freiwillig (Vertiefung, nicht Kursstoff)
+
+Kannst du ...
+
+- einfache LINQ-Ausdrücke lesen?
+- ein einfaches Singleton-Beispiel lesen?
+- grob erklären, warum Laufzeit wichtig ist (Big-O als Vergleichsidee)?
 
 ## Wenn du oft Nein sagst
 

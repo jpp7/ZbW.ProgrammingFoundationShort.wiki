@@ -1,6 +1,8 @@
 # C# – `Equals` richtig überschreiben
 
-> **Label:** Nachschlagen  
+> **Label:** Nachschlagen / Vertiefung  
+> **Kursmuster zuerst:** Für Block 07 reicht `Equals(object)` + `GetHashCode()` wie im Handout. `IEquatable<T>`,
+> `sealed` und Operator-Überladung auf dieser Seite sind freiwillige Varianten.  
 > Kompakte Übersicht zum schnellen Wiederfinden von Syntax, Begriffen und Beispielen.
 
 Wenn man `Equals` falsch überschreibt, verhält sich der Code unlogisch:  

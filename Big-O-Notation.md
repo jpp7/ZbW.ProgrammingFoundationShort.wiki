@@ -1,6 +1,6 @@
 # Big-O Notation
 
-> **Label:** Kern / Nachschlagen  
+> **Label:** Vertiefung / Nachschlagen (nicht Kursstoff)  
 > **Ziel:** Du kannst grob einschätzen, wie sich die Laufzeit eines Algorithmus mit wachsenden Datenmengen verhält.
 
 Big-O beschreibt, **wie viel langsamer** ein Algorithmus wird, wenn die Eingabemenge wächst. Es geht nicht um exakte Millisekunden, sondern um das Wachstumsverhalten.
